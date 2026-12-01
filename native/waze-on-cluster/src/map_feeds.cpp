@@ -2,30 +2,16 @@
 // Copyright (C) 2026 Robert Nisipeanu
 #include "map_feeds.h"
 
-#include "layout_window.h"
+#include <algorithm>
+
 #include "log.h"
 
 namespace woc {
 
-namespace {
-
-/* The renderer target a cluster target names: "map" ("sail" too) or
- * "panel"; empty for anything else (the HUD is its own setting). */
-std::string cluster_target(const std::string &name)
-{
-    return name == "map" || name == "sail" ? "map" : name == "panel" ? name : std::string();
-}
-
-}  // namespace
-
 MapFeeds::MapFeeds(const FeedConfig &base, bool cluster, bool hud, unsigned hud_fps)
     : base_(base), hud_fps_(hud_fps), cluster_on_(cluster), hud_on_(hud)
 {
-    base_.target = cluster_target(base.target);
-    if (base_.target.empty()) {
-        log_error("target %s is not the cluster's (map, panel); using map", base.target.c_str());
-        base_.target = "map";
-    }
+    base_.target = "map";
     if (base_.hud_width_pct > kHudMaxPct)
         base_.hud_width_pct = kHudMaxPct;
     follow();
@@ -35,8 +21,7 @@ void MapFeeds::follow()
 {
     /* A feed made while the other is there starts from its newest picture:
      * the HUD's is made first, so it can still take the cluster's. */
-    const bool hud = hud_on_ && (!cluster_on_ || cluster_target_now() == "map");
-    if (hud && !hud_) {
+    if (hud_on_ && !hud_) {
         FeedConfig fc = base_;
         fc.target = "hud";
         fc.rect = MapRect();   /* map_rect is the cluster's */
@@ -44,8 +29,9 @@ void MapFeeds::follow()
         /* the HUD's frames go exact, into debt, and wait while the HUD's
          * share is in debt: no packing on the renderer's thread for the HUD */
         fc.video.pan_blocks = false;
+        fc.vpp_scale = false;   /* the HUD scales whole frames */
+        fc.always_packed = false;   /* and goes exact (cluster map only) */
         hud_.reset(new MapFeed(fc));
-        hud_->set_paused(paused_);
         hud_->set_stream(live_, frozen_, picture_);
         hud_->changed(id_);
         log_info("hud: on, at most %u frames a second", hud_fps_);
@@ -54,14 +40,7 @@ void MapFeeds::follow()
         /* off, its connection closes: the renderer drops its layer and the
          * KOMBI shows its own content again */
         if (cluster_on_) {
-            FeedConfig fc = base_;
-            if (window_on_) {
-                fc.target = "panel";
-                fc.rect = window_;
-                fc.z = kWindowZ;
-            }
-            cluster_.reset(new MapFeed(fc));
-            cluster_->set_paused(paused_);
+            cluster_.reset(new MapFeed(base_));
             cluster_->set_stream(live_, frozen_, picture_);
             if (hud_ && hud_->latest(&copy_))
                 cluster_->hold(&copy_, id_);
@@ -72,49 +51,13 @@ void MapFeeds::follow()
         }
         log_info("cluster: %s", cluster_on_ ? "on" : "off");
     }
-    if (!hud && hud_) {
+    if (!hud_on_ && hud_) {
         /* its connection closes: the renderer drops its layer and lets the
          * HUD's slot go */
         hud_.reset();
         copy_ = std::vector<uint8_t>();
         log_info("hud: off");
     }
-}
-
-bool MapFeeds::set_target(const std::string &name)
-{
-    const std::string t = cluster_target(name);
-    if (t.empty() || (cluster_ && !window_on_ && !cluster_->set_target(t)))
-        return false;
-    base_.target = t;
-    if (hud_on_ && cluster_on_ && t != "map")
-        log_warn("hud: not while the map is on %s, which shares the HUD's scene id", t.c_str());
-    follow();
-    return true;
-}
-
-void MapFeeds::set_window(const MapRect *window)
-{
-    const bool on = window != nullptr;
-    if (on == window_on_ && (!on || same_rect(*window, window_)))
-        return;
-    if (on && cluster_ && !cluster_->set_place("panel", *window, kWindowZ)) {
-        log_warn("layout window: the cluster renderer has no panel target; the map stays where it is");
-        return;
-    }
-    window_on_ = on;
-    if (on) {
-        window_ = *window;
-        log_info("layout window: the map over the layout at %u,%u %ux%u (panel)", window->x, window->y, window->w,
-                 window->h);
-    } else {
-        if (cluster_)
-            cluster_->set_place(base_.target, base_.rect, 0);
-        log_info("layout window: gone; the map back on %s", base_.target.c_str());
-    }
-    if (hud_on_ && cluster_on_ && on)
-        log_warn("hud: not while the map is over a layout on the panel, which shares the HUD's scene id");
-    follow();
 }
 
 void MapFeeds::set_cluster(bool on)
@@ -132,6 +75,19 @@ void MapFeeds::set_hud(bool on)
 bool MapFeeds::wants_frames() const
 {
     return cluster_ || (hud_ && hud_->takes_frames());
+}
+
+bool MapFeeds::unseen() const
+{
+    const bool hud = hud_ && hud_->takes_frames();
+    return (cluster_ || hud) && (!cluster_ || cluster_->unseen()) && (!hud || hud_->unseen());
+}
+
+void MapFeeds::set_picture_coming(bool coming)
+{
+    for (MapFeed *f : {cluster_.get(), hud_.get()})
+        if (f)
+            f->set_picture_coming(coming);
 }
 
 void MapFeeds::set_hud_width(unsigned pct)
@@ -152,22 +108,11 @@ void MapFeeds::set_hud_offset(int dx, int dy)
     hud_->set_hud_offset(dx, dy);
 }
 
-void MapFeeds::set_hud_edge_fade(unsigned pct)
+void MapFeeds::set_hud_keep_shown(bool keep)
 {
-    if (pct > kHudMaxEdgeFadePct)
-        pct = kHudMaxEdgeFadePct;
-    base_.hud_edge_fade_pct = pct;
+    base_.hud_keep_shown = keep;
     if (hud_)
-        hud_->set_hud_edge_fade(pct);
-}
-
-void MapFeeds::set_paused(bool paused)
-{
-    paused_ = paused;
-    if (cluster_)
-        cluster_->set_paused(paused);
-    if (hud_)
-        hud_->set_paused(paused);
+        hud_->set_hud_keep_shown(keep);
 }
 
 void MapFeeds::set_guide_hold(bool hold)
@@ -181,9 +126,22 @@ size_t MapFeeds::poll_fds(std::vector<pollfd> *fds) const
 {
     const size_t first = fds->size();
     for (const MapFeed *f : {cluster_.get(), hud_.get()})
-        if (f)
+        if (f) {
             fds->push_back(pollfd{f->fd(), (short)(f->fd() >= 0 ? (POLLIN | (f->wants_write() ? POLLOUT : 0)) : 0), 0});
+            if (f->scale_fd() >= 0)
+                fds->push_back(pollfd{f->scale_fd(), POLLIN, 0});
+        }
     return first;
+}
+
+bool MapFeeds::connected() const
+{
+    return (!cluster_ || cluster_->connected()) && (!hud_ || hud_->connected());
+}
+
+bool MapFeeds::scaling_busy() const
+{
+    return (cluster_ && cluster_->scaling_busy()) || (hud_ && hud_->scaling_busy());
 }
 
 void MapFeeds::poll(int64_t now_ms)
@@ -195,6 +153,31 @@ void MapFeeds::poll(int64_t now_ms)
     feed_hud(now_ms);
 }
 
+bool MapFeeds::poll(int64_t now_ms, const std::vector<pollfd> &fds, size_t first)
+{
+    bool renderer_ev = false;
+    auto revents_for = [&](const MapFeed *f) -> short {
+        const int fd = f->fd();
+        if (fd < 0)
+            return 0;
+        for (size_t i = first; i < fds.size(); i++)
+            if (fds[i].fd == fd)
+                return fds[i].revents;
+        return POLLIN | POLLOUT;   /* newly created since poll_fds() */
+    };
+    for (MapFeed *f : {cluster_.get(), hud_.get()}) {
+        if (!f)
+            continue;
+        const bool was_conn = f->connected();
+        const short rev = revents_for(f);
+        f->poll(now_ms, rev);
+        if ((rev & (POLLIN | POLLHUP | POLLERR)) || f->connected() != was_conn)
+            renderer_ev = true;
+    }
+    feed_hud(now_ms);
+    return renderer_ev;
+}
+
 void MapFeeds::feed_hud(int64_t now_ms)
 {
     if (cluster_ && hud_ && hud_->takes_frames() && hud_->wants_picture(now_ms) && cluster_->latest(&copy_))
@@ -203,7 +186,8 @@ void MapFeeds::feed_hud(int64_t now_ms)
 
 int64_t MapFeeds::wake_in_ms(int64_t now_ms) const
 {
-    return hud_ ? hud_->wake_in_ms(now_ms) : -1;
+    const int64_t c = cluster_ ? cluster_->wake_in_ms(now_ms) : -1, h = hud_ ? hud_->wake_in_ms(now_ms) : -1;
+    return c < 0 ? h : h < 0 ? c : std::min(c, h);
 }
 
 /* The cluster's without a copy. The HUD's copy of a new picture is made
@@ -222,6 +206,13 @@ void MapFeeds::offer(std::vector<uint8_t> *atlas, uint64_t id, int64_t now_ms)
     if (hud_)
         hud_->changed(id);
     feed_hud(now_ms);
+}
+
+void MapFeeds::offer_part(std::vector<uint8_t> *atlas, uint64_t id, const OutputPart &part, int64_t now_ms)
+{
+    id_ = id;
+    if (cluster_)
+        cluster_->offer_part(atlas, id, part, now_ms);
 }
 
 void MapFeeds::repeat(uint64_t id, int64_t now_ms)
@@ -269,10 +260,7 @@ FeedStatus MapFeeds::status(const std::string &decode, const std::string &stream
         }
     }
     s.hud_width_pct = base_.hud_width_pct;
-    s.hud_edge_fade_pct = base_.hud_edge_fade_pct;
-    s.paused = paused_;
-    if (paused_ && !cluster_)
-        s.state = "paused";
+    s.hud_keep_shown = base_.hud_keep_shown;
     s.hud_offset_x = hud_ ? hud_->hud_offset_x() : base_.hud_offset_x;
     s.hud_offset_y = hud_ ? hud_->hud_offset_y() : base_.hud_offset_y;
     return s;

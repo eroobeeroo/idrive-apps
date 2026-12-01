@@ -2,11 +2,109 @@
 
 ## Unreleased
 
-## 0.6.104
+## 0.6.20
 
-- eroobeeroo's fork, on 0.6.4: a **Pause map** checkbox (the map hidden on the cluster and the HUD, no frames
-  sent, kept across restarts) and a **HUD edge fade** button (Off, Soft, Medium, Strong: the HUD map's edges
-  feathered to black, which the HUD shows as nothing), both kept per driver profile. Needs waze-on-cluster 0.9.105.
+The app opens faster and uses less background CPU and memory by preparing the Logs QR code only when Logs is opened and backing off driver-profile checks when no user is signed in.
+
+## 0.6.19
+
+The app uses less background CPU and memory, loads translations only for the active language, and generates the Logs QR code faster.
+
+## 0.6.18
+
+The Status rows say Not supported only where the patch cannot be applied,
+and why: `Not supported on this head unit`, `Not supported — no cluster
+display`, `Not supported — this cluster`, or `Not supported — this
+CarPlay version` (`this Android Auto version`). A patch turned off with
+Remove patch reads `Removed`, a cluster that shows the map by itself
+`Built in`, and a failure `Failed — press Patch to try again` where Patch
+can retry it. Neither section offers Patch where it is not supported or
+built in.
+
+## 0.6.17
+
+With Own settings for this driver in use, the page loads the current
+driver's settings each time it opens and follows a driver change at once,
+and a Show on or HUD change is saved only for the driver in use, so it no
+longer ends up in another driver's settings and comes back a few seconds
+later. If the driver profile can't be read, these settings stay greyed and
+the page says `Driver profile can't be read`. Requires the next
+waze-on-cluster.
+
+## 0.6.16
+
+Android Auto: Patch, Remove patch, Zoom and Hide phone's turn card can be
+changed again while a change waits for the head-unit restart; one restart
+applies the last choice. The cluster map row stays on while Android Auto
+still runs its patch until that restart.
+
+## 0.6.15
+
+When boot recovery removes the Android Auto patch because Android Auto
+crashed with it, Android Auto's Status reads `Removed — Android Auto crashed`.
+
+## 0.6.14
+
+A Patch or Remove patch that fails shows the reason.
+
+## 0.6.13
+
+`Untested version` is gone from CarPlay's and Android Auto's Status: Maps
+on cluster patches every software version of the car it can check, and
+removes the patch by itself if the head unit then fails to start. Requires
+the next waze-on-cluster.
+
+## 0.6.12
+
+The cluster's safe area is back to 504x368 at (286, 72); a smaller area made
+Apple Maps show a black or card-only cluster.
+
+## 0.6.11
+
+Apple Maps and Google Maps keep their arrival time, road names and turn
+card inside the part of the cluster map you can see, from the next
+head-unit start.
+
+## 0.6.10
+
+Waze on cluster is renamed Maps on cluster, with its name translated in
+every language, since it shows the map of Waze, Google Maps or Apple Maps.
+Your settings stay as they are.
+
+## 0.6.9
+
+CarPlay's Status shows `Update needed` while the CarPlay patch on the car
+lacks the arrival time on the cluster map; its Patch button adds it. With
+the patch, Apple Maps and Google Maps show your arrival time on the cluster
+during a route.
+
+## 0.6.8
+
+A plainer description in the Store: on supported cars the map turns on by
+itself after you install the app and restart the head unit.
+
+## 0.6.7
+
+Keep HUD map over BMW's pop-ups, a checkbox in HUD. Unticked, the default,
+the HUD map steps aside while BMW's HUD media and list pop-ups show, such
+as the media source list, and comes back after they go; it
+never steps aside for route guidance. Ticked, it stays shown over them.
+Kept for the next start, and per driver profile with Own settings for this
+driver.
+
+## 0.6.6
+
+Show on gets **Off**: the map leaves the cluster
+and the HUD at once and BMW's own content comes back, with no CarPlay or
+Android Auto reconnect and no restart, for a phone that keeps sending its
+map after the route ends. Cluster, HUD or both again shows the map with
+the phone's next frame. Kept for the next start, and per driver profile
+with Own settings for this driver. While Off, the HUD's size and position
+and Hide BMW's turn box are greyed.
+
+## 0.6.5
+
+The Store shows the app's icon while it is not installed.
 
 ## 0.6.4
 

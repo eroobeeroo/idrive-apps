@@ -3,7 +3,9 @@
 [Unit]
 Description=waze-on-cluster boot check: restore the original carplay before it starts if the map patch keeps the head unit from starting
 RequiresMountsFor=/var/opt
-After=local-fs.target
+# codingshm publishes the cluster coding a plan still to make reads; carplay
+# is ordered after it too, so this adds no wait to carplay's start.
+After=local-fs.target codingshm.service
 # carplay.service (WantedBy=late.target, after multi-user.target) starts only
 # once this has finished, failed or timed out; it does not require it.
 Before=carplay.service
@@ -17,9 +19,10 @@ Before=carplay.service
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=-/usr/bin/node /var/opt/waze-on-cluster/current/recovery.js boot carplay
-# The step exits by 56 s whatever hangs (recovery.js BOOT_EXIT_MS: up to
-# 10 s for the other boot step's restore, RESTORE_BOUND_MS, then one try to
-# put / back read-only), inside the start timeout. A stop mid-restore lets it finish, inside the stop timeout,
+# The step exits by 66 s whatever hangs (recovery.js BOOT_EXIT_MS: up to
+# 10 s for the head unit's clock to be set, up to 10 s for the other boot
+# step's restore, RESTORE_BOUND_MS, then one try to put / back read-only),
+# inside the start timeout. A stop mid-restore lets it finish, inside the stop timeout,
 # so / is not left writable; KillMode=mixed signals only the step, not its
 # mount children.
 TimeoutStartSec=75

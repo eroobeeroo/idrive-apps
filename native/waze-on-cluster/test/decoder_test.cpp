@@ -18,7 +18,10 @@
  * the decoder took after it before it came out: none when each comes out as
  * it is decoded, none for a frame taken and never output, the lag of
  * pictures held for display order, and unknown when the library does not
- * carry the bitstream's TimeStamp. */
+ * carry the bitstream's TimeStamp. A frame decoded without a picture gets it
+ * late while its surface still holds it: once, the newest one's, cropped
+ * as any other, and none once a later frame came out, once the decoder may
+ * have taken its surface, or when its picture needs another VPP rect. */
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -30,11 +33,13 @@
 
 #include "decoder_msdk.h"
 #include "fake_msdk.h"
+#include "log.h"
 
 using fake_msdk::access_unit;
 using fake_msdk::calls;
 using fake_msdk::count;
 using woc::Decoder;
+using woc::OutputPart;
 using woc::SourceCrop;
 using woc::VideoFrame;
 
@@ -67,6 +72,15 @@ static void fault(const char *call, int status, int after = 0, int times = 0)
     fake_msdk::gpu_fault.times = times;
 }
 
+/* How many entries of calls start with p. */
+static int count_prefix(const std::string &p)
+{
+    int n = 0;
+    for (const std::string &c : calls)
+        n += c.compare(0, p.size(), p) == 0;
+    return n;
+}
+
 static void expect(bool ok, const char *what)
 {
     if (!ok) {
@@ -89,6 +103,8 @@ struct Run {
     std::vector<uint8_t> pictures;   /* the atlases' first bytes */
     bool whole = true;               /* every atlas one level throughout */
     std::vector<int> held;           /* each frame's VideoFrame::held */
+    uint32_t ow = 1088, oh = 480;    /* the size every frame comes at */
+    OutputPart part;                 /* and the part it is (set_part) */
 
     explicit Run(const char *crop, unsigned level_bits = 0, bool gpu_copy = false)
     {
@@ -99,23 +115,34 @@ struct Run {
         if (!dec.init("/dev/null", 1088, 480, level_bits, gpu_copy, &err, c))
             fprintf(stderr, "init: %s\n", err.c_str());
     }
+    Decoder::FrameSink sink()
+    {
+        return [this](const VideoFrame &f) {
+            expect(f.w == ow && f.h == oh && f.part == part, "every frame of the output size, the part it is");
+            expect(!(f.same && f.atlas), "the same picture has no atlas");
+            held.push_back(f.held);
+            frames.push_back(f.atlas ? (*f.atlas)[0] : f.same ? 0 : -1);
+            if (!f.atlas)
+                return;
+            expect(f.atlas->size() == (size_t)f.w * (f.h + f.h / 2), "the atlas of the frame's size");
+            pictures.push_back((*f.atlas)[0]);
+            for (uint8_t b : *f.atlas)
+                whole = whole && b == (*f.atlas)[0];
+        };
+    }
     void feed(const char *sps, bool idr, uint8_t content, bool picture = true)
     {
         const std::string au = access_unit(sps, idr, content);
         std::string err;
-        dec.feed((const uint8_t *)au.data(), au.size(),
-                 [this](const VideoFrame &f) {
-                     expect(f.w == 1088 && f.h == 480, "every frame of the output size");
-                     expect(!(f.same && f.atlas), "the same picture has no atlas");
-                     held.push_back(f.held);
-                     frames.push_back(f.atlas ? (*f.atlas)[0] : f.same ? 0 : -1);
-                     if (!f.atlas)
-                         return;
-                     pictures.push_back((*f.atlas)[0]);
-                     for (uint8_t b : *f.atlas)
-                         whole = whole && b == (*f.atlas)[0];
-                 },
-                 &err, true, picture);
+        dec.feed((const uint8_t *)au.data(), au.size(), sink(), &err, true, picture);
+    }
+    /* picture_skipped through this run's sink. */
+    bool late()
+    {
+        std::string err;
+        const bool ok = dec.picture_skipped(sink(), &err);
+        expect(err.empty(), "a late picture without an error");
+        return ok;
     }
     /* A sequence: its SPS with an IDR, then n - 1 P frames. */
     void sequence(const char *size, int n, uint8_t first)
@@ -249,6 +276,16 @@ int main()
         r.feed(nullptr, false, 5);
         expect(r.frames.size() == 12 && r.frames[10] == 4 && r.frames[11] == 0,
                "after forget_last the last picture again is packed, then the same");
+        /* Pictures differing only within level_bits rounding (4 vs 5, 254 vs 255)
+         * come out as same without repacking; crossing a rounding boundary packs. */
+        r.feed(nullptr, false, 4);
+        r.feed(nullptr, false, 5);
+        r.feed(nullptr, false, 254);
+        r.feed(nullptr, false, 255);
+        r.feed(nullptr, false, 253);
+        expect(r.frames.size() == 17 && r.frames[12] == 0 && r.frames[13] == 0 && r.frames[14] == 255 &&
+                   r.frames[15] == 0 && r.frames[16] == 252,
+               "rounded-level same_picture absorbs sub-rounding LSB noise");
     }
     {
         Run r("", 0, true);
@@ -330,11 +367,254 @@ int main()
         expect(count("init 1280x720") == 3, "the first start, the restart with GPU copy, and without");
     });
     {
+        /* A frame decoded without a picture gets it late (picture_skipped)
+         * while nothing was decoded since: once, never after a later decode,
+         * and nothing when the last frame had its picture. */
+        Run r("");
+        r.feed(kCarPlay, true, 10);
+        expect(!r.late(), "late: nothing when the last frame had its picture");
+        r.feed(nullptr, false, 11, false);
+        expect(r.late(), "late: the skipped frame's picture");
+        expect(!r.late(), "late: only once");
+        r.feed(nullptr, false, 12, false);
+        r.feed(nullptr, false, 13);
+        expect(!r.late(), "late: nothing once a later frame was decoded");
+        r.feed(nullptr, false, 14, false);
+        r.feed(nullptr, false, 15, false);
+        expect(r.late(), "late: the newest of two skipped frames");
+        expect(r.pictures == std::vector<uint8_t>({10, 11, 13, 15}), "late: each picture the newest frame's");
+        expect(r.frames == std::vector<int>({10, -1, 11, -1, 13, -1, -1, 15}), "late: frames in order");
+    }
+    {
+        /* A sequence src_crop checks: the late picture is cropped as any
+         * other, without waiting for its decode again. */
+        Run r(kAndroidAutoCrop);
+        r.feed(kAndroidAuto, true, 20);
+        r.feed(nullptr, false, 21, false);
+        const int syncs = count("decode-sync");
+        expect(r.late(), "late: a sequence src_crop checks");
+        expect(count("decode-sync") == syncs, "late: its decode not waited for again");
+        expect(count("vpp 0,0,1280,564") == 2, "late: cropped");
+        expect(r.pictures == std::vector<uint8_t>({20, 21}), "late: the cropped sequence's pictures");
+    }
+    {
+        /* A picture that needs another VPP input rect gets no late picture
+         * (a restart starts at an access unit); the next frame's picture
+         * restarts the decoder. */
+        Run r(kAndroidAutoCrop);
+        r.feed(kAndroidAuto, true, 22);
+        fake_msdk::picture_size = "1088x480";
+        r.feed(nullptr, false, 23, false);
+        expect(!r.late(), "late: none for a picture that needs another rect");
+        expect(count("init 1280x720") == 1, "late: no restart outside an access unit");
+        fake_msdk::picture_size = "";
+    }
+    {
+        /* An access unit that outputs no frame leaves the skipped frame's
+         * surface alone when the decoder keeps it as a reference: its late
+         * picture still comes. Without that, the decoder may be handed the
+         * surface, and no late picture comes. */
+        fake_msdk::refs = 1;
+        Run r("");
+        r.feed(kCarPlay, true, 30);
+        r.feed(nullptr, false, 31, false);
+        fake_msdk::swallow = 32;
+        r.feed(nullptr, false, 32);
+        expect(r.late(), "late: after an access unit that output nothing");
+        expect(r.pictures == std::vector<uint8_t>({30, 31}), "late: the skipped frame's picture");
+        fake_msdk::refs = 0;
+        Run u("");
+        u.feed(kCarPlay, true, 33);
+        u.feed(nullptr, false, 34, false);
+        fake_msdk::swallow = 35;
+        u.feed(nullptr, false, 35);
+        expect(!u.late(), "late: none once its surface was handed to the decoder");
+        fake_msdk::swallow = 0;
+    }
+    {
         Run r("");
         r.sequence(kAndroidAuto, 3, 90);
         r.sequence(kCarPlay, 3, 95);
         expect(count("decode-sync") == 0, "no crop: no wait for the decode task");
         expect(count("header 1280x720") == 1 && count("header 1088x480") == 0, "no crop: no header read while running");
+        expect(count_prefix("vpp-reset") == 0, "no part (hosted_vpp_scale off): VPP never reset");
+    }
+    const OutputPart host{24, 0, 1040, 480, 936, 432};   /* a host's 1040x480 of the map, shown at 936x432 */
+    {
+        /* A part asked for before the stream: VPP set up whole for the
+         * sequence, then reset for the part; each picture waited for and
+         * given the part's rect, out at the part's size. Unset at a
+         * picture: VPP reset whole, no wait. Another mid-sequence: at the
+         * next picture, the first never the same as one before; a late
+         * picture as any other. */
+        Run r("");
+        r.dec.set_part(host);
+        r.part = host;
+        r.ow = 936;
+        r.oh = 432;
+        r.sequence(kCarPlay, 3, 1);
+        expect(count("vpp-init 0,0,1088,480") == 1 && count("vpp-reset 24,0,1040,480 936x432") == 1,
+               "part: VPP set up whole for the sequence, then reset for the part");
+        expect(count("vpp 24,0,1040,480") == 3 && count("decode-sync") == 3, "part: each picture waited for, in its rect");
+        expect(r.pictures == std::vector<uint8_t>({1, 2, 3}) && r.whole, "part: every picture");
+        r.dec.set_part(OutputPart());
+        r.part = OutputPart();
+        r.ow = 1088;
+        r.oh = 480;
+        r.feed(nullptr, false, 3);
+        expect(count("vpp-reset 0,0,1088,480 1088x480") == 1 && count("vpp 0,0,1088,480") == 1 && count("decode-sync") == 3,
+               "part unset: VPP reset whole, the picture whole without the wait");
+        expect(r.frames.back() == 3, "part unset: the first picture packed, not the same as the part's");
+        const OutputPart q{100, 40, 600, 400, 300, 200};
+        r.dec.set_part(q);
+        r.part = q;
+        r.ow = 300;
+        r.oh = 200;
+        r.feed(nullptr, false, 5);
+        r.feed(nullptr, false, 5);
+        expect(count("vpp-reset 100,40,600,400 300x200") == 1 && count("vpp 100,40,600,400") == 2,
+               "a part mid-sequence: from the next picture");
+        expect(r.frames.size() == 6 && r.frames[4] == 5 && r.frames[5] == 0, "a part's pictures compared as any");
+        r.feed(nullptr, false, 6, false);
+        expect(r.late() && r.pictures.back() == 6 && count("vpp 100,40,600,400") == 3, "a part's late picture");
+    }
+    {
+        /* With src_crop: the part of the crop of each picture. 24..1064 of
+         * 1088 is 28.2..1251.8 of 1280: 28..1252, all of its 564 rows. */
+        Run r(kAndroidAutoCrop);
+        r.dec.set_part(host);
+        r.part = host;
+        r.ow = 936;
+        r.oh = 432;
+        r.sequence(kAndroidAuto, 2, 10);
+        expect(count("vpp-init 0,0,1280,564") == 1 && count("vpp-reset 28,0,1224,564 936x432") == 1,
+               "part with src_crop: VPP set up for the crop, then reset for its part");
+        expect(count("vpp 28,0,1224,564") == 2 && r.pictures == std::vector<uint8_t>({10, 11}),
+               "part with src_crop: each picture in the part's rect of its crop");
+    }
+    {
+        /* A part VPP's reset returns a positive warning for (e.g.
+         * MFX_WRN_INCOMPATIBLE_VIDEO_PARAM = 5): accepted, not refused. */
+        Run rw("");
+        fake_msdk::reset_status = 5;
+        fake_msdk::reset_faults = 1;
+        rw.dec.set_part(host);
+        rw.part = host;
+        rw.ow = 936;
+        rw.oh = 432;
+        rw.sequence(kCarPlay, 2, 1);
+        expect(count("vpp-reset 24,0,1040,480 936x432") == 1 && count("vpp 24,0,1040,480") == 2 &&
+                   rw.pictures == std::vector<uint8_t>({1, 2}),
+               "reset warning (sts > 0): part accepted, not refused");
+        fake_msdk::reset_status = 0;
+        fake_msdk::reset_faults = 0;
+    }
+    {
+        /* A part VPP's reset refuses: logged, VPP reset whole, the pictures
+         * whole, not asked again in the sequence; asked again in the next
+         * (a larger stream). */
+        Run r("");
+        fake_msdk::reset_status = -15;
+        fake_msdk::reset_faults = 1;
+        r.dec.set_part(host);
+        r.sequence(kCarPlay, 3, 1);
+        expect(count("vpp-reset 24,0,1040,480 936x432") == 1 && count("vpp-reset 0,0,1088,480 1088x480") == 1,
+               "reset refused: asked once in the sequence, VPP reset whole");
+        expect(count("vpp 0,0,1088,480") == 3 && r.pictures == std::vector<uint8_t>({1, 2, 3}),
+               "reset refused: every picture whole");
+        r.part = host;
+        r.ow = 936;
+        r.oh = 432;
+        r.sequence(kAndroidAuto, 1, 4);
+        expect(count("vpp-reset 28,0,1224,720 936x432") == 1 && r.pictures.back() == 4,
+               "reset refused: asked again in the next sequence");
+    }
+    {
+        /* The whole output's reset failing too: VPP closed and set up again. */
+        Run r("");
+        fake_msdk::reset_status = -15;
+        fake_msdk::reset_faults = 2;
+        r.dec.set_part(host);
+        r.sequence(kCarPlay, 2, 1);
+        expect(count("vpp-init 0,0,1088,480") == 2 && r.pictures == std::vector<uint8_t>({1, 2}),
+               "both resets refused: VPP set up again whole, every picture whole");
+    }
+    {
+        /* A part VPP is not used for (more than 8 times smaller): no reset,
+         * every picture whole. */
+        Run r("");
+        r.dec.set_part(OutputPart{0, 0, 1088, 480, 128, 32});
+        r.sequence(kCarPlay, 2, 1);
+        expect(count_prefix("vpp-reset") == 0 && count("vpp 0,0,1088,480") == 2, "a part too small: whole pictures");
+    }
+    {
+        /* With src_crop the limit is VPP's: 1088x480 of the output at 136x60
+         * is 8 times, but VPP would scale 1280x564 of its input, 9.4 times:
+         * refused, every picture whole (the CPU scales it). */
+        Run r(kAndroidAutoCrop);
+        r.dec.set_part(OutputPart{0, 0, 1088, 480, 136, 60});
+        r.sequence(kAndroidAuto, 2, 1);
+        expect(count_prefix("vpp-reset") == 0 && count("vpp 0,0,1280,564") == 2,
+               "a part 8 times smaller in the output, more in src_crop's input: whole pictures");
+    }
+    isolated("VPP not set up again after a failed whole set-up", [&host] {
+        /* A part made, then unset: the whole output's reset refused and its
+         * set-up after closing VPP failing too: one error, the pictures
+         * whole, not tried again at each picture of the sequence. */
+        fault("VPP_Init", -3, 1);
+        Run r("", 0, true);
+        r.dec.set_part(host);
+        r.part = host;
+        r.ow = 936;
+        r.oh = 432;
+        r.feed(kCarPlay, true, 1);
+        fake_msdk::reset_status = -15;
+        fake_msdk::reset_faults = 100;
+        r.dec.set_part(OutputPart());
+        r.part = OutputPart();
+        r.ow = 1088;
+        r.oh = 480;
+        const int errors = cld::log_errors;
+        for (uint8_t c = 2; c <= 4; c++)
+            r.feed(nullptr, false, c);
+        expect(cld::log_errors - errors == 1 && count("vpp-reset 0,0,1088,480 1088x480") == 1 &&
+                   count_prefix("vpp-init") == 2 && r.pictures == std::vector<uint8_t>({1, 2, 3, 4}),
+               "the whole output's set-up failing: one error, not one a picture");
+    });
+    isolated("a VPP run failing with a part", [&host] {
+        fault("VPP_Run", -17, 1, 1);
+        Run r("", 0, true);
+        r.dec.set_part(host);
+        r.part = host;
+        r.ow = 936;
+        r.oh = 432;
+        r.feed(kCarPlay, true, 1);
+        r.part = OutputPart();
+        r.ow = 1088;
+        r.oh = 480;
+        r.feed(nullptr, false, 2);
+        r.feed(nullptr, false, 3);
+        expect(r.pictures == std::vector<uint8_t>({1, 3}), "a VPP run failing with a part: that picture lost, then whole");
+        expect(count("vpp-reset 0,0,1088,480 1088x480") == 1 && count("vpp-reset 24,0,1040,480 936x432") == 1,
+               "a VPP run failing with a part: VPP reset whole, the part not asked again");
+        expect(count("vpp-out shifted") == 0, "a VPP run failing with a part: GPU copy kept");
+    });
+    {
+        /* A B slice switches the running sequence to display order at the next
+         * SPS; flush()/stop() clears reorder so a fresh stream without B slices
+         * starts in decoding order again. */
+        Run r("");
+        r.feed(kCarPlay, true, 1);
+        expect(!r.dec.display_order(), "reorder: initial sequence starts in decoding order");
+        /* Real B-slice NAL (type 1, first_mb=0, slice_type=6) appended to a fake frame. */
+        const uint8_t b_nal[] = {0x00, 0x00, 0x00, 0x01, 0x01, 0x9e, 0x45, 0xe4, 0x27, 0xff, 0x63, 0x41};
+        std::string err;
+        r.dec.feed(b_nal, sizeof b_nal, r.sink(), &err, true, true);
+        r.feed(kCarPlay, true, 2);
+        expect(r.dec.display_order(), "reorder: B slice switches the next SPS to display order");
+        r.dec.flush(r.sink());
+        r.feed(kCarPlay, true, 3);
+        expect(!r.dec.display_order(), "reorder: reset on stop/flush so a new stream returns to decoding order");
     }
     if (failures) {
         fprintf(stderr, "decoder_test: %d failures\n", failures);

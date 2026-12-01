@@ -10,7 +10,8 @@
  * `deactivate`, `mguHmi`, `keepRunning`, ...) and leaves `requires` and
  * `uninstallable` to the catalog, as mgu-store's `deploy/hu artifact`; a malformed
  * `requires` or `mguHmi` is refused; the build tree takes each submodule at
- * the commit HEAD records, and refuses one its checkout lacks; and this
+ * the commit HEAD records, and refuses one its checkout lacks; a unit's
+ * `runsInSafeMode` reaches the artifact; and this
  * repository's Waze chain is
  * declared: the app (for iDrive 7) requires waze-on-cluster, which requires
  * cluster-render and a deploy tool that runs install hooks, and has both
@@ -25,6 +26,8 @@
  * any number of changes, keeps a version not released yet, resolves
  * "requires" of "next" and turns the CHANGELOG's Unreleased section into the
  * version's; an app's staged tree has no version in its folder name.
+ * Icons: an app's catalog entry names <id>.png with the sha256 of the PNG
+ * its entry point shows; a tool's names none.
  *
  *   node release/test/release_test.js
  */
@@ -35,7 +38,7 @@ const path = require('path');
 const zlib = require('zlib');
 const cp = require('child_process');
 const { buildArtifact } = require('../tool_artifact.js');
-const { components, catalogEntry, catalogTexts, retext, exportHead, bumpVersion, releaseChangelog, plan, writePlan,
+const { components, catalogEntry, catalogTexts, retext, unmetRequires, exportHead, bumpVersion, releaseChangelog, plan, writePlan,
     prLabels } = require('../release.js');
 const catalog = require('../catalog.js');
 
@@ -98,6 +101,22 @@ test('a tool artifact keeps the fields the deploy tool reads', () => {
     assert.strictEqual(m.uninstallable, undefined, 'the catalog\'s');
     assert.strictEqual(m.mguProvides, undefined, 'only fields the tool sets');
     assert.deepStrictEqual(m.files.map((f) => f.path), ['hook.js']);
+});
+
+test('a tool artifact keeps runsInSafeMode on the units that set it, and nothing on the others', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-rel-test-'));
+    const dir = fixtureTool(root, Object.assign({}, FIXTURE, { units: [
+        { name: 'fixture-tool.service', from: 'systemd/fixture-tool.service' },
+        { name: 'fixture-tool-boot.service', from: 'systemd/fixture-tool.service', runsInSafeMode: true }] }));
+    const m = JSON.parse(untgz(buildArtifact(dir, path.join(root, 'out')))['component.json'].toString('utf8'));
+    assert.deepStrictEqual(m.units, [{ name: 'fixture-tool.service' }, { name: 'fixture-tool-boot.service', runsInSafeMode: true }]);
+});
+
+test('waze-on-cluster\'s units that put CarPlay and aapd back run in safe mode; the rest do not', () => {
+    const c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'native', 'waze-on-cluster', 'component.json'), 'utf8'));
+    assert.deepStrictEqual(c.units.filter((u) => u.runsInSafeMode === true).map((u) => u.name),
+        ['waze-on-cluster-boot.service', 'waze-on-cluster-aa-boot.service', 'waze-on-cluster-recovery.service']);
+    assert.ok(c.units.every((u) => u.runsInSafeMode === undefined || u.runsInSafeMode === true));
 });
 
 test('a tool catalog entry carries requires, mguHmi and uninstallable; the catalog check accepts it', () => {
@@ -167,9 +186,10 @@ test('the Waze chain: app -> waze-on-cluster -> cluster-render and a hook-runnin
     assert.ok(catalog.compareVersions(tool.version, app.requires['waze-on-cluster']) >= 0,
         'the tool meets the app\'s requirement');
     assert.deepStrictEqual(Object.keys(tool.requires), ['mgu-deploy', 'cluster-render'], 'the deploy tool installs first');
-    assert.strictEqual(tool.requires['mgu-deploy'], '0.7.11', 'hooks, and recmgr and crashNames names on the lists');
-    assert.ok(catalog.compareVersions(renderer.version, tool.requires['cluster-render']) >= 0,
-        'the renderer released beside it meets the tool\'s minimum');
+    assert.strictEqual(tool.requires['mgu-deploy'], '0.8.35', 'hooks, recmgr and crashNames names on the lists, the deactivate before a rollback or downgrade, and recmgr-seen.json');
+    const needs = tool.requires['cluster-render'];
+    assert.ok(needs === 'next' || (catalog.SEMVER.test(needs) && catalog.compareVersions(renderer.version, needs) >= 0),
+        'the renderer released beside it meets the tool\'s minimum, or is the one released with it');
     assert.deepStrictEqual(renderer.requires, { 'mgu-deploy': '0.4.0' });
     assert.deepStrictEqual(tool.mguHmi, ['ID7']);
     const c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'native', 'waze-on-cluster', 'component.json'), 'utf8'));
@@ -180,14 +200,16 @@ test('the Waze chain: app -> waze-on-cluster -> cluster-render and a hook-runnin
     // neither is started or restarted by the deploy tool
     assert.ok(c.recmgr.includes('carplay') && c.recmgr.includes('waze-on-cluster-boot'));
     assert.ok(!c.restart.some((u) => /^(carplay|waze-on-cluster-boot)\.service$/.test(u)));
-    // the shutdown record's drop-in and carplay's, removed with the tool;
-    // patchd restarts carplay only once systemd loaded the latter where the
-    // deploy tool writes it
+    // the shutdown record's drop-in, carplay's and aapd's, removed with the
+    // tool; patchd restarts carplay only once systemd loaded carplay's where
+    // the deploy tool writes it; aapd's reads the env file of a start armed
+    // in memory
     assert.deepStrictEqual(c.dropins.map((d) => [d.unit, d.name]),
-        [['var-opt-ro.service', '50-waze-on-cluster.conf'], ['carplay.service', '50-waze-on-cluster.conf']]);
+        [['var-opt-ro.service', '50-waze-on-cluster.conf'], ['carplay.service', '50-waze-on-cluster.conf'], ['aapd.service', '50-waze-on-cluster.conf']]);
     const woc = path.join(__dirname, '..', '..', 'native', 'waze-on-cluster');
     c.dropins.forEach((d) => assert.ok(fs.existsSync(path.join(woc, d.from)), d.from));
     assert.ok(/^SuccessExitStatus=SIGKILL$/m.test(fs.readFileSync(path.join(woc, c.dropins[1].from), 'utf8')));
+    assert.ok(/^EnvironmentFile=-\/run\/woc-preload\/aapd\.env$/m.test(fs.readFileSync(path.join(woc, c.dropins[2].from), 'utf8')));
     assert.ok(fs.readFileSync(path.join(woc, 'patch', 'patchd.js'), 'utf8')
         .includes(`'/etc/systemd/system/${c.dropins[1].unit}.d/${c.dropins[1].name}'`));
     assert.deepStrictEqual(renderer.mguHmi, ['ID7', 'ID8'], 'the renderer serves iDrive 8 too');
@@ -376,6 +398,19 @@ test('versions: a CHANGELOG without what changed stops the release; "next" names
     assert.throws(() => components(r.root), /names a component of this repository only/);
 });
 
+test('icons: the app\'s entry names <id>.png with the sha256 of the PNG its entry point shows; a tool\'s none', () => {
+    const app = components().find((c) => c.id === 'robertn_waze_cluster');
+    const png = path.join(__dirname, '..', '..', 'apps', 'robertn_waze_cluster', 'package', 'rhmiData', 'variantGroups', 'Common',
+        'images', 'robertn_waze_cluster_icon.png');
+    const sha = require('crypto').createHash('sha256').update(fs.readFileSync(png)).digest('hex');
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-rel-icon-'));
+    fs.writeFileSync(path.join(out, 'a.tgz'), 'x');
+    const entry = catalogEntry(app, path.join(out, 'a.tgz'));
+    assert.strictEqual(entry.icon, 'robertn_waze_cluster.png');
+    assert.strictEqual(entry.iconSha256, sha);
+    components().filter((c) => c.kind === 'tool').forEach((c) => assert.strictEqual(catalogEntry(c, path.join(out, 'a.tgz')).icon, undefined));
+});
+
 test('an app\'s staged tree has no version in its folder name', () => {
     const app = components().find((c) => c.kind === 'app');
     assert.ok(!app.tree.includes('@'), app.tree);
@@ -387,6 +422,50 @@ test('an app\'s staged tree has no version in its folder name', () => {
     fs.writeFileSync(path.join(dir, 'robertn_x@1.0.0', 'package.json'), '{ "name": "robertn_x", "version": "1.0.0", "mguLocalOnly": true }');
     fs.writeFileSync(path.join(dir, 'mgu-app.json'), '{ "schema": 1, "id": "robertn_x", "version": "1.0.0", "tree": "robertn_x@1.0.0" }');
     assert.throws(() => components(root), /without a version in its name/);
+});
+
+test('unmetRequires: same-repo requirements must be met; external catalog components like mgu-deploy are allowed', () => {
+    const known = ['robertn_waze_cluster', 'waze-on-cluster', 'cluster-render'];
+    const current = new Map([
+        ['cluster-render', { id: 'cluster-render', version: '0.2.0', requires: { 'mgu-deploy': '0.4.0' } }],
+        ['waze-on-cluster', { id: 'waze-on-cluster', version: '0.14.18', requires: { 'mgu-deploy': '0.7.17', 'cluster-render': '0.2.0' } }]
+    ]);
+    const app = (min) => ({ id: 'robertn_waze_cluster', version: '0.6.18', requires: { 'waze-on-cluster': min } });
+    assert.deepStrictEqual(unmetRequires([app('0.14.18')], current, known), [],
+        'met same-repo requirement and external mgu-deploy pass');
+    assert.match(unmetRequires([app('0.14.19')], current, known).join(),
+        /needs waze-on-cluster 0\.14\.19, but the catalog would have waze-on-cluster 0\.14\.18/);
+    assert.deepStrictEqual(
+        unmetRequires([app('0.14.19'), { id: 'waze-on-cluster', version: '0.14.19', requires: { 'mgu-deploy': '0.7.17', 'cluster-render': '0.2.0' } }],
+            current, known),
+        [], 'requirement satisfied by the same publish run passes');
+    assert.match(unmetRequires([app('0.14.19')], new Map(), known).join(),
+        /needs waze-on-cluster 0\.14\.19, which the catalog would not have/);
+    // a removed same-repo component passed in known is still caught
+    assert.match(unmetRequires([], new Map([['waze-on-cluster', { id: 'waze-on-cluster', version: '0.14.18', requires: { 'cluster-render': '0.2.0' } }]]), known).join(),
+        /needs cluster-render 0\.2\.0, which the catalog would not have/);
+    assert.match(unmetRequires([{ id: 'a', version: '1.0.0', requires: { a: '1.0.0' } }], new Map(), ['a']).join(),
+        /requires itself/);
+});
+
+test('writePlan: regex metacharacters in a required component id match literally', () => {
+    const r = versionRepo();
+    const dot = fixtureTool(r.root, Object.assign({}, FIXTURE, { id: 'a.x', version: '1.0.0', requires: undefined }));
+    fs.writeFileSync(path.join(dot, 'CHANGELOG.md'), '# Changelog\n\n## 1.0.0\n\nFirst.\n');
+    const g = (args) => cp.execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
+        .concat(args), { cwd: r.root, encoding: 'utf8' }).trim();
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'add a.x']);
+    g(['tag', 'a.x@1.0.0']);
+    r.change('native/a.x/hook.js', 'console.log(1);\n');
+    fs.writeFileSync(path.join(dot, 'CHANGELOG.md'), '# Changelog\n\n## Unreleased\n\nFix.\n\n## 1.0.0\n\nFirst.\n');
+    g(['add', '.']);
+    g(['commit', '-q', '-m', 'change a.x']);
+    r.change('native/b/component.json', JSON.stringify(Object.assign(r.json('b'),
+        { requires: { 'a.x': 'next' }, description: '"aZx": "next"' }), null, 2));
+    assert.deepStrictEqual(r.stamp(['b']), ['a.x@1.0.1', 'b@2.0.1']);
+    assert.strictEqual(r.json('b').requires['a.x'], '1.0.1');
+    assert.strictEqual(r.json('b').description, '"aZx": "next"', 'literal dot did not match aZx');
 });
 
 let failed = 0;

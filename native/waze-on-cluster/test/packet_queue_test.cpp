@@ -5,10 +5,10 @@
  * says how many went before it; a consumer that stalls for a while within
  * the queue's headroom loses nothing; large datagrams leave no large buffer
  * behind; each packet says how long it waited and whether a later frame
- * waits behind it. With that, a decoder slower than the stream that skips
- * the pictures of frames with a later one waiting (video_producer.h) keeps
- * the wait bounded and decodes every frame, and a fast one shows every
- * frame. */
+ * waits behind it; wake ends a pop's wait. With that, a decoder slower than
+ * the stream that skips the pictures of frames with a later one waiting
+ * (video_producer.h) keeps the wait bounded and decodes every frame, and a
+ * fast one shows every frame. */
 #include <algorithm>
 #include <cstdio>
 #include <future>
@@ -100,7 +100,12 @@ int main()
         for (uint32_t i = 0; i < 6; i++)
             order = order && q.pop(&p, 0) && id(p) == i && p.dropped == 0 && p.source == (i < 5 ? 1 : 2);
         ok("packets come out in order, with their sizes and sources", order && p.data.size() == 1400);
-        ok("an empty queue times out", !q.pop(&p, 10));
+        const int64_t t0 = PacketQueue::now_us();
+        ok("an empty queue with 0 ms timeout returns at once", !q.pop(&p, 0) && PacketQueue::now_us() - t0 < 50000);
+        const int64_t t1 = PacketQueue::now_us();
+        const bool got = q.pop(&p, 20);
+        const int64_t waited = PacketQueue::now_us() - t1;
+        ok("an empty queue times out on the monotonic clock", !got && waited >= 15000 && waited < 500000);
     }
     {
         /* 8 slots, 12 pushed: the 4 oldest go, and packet 4 says so. */
@@ -165,6 +170,14 @@ int main()
             popped = popped && q.pop(&p, 0);
         }
         ok("stream-sized ones keep their buffers", popped && q.held_bytes() >= 1400);
+        for (int i = 0; i < 1000; i++)
+            push_n(q, (uint32_t)i, 1, 1400, 1);
+        size_t drained = 0;
+        while (q.try_pop(&p))
+            drained++;
+        ok("freelist bounds steady-state held bytes across 4096 slots",
+           drained == 1000 && q.held_bytes() <= PacketQueue::kMaxFree * PacketQueue::kKeepBytes &&
+               q.held_bytes() >= 1400);
     }
     {
         /* Three 60 KB datagrams, then one of 150 KB that only fits once all
@@ -250,6 +263,29 @@ int main()
                     fast.pictures, fast.decoded, (long long)(fast.max_wait_us / 1000));
         ok("a decoder faster than the stream shows every frame",
            fast.decoded == 20 && fast.in_order && fast.pictures == 20);
+    }
+    {
+        /* wake ends a pop's wait at once, or the next pop's; a packet
+         * waiting still comes out. */
+        PacketQueue q(8, 1 << 20);
+        PacketQueue::Packet p;
+        auto waker = std::async(std::launch::async, [&q] {
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            q.wake();
+        });
+        const int64_t t0 = PacketQueue::now_us();
+        const bool got = q.pop(&p, 5000);
+        const int64_t waited = PacketQueue::now_us() - t0;
+        waker.get();
+        ok("wake: a waiting pop returns false at once", !got && waited < 2000000);
+        q.wake();
+        const int64_t t2 = PacketQueue::now_us();
+        ok("wake: before a pop, that pop returns at once", !q.pop(&p, 5000) && PacketQueue::now_us() - t2 < 2000000);
+        const int64_t t1 = PacketQueue::now_us();
+        ok("wake: once", !q.pop(&p, 100) && PacketQueue::now_us() - t1 >= 90000);
+        push_n(q, 7, 1, 32, 1);
+        q.wake();
+        ok("wake: a packet waiting still comes out", q.pop(&p, 0) && p.data.size() == 32);
     }
     if (failures) {
         std::printf("%d check(s) failed\n", failures);

@@ -118,6 +118,32 @@ function hmiOf(c, where) {
     return h;
 }
 
+/* An app's icon, the one the car's app list shows: the PNG its staged
+ * tree's rhmiData/application.json names on its first entry point, in the
+ * first variant group's resourcesPath that has it, else resources/, as
+ * mgu-store's updater looks for it (native/mgu-updater/js/sources.js
+ * entryIcons); { file, sha256 }, or undefined without a PNG of at most
+ * 128 KiB, the most the Store draws. */
+const ICON_BYTES = 128 << 10;
+function appIcon(stagedDir) {
+    const rhmi = path.join(stagedDir, 'rhmiData');
+    const app = readJson(path.join(rhmi, 'application.json')).application;
+    const name = app && Array.isArray(app.entryPoints) && app.entryPoints[0] && app.entryPoints[0].icon;
+    if (typeof name !== 'string' || !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$/.test(name)) {
+        return undefined;
+    }
+    const dirs = (Array.isArray(app.variantGroups) ? app.variantGroups : [])
+        .map((g) => (g && typeof g.resourcesPath === 'string' ? g.resourcesPath.replace(/^\.\//, '').replace(/\/+$/, '') : ''))
+        .filter((d) => d && d[0] !== '/' && d.split('/').every((x) => x && x !== '.' && x !== '..'))
+        .concat(['resources']);
+    const file = dirs.map((d) => path.join(rhmi, d, name)).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+    const b = file ? fs.readFileSync(file) : null;
+    if (!b || b.length > ICON_BYTES || b.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') {
+        return undefined;
+    }
+    return { file, sha256: crypto.createHash('sha256').update(b).digest('hex') };
+}
+
 /* Every releasable component in a repo tree (the working tree or an export). */
 function components(root = REPO) {
     const out = [];
@@ -161,6 +187,7 @@ function components(root = REPO) {
             dir: `apps/${id}`,
             title: appTitle(stagedDir),
             description: pkg.description || '',
+            icon: appIcon(stagedDir),
             release,
             build: manifest ? 'unit' : null,
             requires: requiresOf(release, `apps/${id}/release.json`),
@@ -312,6 +339,9 @@ function copyLocalInputs(c, exportDir) {
  * package carries it (mgu-app.json "tree" too). */
 function stageTree(c, exportDir) {
     const staged = `${c.id}@${c.version}`;
+    if (c.tree === staged) {
+        return;
+    }
     fs.renameSync(path.join(exportDir, c.dir, c.tree), path.join(exportDir, c.dir, staged));
     if (c.manifest) {
         const file = path.join(exportDir, c.dir, 'mgu-app.json');
@@ -319,6 +349,25 @@ function stageTree(c, exportDir) {
         m.tree = staged;
         fs.writeFileSync(file, JSON.stringify(m, null, 2) + '\n');
     }
+}
+
+/* An app's shipped files in the build export (its staged tree named as the
+ * package carries it), by path: their sha256. */
+function shippedFiles(c, exportDir) {
+    const out = new Map();
+    const walk = (rel) => {
+        const p = path.join(exportDir, rel);
+        if (!fs.existsSync(p)) {
+            return;
+        }
+        if (isDir(p)) {
+            fs.readdirSync(p).forEach((n) => walk(`${rel}/${n}`));
+        } else {
+            out.set(rel, sha256(p));
+        }
+    };
+    c.shipped.map((rel) => rel.replace(`${c.dir}/${c.tree}`, `${c.dir}/${c.id}@${c.version}`)).forEach(walk);
+    return out;
 }
 
 function buildOne(c, exportDir) {
@@ -339,11 +388,18 @@ function buildIn(c, exportDir, env) {
     if (c.kind === 'app') {
         copyLocalInputs(c, exportDir);
         stageTree(c, exportDir);
+        const before = shippedFiles(c, exportDir);
         const r = cp.spawnSync(c.release.build, { cwd: path.join(exportDir, c.dir), env, shell: true,
             stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20 });
         if (r.status !== 0) {
             process.stderr.write(String(r.stdout).slice(-4000) + String(r.stderr).slice(-4000));
             throw new Error(`${c.id}: build "${c.release.build}" failed (${r.error ? r.error.message : r.signal || `exit ${r.status}`})`);
+        }
+        const after = shippedFiles(c, exportDir);
+        const changed = [...new Set([...before.keys(), ...after.keys()])].filter((f) => before.get(f) !== after.get(f));
+        if (changed.length) {
+            throw new Error(`${c.id}: the build wrote ${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}: ` +
+                'build it in the repository and commit what it writes');
         }
         artifact = path.join(exportDir, c.artifact);
     } else {
@@ -406,6 +462,11 @@ function catalogEntry(c, file) {
     if (c.texts) {
         entry.texts = c.texts;
     }
+    // an app's icon, published beside the catalog as <id>.png
+    if (c.icon) {
+        entry.icon = `${c.id}.png`;
+        entry.iconSha256 = c.icon.sha256;
+    }
     return entry;
 }
 
@@ -421,6 +482,10 @@ function build(ids, outDir, failed) {
         const entries = [];
         list.forEach((c) => {
             process.stdout.write(`building ${c.id}@${c.version} ... `);
+            // the icon beside the artifact, before the build stages the tree it is in
+            if (c.icon) {
+                fs.copyFileSync(c.icon.file, path.join(outDir, `${c.id}.png`));
+            }
             let file;
             try {
                 file = buildOne(c, exportDir);
@@ -493,16 +558,23 @@ function cmdBuild(ids) {
 
 function cmdCheck(ids) {
     warnDirty();
-    const a = build(ids, fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-check-a-')));
-    const b = build(ids, fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-check-b-')));
-    let ok = true;
-    a.forEach((e, i) => {
-        const same = e.artifact.sha256 === b[i].artifact.sha256;
-        ok = ok && same;
-        console.log(`${same ? 'reproducible' : 'DIFFERS'}  ${e.id}@${e.version}`);
-    });
-    if (!ok) {
-        process.exitCode = 1;
+    const dirA = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-check-a-'));
+    const dirB = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-check-b-'));
+    try {
+        const a = build(ids, dirA);
+        const b = build(ids, dirB);
+        let ok = true;
+        a.forEach((e, i) => {
+            const same = e.artifact.sha256 === b[i].artifact.sha256;
+            ok = ok && same;
+            console.log(`${same ? 'reproducible' : 'DIFFERS'}  ${e.id}@${e.version}`);
+        });
+        if (!ok) {
+            process.exitCode = 1;
+        }
+    } finally {
+        fs.rmSync(dirA, { recursive: true, force: true });
+        fs.rmSync(dirB, { recursive: true, force: true });
     }
 }
 
@@ -559,7 +631,7 @@ function writeRequires(root, c, resolved) {
     const file = path.join(root, c.dir, c.kind === 'app' ? 'release.json' : 'component.json');
     let text = fs.readFileSync(file, 'utf8');
     Object.keys(resolved).forEach((id) => {
-        const from = new RegExp(`("${id}"\\s*:\\s*)"${NEXT}"`);
+        const from = new RegExp(`("${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"\\s*:\\s*)"${NEXT}"`);
         if (!from.test(text)) {
             throw new Error(`${path.relative(root, file)}: no "${id}": "${NEXT}"`);
         }
@@ -801,6 +873,34 @@ function cmdVersions(base) {
     }
 }
 
+/* What the catalog this run publishes would require from this repository
+ * (known: the repository's component ids and any removed in this run) but not
+ * hold, at that version or newer: the car installs requirements first, so each
+ * same-repo requirement must be there. External requirements (from another
+ * catalog, such as mgu-deploy) are not checked here. */
+function unmetRequires(uploads, current, known) {
+    const final = new Map([...current.values()].map((e) => [e.id, e]));
+    uploads.forEach((e) => final.set(e.id, e));
+    const local = known ? new Set(known) : null;
+    const unmet = [];
+    final.forEach((e) => {
+        Object.keys(e.requires || {}).forEach((dep) => {
+            const d = final.get(dep);
+            if (dep === e.id) {
+                unmet.push(`${e.id}@${e.version} requires itself`);
+            } else if (d) {
+                if (compareVersions(d.version, e.requires[dep]) < 0) {
+                    unmet.push(`${e.id}@${e.version} needs ${dep} ${e.requires[dep]}, ` +
+                        `but the catalog would have ${dep} ${d.version}`);
+                }
+            } else if (!local || local.has(dep)) {
+                unmet.push(`${e.id}@${e.version} needs ${dep} ${e.requires[dep]}, which the catalog would not have`);
+            }
+        });
+    });
+    return unmet;
+}
+
 function cmdPublish(ids, dryRun, stamped) {
     if (git(['status', '--porcelain', '--untracked-files=no'])) {
         throw new Error('commit first: publish builds HEAD and records its commit in the catalog');
@@ -830,63 +930,77 @@ function cmdPublish(ids, dryRun, stamped) {
         ids = [...new Set(fs.readFileSync(STAMPED, 'utf8').split(/\s+/).filter(Boolean).concat(lagging.map((c) => c.id)))];
     }
     const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-publish-'));
-    const skipped = [];
-    // built twice: a version publishes only when both builds give the same
-    // bytes; with --stamped and nothing to publish, nothing is built
-    const none = stamped && !ids.length;
-    const built = none ? [] : build(ids, staging, skipped);
-    const again = built.length ? build(built.map((e) => e.id), fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-publish-b-')), skipped) : [];
-    const uploads = [];
-    const all = components();
-    built.forEach((e) => {
-        const p = current.get(e.id);
-        const b = again.find((x) => x.id === e.id);
-        const next = Object.keys(e.requires || {}).filter((id) => e.requires[id] === NEXT);
-        if (!b || b.artifact.sha256 !== e.artifact.sha256) {
-            skipped.push(`${e.id}@${e.version} builds differently each time`);
-        } else if (next.length) {
-            skipped.push(`${e.id}@${e.version} requires ${next.join(', ')} "${NEXT}": stamp first`);
-        } else if (p && p.version === e.version && p.artifact.sha256 !== e.artifact.sha256) {
-            skipped.push(`${e.id}@${e.version} is published with other content: stamp gives it its next version`);
-        } else if (p && compareVersions(e.version, p.version) < 0) {
-            skipped.push(`${e.id}@${e.version} is older than the published ${p.version}`);
-        } else if (!p || p.version !== e.version) {
-            uploads.push(e);
+    let stagingB = null;
+    try {
+        const skipped = [];
+        // built twice: a version publishes only when both builds give the same
+        // bytes; with --stamped and nothing to publish, nothing is built
+        const none = stamped && !ids.length;
+        const built = none ? [] : build(ids, staging, skipped);
+        const again = built.length ? build(built.map((e) => e.id), (stagingB = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-publish-b-'))), skipped) : [];
+        const uploads = [];
+        const all = components();
+        built.forEach((e) => {
+            const p = current.get(e.id);
+            const b = again.find((x) => x.id === e.id);
+            const next = Object.keys(e.requires || {}).filter((id) => e.requires[id] === NEXT);
+            if (!b || b.artifact.sha256 !== e.artifact.sha256) {
+                skipped.push(`${e.id}@${e.version} builds differently each time`);
+            } else if (next.length) {
+                skipped.push(`${e.id}@${e.version} requires ${next.join(', ')} "${NEXT}": stamp first`);
+            } else if (p && p.version === e.version && p.artifact.sha256 !== e.artifact.sha256) {
+                skipped.push(`${e.id}@${e.version} is published with other content: stamp gives it its next version`);
+            } else if (p && compareVersions(e.version, p.version) < 0) {
+                skipped.push(`${e.id}@${e.version} is older than the published ${p.version}`);
+            } else if (!p || p.version !== e.version) {
+                uploads.push(e);
+            }
+        });
+        skipped.forEach((m) => console.log(`skipped: ${m}`));
+        if (skipped.length) {
+            process.exitCode = 1;
         }
-    });
-    skipped.forEach((m) => console.log(`skipped: ${m}`));
-    if (skipped.length) {
-        process.exitCode = 1;
-    }
-    // the entries carried over list their artifact as the target does (publish.js listedUrl)
-    const relisted = [...current.values()].filter((e) => !uploads.some((x) => x.id === e.id)).filter((e) => {
-        const url = publishTarget.listedUrl(e);
-        if (url === e.artifact.url) {
-            return false;
+        const unmet = unmetRequires(uploads, current, [...inRepo, ...removed]);
+        if (unmet.length) {
+            throw new Error(`nothing published: ${unmet.join('; ')}`);
         }
-        e.artifact.url = url;
-        return true;
-    });
-    // the entries carried over list their titles and descriptions in other languages as release/texts has them
-    const retexted = retext([...current.values()].filter((e) => !uploads.some((x) => x.id === e.id)), all);
-    if (!uploads.length && !removed.length && !relisted.length && !retexted.length) {
-        console.log('nothing new to publish');
-        return;
+        // the entries carried over list their artifact as the target does (publish.js listedUrl)
+        const relisted = [...current.values()].filter((e) => !uploads.some((x) => x.id === e.id)).filter((e) => {
+            const url = publishTarget.listedUrl(e);
+            if (url === e.artifact.url) {
+                return false;
+            }
+            e.artifact.url = url;
+            return true;
+        });
+        // the entries carried over list their titles and descriptions in other languages as release/texts has them
+        const retexted = retext([...current.values()].filter((e) => !uploads.some((x) => x.id === e.id)), all);
+        if (!uploads.length && !removed.length && !relisted.length && !retexted.length) {
+            console.log('nothing new to publish');
+            return;
+        }
+        removed.forEach((id) => console.log(`${dryRun ? 'would remove' : 'removing'} ${id}: not in the repository`));
+        relisted.forEach((e) => console.log(`${dryRun ? 'would list' : 'listing'} ${e.id}@${e.version} at ${e.artifact.url}`));
+        retexted.forEach((e) => console.log(`${dryRun ? 'would list' : 'listing'} ${e.id}@${e.version} with its texts`));
+        uploads.forEach((e) => console.log(`${dryRun ? 'would publish' : 'publishing'} ${e.id}@${e.version}`));
+        if (dryRun) {
+            return;
+        }
+        uploads.forEach((e) => {
+            e.artifact.url = publishTarget.uploadArtifact(e, path.join(staging, e.artifact.name));
+            current.set(e.id, e);
+        });
+        // the icons before the catalog that names them
+        uploads.filter((e) => e.icon).forEach((e) => publishTarget.uploadCatalogAsset(path.join(staging, e.icon)));
+        const catalogFile = writeCatalog([...current.values()], staging);
+        publishTarget.uploadCatalog(catalogFile);
+        console.log(`catalog published to ${publishTarget.describe()}`);
+    } finally {
+        fs.rmSync(staging, { recursive: true, force: true });
+        if (stagingB) {
+            fs.rmSync(stagingB, { recursive: true, force: true });
+        }
     }
-    removed.forEach((id) => console.log(`${dryRun ? 'would remove' : 'removing'} ${id}: not in the repository`));
-    relisted.forEach((e) => console.log(`${dryRun ? 'would list' : 'listing'} ${e.id}@${e.version} at ${e.artifact.url}`));
-    retexted.forEach((e) => console.log(`${dryRun ? 'would list' : 'listing'} ${e.id}@${e.version} with its texts`));
-    uploads.forEach((e) => console.log(`${dryRun ? 'would publish' : 'publishing'} ${e.id}@${e.version}`));
-    if (dryRun) {
-        return;
-    }
-    uploads.forEach((e) => {
-        e.artifact.url = publishTarget.uploadArtifact(e, path.join(staging, e.artifact.name));
-        current.set(e.id, e);
-    });
-    const catalogFile = writeCatalog([...current.values()], staging);
-    publishTarget.uploadCatalog(catalogFile);
-    console.log(`catalog published to ${publishTarget.describe()}`);
 }
 
 function main(argv) {
@@ -917,5 +1031,5 @@ if (require.main === module) {
     }
 }
 
-module.exports = { components, catalogTexts, retext, compareVersions, catalogEntry, exportHead, bumpVersion, releaseChangelog,
+module.exports = { components, catalogTexts, retext, compareVersions, unmetRequires, catalogEntry, exportHead, bumpVersion, releaseChangelog,
     unreleasedOf, plan, writePlan, prLabels };

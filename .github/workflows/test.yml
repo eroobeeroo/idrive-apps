@@ -28,7 +28,8 @@ jobs:
   #   native/waze-on-cluster/  its jobs
   #   apps/<id>/               the app's tests
   #   native/<id>/test/        tests only: the tool's artifact leaves out test/
-  #   native/<id>/*.md, README.md, CONTRIBUTING.md, LICENSE, LICENSES/
+  #   native/<id>/*.md, README.md, CONTRIBUTING.md, AGENTS.md, CLAUDE.md,
+  #   LICENSE, LICENSES/
   #                            nothing (a nested
   #                            .md counts toward its tool's artifact)
   #   release/, tools/, .github/, any other path    every job
@@ -68,7 +69,7 @@ jobs:
                 continue
               fi
               case $f in
-              README.md|CONTRIBUTING.md|LICENSE|LICENSES/*) ;;
+              README.md|CONTRIBUTING.md|AGENTS.md|CLAUDE.md|LICENSE|LICENSES/*) ;;
               native/cluster-render/test/*) cr=true woc=true ;;
               native/cluster-render/*) cr=true woc=true ids="$ids native/cluster-render native/waze-on-cluster" ;;
               native/waze-on-cluster/test/*) woc=true ;;
@@ -120,7 +121,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.12.0
+      # Mesa's software GLES through EGL, for test/text_gl_check, which then
+      # fails instead of skipping where it cannot draw (CR_REQUIRE_GL)
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri
       - run: make -C native/cluster-render test
+        env:
+          CR_REQUIRE_GL: 1
 
   # this fork: camera-inspect, on every change (it builds in seconds)
   camera-inspect:
@@ -136,6 +142,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.cluster-render == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -165,12 +172,14 @@ jobs:
     needs: changes
     if: needs.changes.outputs.waze-on-cluster == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-image
       - run: make -C native/waze-on-cluster test-x86
+      - run: make -C native/waze-on-cluster test-preload
 
   # release.js check across two runners: two clean builds of each changed
   # component, compared byte for byte by the release job
