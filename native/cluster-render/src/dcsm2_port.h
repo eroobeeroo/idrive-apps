@@ -86,6 +86,8 @@ public:
     virtual void unmap_as(uint64_t client_handle, uint64_t scene) = 0;
     virtual void unfetch(uint64_t scene) = 0;
     virtual void slots() = 0;
+    /* Heartbeats wanted: true while content is held on the KOMBI. */
+    virtual void heartbeats(bool wanted) { (void)wanted; }
 };
 
 class Dcsm2Port : public Port {
@@ -175,6 +177,8 @@ private:
     void refuse(uint64_t scene, Content &c, Refusal r, const std::string &why, int64_t now_ms);
 
     Dcsm2Wire *wire_;
+    int hb_wanted_ = 0;   /* last told to the wire (it starts with none wanted) */
+    void sync_heartbeats();
     SlotManager *manager_ = nullptr;
     uint64_t hmi_handle_ = 1;
     bool up_ = false;

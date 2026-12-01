@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+On iDrive 7, cluster-render sends the KOMBI its heartbeats only while it has something on the cluster, so a locked car with nothing shown can go to sleep again instead of logging "no sleep in parking state" and a KOMBI secure ethernet fault.
+
 ## 0.8.19
 
 Build checks guard against timed-wait clock mismatches on iDrive 7.

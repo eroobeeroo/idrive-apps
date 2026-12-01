@@ -206,6 +206,15 @@ void Client::unfetch(const ContentId2 &c) {
     send(kReqUnfetchContent, wire::content_request(clientHandle_, c), true);
 }
 
+void Client::setHeartbeatWanted(bool wanted, bool linger) {
+    if (wanted) {
+        hbWanted_ = true;
+        return;
+    }
+    const bool was = hbWanted_.exchange(false);
+    hbLingerUntil_ = (was && linger) ? steady_ms() + kHeartbeatLinger.count() : 0;
+}
+
 void Client::requestSlotStatus() { send(kReqSlotStatusUpdate, {}, false); }
 
 void Client::send(vsomeip::method_t method, const uint8_t *data, size_t len, bool expectReply) {
@@ -282,7 +291,8 @@ void Client::onMessage(const std::shared_ptr<vsomeip::message> &m) {
 }
 
 // Sends heartbeat(clientID, counter, CLOCK_MONOTONIC ns) while Dcsm2 is
-// available, the counter counting up from 0, as HmiMain3D does. The loop
+// available and content is held on the KOMBI (setHeartbeatWanted), the
+// counter counting up from 0, as HmiMain3D does. The loop
 // sleeps rather than waiting on a condition variable: on the iDrive 7 unit
 // the system libstdc++ creates condition variables on CLOCK_MONOTONIC while
 // a timed wait compiled from the build toolchain's headers passes a
@@ -293,7 +303,15 @@ void Client::heartbeatLoop() {
     for (int i = 0; i < 8; i++)
         buf[i] = uint8_t(clientHandle_ >> (56 - 8 * i));
     while (running_) {
-        if (available_) {
+        const bool wanted = hbWanted_ || steady_ms() < hbLingerUntil_;
+        if (available_ && wanted && hbPaused_) {
+            std::lock_guard<std::mutex> l(hbMutex_);
+            hb_.resume();
+            hbPaused_ = false;
+        } else if (!wanted) {
+            hbPaused_ = true;
+        }
+        if (available_ && wanted) {
             bool request = false;
             if (heartbeatMode_ == HeartbeatMode::kRequest) {
                 std::lock_guard<std::mutex> l(hbMutex_);
@@ -344,6 +362,12 @@ void Client::checkHeartbeatSilence() {
 void HeartbeatTracker::sent(int64_t nowMs) {
     if (firstSentMs_ < 0) firstSentMs_ = nowMs;
     sent_++;
+}
+
+void HeartbeatTracker::resume() {
+    firstSentMs_ = -1;
+    lastReplyMs_ = -1;
+    silent_ = false;
 }
 
 HeartbeatStats HeartbeatTracker::stats(int64_t nowMs) const {

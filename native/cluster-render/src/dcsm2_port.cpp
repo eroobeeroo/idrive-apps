@@ -92,6 +92,7 @@ void Dcsm2Port::request(const TargetSpec &t)
     if (up_)
         fetches_.push_back(t.scene_id);
     wire_->fetch(t.scene_id);
+    sync_heartbeats();
 }
 
 void Dcsm2Port::load(const TargetSpec &t)
@@ -138,6 +139,7 @@ void Dcsm2Port::release(const TargetSpec &t)
         p.removals += it->second.fetched;
     }
     contents_.erase(it);
+    sync_heartbeats();
 }
 
 bool Dcsm2Port::keep(const TargetSpec &t)
@@ -171,6 +173,18 @@ bool Dcsm2Port::remap(const TargetSpec &t, int64_t now_ms)
     maps_.push_back(t.scene_id);
     wire_->map(t.scene_id, c.spec.content_class, c.spec.slot);
     return true;
+}
+
+/* Heartbeats keep this client's content alive on the KOMBI: wanted while any
+ * is held, not otherwise, so a locked car with nothing on its cluster is left
+ * to sleep (dcsm_client.h kHeartbeatLinger). */
+void Dcsm2Port::sync_heartbeats()
+{
+    const int want = contents_.empty() ? 0 : 1;
+    if (want == hb_wanted_)
+        return;
+    hb_wanted_ = want;
+    wire_->heartbeats(want != 0);
 }
 
 void Dcsm2Port::take_over(const TargetSpec &, uint64_t content)
@@ -222,6 +236,7 @@ void Dcsm2Port::on_availability(bool up, int64_t now_ms)
     unfetches_.clear();
     pending_.clear();
     contents_.clear();   /* gone with the service; nothing to release */
+    sync_heartbeats();
     unfetched_.clear();
     slots_.clear();
     if (manager_)

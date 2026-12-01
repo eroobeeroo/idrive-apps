@@ -43,6 +43,14 @@ constexpr std::chrono::milliseconds kHeartbeatPeriod{250};
 // HeartbeatReport::kSilent. The KOMBI unfetches a client's content after
 // about 10 s without a heartbeat or request from it (DCSM.md "Heartbeat").
 constexpr std::chrono::milliseconds kHeartbeatSilence{2000};
+// Heartbeats are sent only while the client holds content on the KOMBI
+// (Client::setHeartbeatWanted), and for this long after the last of it is
+// released, so a release settles and a quick show again does not race. With
+// nothing held they stop: a heartbeat keeps the KOMBI's Dcsm2 client alive,
+// and sent from a parked, locked car it keeps the KOMBI and the car's
+// network from sleeping (BDC "no sleep in parking state" 801C16-18, KOMBI
+// 026072 "fault in secure ethernet communication").
+constexpr std::chrono::milliseconds kHeartbeatLinger{3000};
 
 // How heartbeats travel; the payload is the same either way.
 //  - kFireAndForget: REQUEST_NO_RETURN, as HmiMain3D sends them.
@@ -91,6 +99,9 @@ public:
     // true, once per silence, if no reply came for kHeartbeatSilence.
     bool check(int64_t nowMs, HeartbeatReport *r);
     bool refused() const { return refused_; }
+    // Heartbeats start again after a pause: silence counts from the next one
+    // sent, not from the last reply before the pause. Counts and a refusal stay.
+    void resume();
     HeartbeatStats stats(int64_t nowMs) const;
 
 private:
@@ -221,6 +232,9 @@ public:
 
     void start();
     void stop();
+    // Whether heartbeats are wanted: true while content is held on the KOMBI.
+    // A false lingers kHeartbeatLinger (linger false: stops at once). Any thread.
+    void setHeartbeatWanted(bool wanted, bool linger = true);
 
     // Requests sent while Dcsm2 is unavailable are dropped by vsomeip; wait
     // for onAvailability(true).
@@ -252,6 +266,9 @@ private:
     mutable std::mutex hbMutex_;    // hb_
     std::mutex hbReportMutex_;      // a tracker decision and its onHeartbeat
     std::atomic<bool> running_{false};
+    std::atomic<bool> hbWanted_{true};
+    std::atomic<int64_t> hbLingerUntil_{0};
+    bool hbPaused_ = true;   // heartbeat thread only
     std::thread heartbeat_;
 };
 

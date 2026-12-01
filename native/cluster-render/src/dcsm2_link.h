@@ -47,6 +47,7 @@ public:
     void unmap_as(uint64_t client_handle, uint64_t scene) override;
     void unfetch(uint64_t scene) override;
     void slots() override;
+    void heartbeats(bool wanted) override;
 
 private:
     struct Event {

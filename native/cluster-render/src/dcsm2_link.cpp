@@ -173,6 +173,7 @@ bool Dcsm2Link::start(const Options &o, std::string *err)
     };
 
     log_info("dcsm: waiting for Dcsm2");
+    client_->setHeartbeatWanted(false, false);   /* none until content is held */
     client_->start();
     loop_ = std::thread([this] { app_->start(); });
     return true;
@@ -221,5 +222,15 @@ void Dcsm2Link::unmap(uint64_t scene) { client_->unmap({scene, 0}); }
 void Dcsm2Link::unmap_as(uint64_t client_handle, uint64_t scene) { client_->unmapAs(client_handle, {scene, 0}); }
 void Dcsm2Link::unfetch(uint64_t scene) { client_->unfetch({scene, 0}); }
 void Dcsm2Link::slots() { client_->requestSlotStatus(); }
+void Dcsm2Link::heartbeats(bool wanted)
+{
+    if (wanted)
+        log_info("dcsm: heartbeats on: content held on the KOMBI");
+    else
+        log_info("dcsm: heartbeats off in %lld ms: nothing held on the KOMBI",
+                 (long long)dcsm::kHeartbeatLinger.count());
+    if (client_)
+        client_->setHeartbeatWanted(wanted);
+}
 
 }  // namespace crs

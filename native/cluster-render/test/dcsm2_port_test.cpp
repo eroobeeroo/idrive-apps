@@ -82,6 +82,8 @@ struct Wire : Dcsm2Wire {
     void unmap_as(uint64_t h, uint64_t s) override { calls.push_back("unmap " + hex(s) + " as " + hex(h)); }
     void unfetch(uint64_t s) override { calls.push_back("unfetch " + hex(s)); }
     void slots() override { calls.push_back("slots?"); }
+    std::vector<bool> hb;   /* heartbeats(): kept apart from calls */
+    void heartbeats(bool w) override { hb.push_back(w); }
 };
 
 struct Scenes0 : Scenes {
@@ -847,6 +849,51 @@ static void preload()
     ok("preload: a showing after the unmap is ignored", u.m.status(1).state == TargetState::Loaded && calls_are(""));
 }
 
+/* Heartbeats only while content is held on the KOMBI: a heartbeat keeps its
+ * Dcsm2 client alive, and from a locked car with nothing shown it kept the
+ * car awake ("no sleep in parking state", KOMBI secure ethernet fault). */
+static void heartbeats()
+{
+    {
+        Rig r;
+        ok("heartbeats: none while nothing is asked for", r.wire.hb.empty());
+        for (int i = 0; i < 500; i++)
+            r.tick();
+        ok("heartbeats: still none after 5 s with nothing wanted", r.wire.hb.empty());
+        r.map_asked(false);
+        ok("heartbeats: on once content is asked for", !r.wire.hb.empty() && r.wire.hb.back());
+        r.m.want(0, false, false);
+        for (int i = 0; i < 1000 && r.wire.hb.back(); i++)
+            r.tick();
+        ok("heartbeats: off once nothing is wanted and the content is released", !r.wire.hb.back());
+        const size_t n = r.wire.hb.size();
+        for (int i = 0; i < 500; i++)
+            r.tick();
+        ok("heartbeats: stay off while nothing is wanted", r.wire.hb.size() == n && !r.wire.hb.back());
+        r.m.want(0, true, false);
+        for (int i = 0; i < 3000 && !r.wire.hb.back(); i++)
+            r.tick();
+        ok("heartbeats: on again when content is asked for again", r.wire.hb.back());
+    }
+    {
+        Rig r;
+        r.map_asked(false);
+        r.port.on_availability(false, r.now);
+        ok("heartbeats: off when Dcsm2 goes, its content gone with it", !r.wire.hb.empty() && !r.wire.hb.back());
+    }
+    {
+        Rig r;
+        r.map_asked(false);
+        r.m.want(1, true, false);   /* the panel too */
+        for (int i = 0; i < 50; i++)
+            r.tick();
+        r.m.want(0, false, false);  /* the map goes, the panel stays */
+        for (int i = 0; i < 1000; i++)
+            r.tick();
+        ok("heartbeats: kept while any content is still held", r.wire.hb.back());
+    }
+}
+
 int main()
 {
     basics();
@@ -859,6 +906,7 @@ int main()
     kept_through_lock();
     stalled_fetch();
     preload();
+    heartbeats();
     std::printf(failures ? "%d FAILED\n" : "all ok\n", failures);
     return failures ? 1 : 0;
 }
