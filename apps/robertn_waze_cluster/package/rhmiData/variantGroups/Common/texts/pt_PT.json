@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapas no quadrante",
-  "SID_WOC_LOGS": "Registos"
+  "SID_WOC_LOGS": "Registos",
+  "SID_WOC_OVERLAYS": "Indicações no quadrante",
+  "SID_WOC_CK_NAV": "Cartão de manobra, hora de chegada e velocidade",
+  "SID_WOC_CK_POS": "Mover indicações",
+  "SID_WOC_CK_UNITS": "Unidades e temperaturas de alerta",
+  "SID_WOC_CK_ALERTS": "Experimentar os alertas"
 }

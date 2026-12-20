@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapy na přístrojovém štítu",
-  "SID_WOC_LOGS": "Protokoly"
+  "SID_WOC_LOGS": "Protokoly",
+  "SID_WOC_OVERLAYS": "Zobrazení na štítu",
+  "SID_WOC_CK_NAV": "Karta odbočení, čas příjezdu a rychlost",
+  "SID_WOC_CK_POS": "Přesunout zobrazení",
+  "SID_WOC_CK_UNITS": "Jednotky a varovné teploty",
+  "SID_WOC_CK_ALERTS": "Vyzkoušet upozornění"
 }

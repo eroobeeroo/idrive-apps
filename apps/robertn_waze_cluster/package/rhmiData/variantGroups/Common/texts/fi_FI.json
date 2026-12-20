@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Kartat mittaristossa",
-  "SID_WOC_LOGS": "Lokit"
+  "SID_WOC_LOGS": "Lokit",
+  "SID_WOC_OVERLAYS": "Mittariston näkymät",
+  "SID_WOC_CK_NAV": "Käännöskortti, saapumisaika ja nopeus",
+  "SID_WOC_CK_POS": "Siirrä näkymiä",
+  "SID_WOC_CK_UNITS": "Yksiköt ja varoituslämpötilat",
+  "SID_WOC_CK_ALERTS": "Kokeile varoituksia"
 }

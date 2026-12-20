@@ -18,6 +18,8 @@ const MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mgu-app.
 const PKG = path.join(__dirname, '..', MANIFEST.tree);
 /* WOC_PAGE_HMI=ID8: the same fakes with iDrive 8's description (mainId8) */
 const HMI = process.env.WOC_PAGE_HMI === 'ID8' ? 'ID8' : 'ID7';
+/* the cluster modes' settings (cockpit_host.js) in a folder of the test's own */
+process.env.WOC_APP_DATA = fs.mkdtempSync(path.join(require('os').tmpdir(), 'woc-page-'));
 const UI_DIR = path.join(PKG, 'rhmiData', 'uiDescriptions', HMI);
 const UI = JSON.parse(fs.readFileSync(path.join(UI_DIR, 'uiDescription.json'), 'utf8'));
 const XML = fs.readFileSync(path.join(UI_DIR, 'application.xml'), 'utf8');
@@ -243,11 +245,11 @@ async function main() {
     const main = xmlIds('1').filter(([, type]) => type !== 'preview' && type !== 'separator').map(([id]) => [id, components[id].type, components[id].name, shipped(components[id])]);
     assert.deepStrictEqual(main.map(([id, type, name, text]) => (type === 'title' ? name : `${name} ${text}`)), [
         'wocTitle',
-        'wocHeadGeneral General', 'wocShowOn Show on: Cluster', 'wocProfile Own settings for this driver', 'wocProfileStatus ', 'wocMap Cluster map: Off', 'wocLayoutsPending ', "wocGuide Hide BMW's turn box", 'wocTurnCard Turn card: Off', 'wocTurnCardCp Turn card: Off', 'wocTurnCardShow Show an example', 'wocTurnCardHint ', 'wocLogs Logs',
+        'wocHeadGeneral General', 'wocShowOn Show on: Cluster', 'wocProfile Own settings for this driver', 'wocProfileStatus ', 'wocClusterMode Cluster mode: Standard map', 'wocFullviewNote ', 'wocOverlays Cluster overlays', 'wocMap Cluster map: Off', 'wocLayoutsPending ', "wocGuide Hide BMW's turn box", 'wocTurnCard Turn card: Off', 'wocTurnCardCp Turn card: Off', 'wocTurnCardShow Show an example', 'wocTurnCardHint ', 'wocLogs Logs',
         'wocHeadHud Head-up display', 'wocHud HUD map: \u2014', "wocHudKeep Keep HUD map over BMW's pop-ups", 'wocWazeTurns Waze turns on the HUD', 'wocHudSize Size: \u2014', 'wocHudPos Position: \u2014', 'wocHudLeft Move left',
         'wocHudRight Move right', 'wocHudUp Move up', 'wocHudDown Move down', 'wocHudCentre Centre',
         'wocHeadCarPlay CarPlay', 'wocStatus Status: Connecting…', 'wocEnable Patch', 'wocDisable Remove patch', 'wocCpColours Cluster map colours: Auto',
-        'wocCpSameView Same Apple Maps view on both screens', 'wocCpSameViewOff ', 'wocFullview Full-screen map', 'wocFullviewNote ', 'wocWifi ', 'wocWifiHint ',
+        'wocCpSameView Same Apple Maps view on both screens', 'wocCpSameViewOff ', 'wocWifi ', 'wocWifiHint ',
         'wocHeadAa Android Auto', 'wocAaStatus Status: Connecting…', 'wocAaEnable Patch', 'wocAaDisable Remove patch',
         'wocAaZoom Zoom: —', "wocAaCard Hide phone's turn card",
         'wocRestart Restart head unit', 'wocRestartStatus '],
@@ -267,10 +269,10 @@ async function main() {
     assert.strictEqual(main.find(([, , name]) => focus[name] === '3')[2], 'wocShowOn', 'the first row the controller stops on: Show on');
     assert(!main.some(([, , name]) => /^wocRow|^wocSetup|^wocCapture/.test(name)), 'no log rows, setup line or capture on the main page');
     assert.deepStrictEqual([widgets.wocGuide, widgets.wocProfile], Array(2).fill('LT_CheckBox_2Row_1TextDyn'));
-    assert.deepStrictEqual([widgets.wocAaCard, widgets.wocHudKeep, widgets.wocCpSameView, widgets.wocFullview], Array(4).fill('LT_CheckBox_3Row_1TextDyn'),
+    assert.deepStrictEqual([widgets.wocAaCard, widgets.wocHudKeep, widgets.wocCpSameView], Array(3).fill('LT_CheckBox_3Row_1TextDyn'),
         'room for long translations and pending changes');
     // A native value list can hide the state's preview unless it names the pane itself.
-    for (const id of ['62', '40', '74', '95']) {
+    for (const id of ['62', '40', '74', '95', '75']) {
         const list = components[id];
         assert.strictEqual(widgets[list.name], 'LT_ValueList_Regular');
         assert.deepStrictEqual(list.properties.Preview, { value: 70, type: 'UInt' });
@@ -392,8 +394,8 @@ async function main() {
         byName.wocLogsRow5.emit('focus', { row: 0 });
         assert.strictEqual(logsPreview['0:Description'], LOGS.capture, 'layout events are not focus');
         const bound = logs.filter((l) => l.startsWith('info: BIND OK: ')).map((l) => l.split(' ')[3]).sort();
-        assert.deepStrictEqual(bound, ['wocAaCard', 'wocAaDisable', 'wocAaEnable', 'wocCapture', 'wocCpSameView', 'wocDisable', 'wocEnable', 'wocFullview',
-            'wocGuide', 'wocHudCentre', 'wocHudDown', 'wocHudKeep', 'wocHudLeft', 'wocHudRight', 'wocHudUp', 'wocLogs', 'wocLogsSave', 'wocProfile',
+        assert.deepStrictEqual(bound.filter((n) => !/^wocCk/.test(n)), ['wocAaCard', 'wocAaDisable', 'wocAaEnable', 'wocCapture', 'wocCpSameView', 'wocDisable', 'wocEnable',
+            'wocGuide', 'wocHudCentre', 'wocHudDown', 'wocHudKeep', 'wocHudLeft', 'wocHudRight', 'wocHudUp', 'wocLogs', 'wocLogsSave', 'wocOverlays', 'wocProfile',
             'wocRestart', 'wocTurnCardShow', 'wocWazeTurns'],
             'bound buttons and checkbox');
         assert.strictEqual(byName.wocRestart.visible, false, 'restart button hidden while the map shows');
@@ -1050,17 +1052,20 @@ async function main() {
         await until('Waze turns off', () => patch.count('waze-turns') === 2 && wt.selected !== true && patch.wazeTurns === 0);
         console.log('ok   Waze turns: offered by a tool with it, sent to patchd, ticked once patchd says it is on, off again');
 
-        /* The full-screen map (this fork): greyed by a tool without it; ticked once patchd says so; the note only while
-         * CarPlay's patch runs at the other size; 1632x720 with its safe area is not an outdated patch */
-        const fv = byName.wocFullview, fvNote = byName.wocFullviewNote;
-        assert.strictEqual(fv.enabled, false, 'full-screen map: greyed by a tool before it');
+        /* The cluster mode (this fork, Cockpit+'s modes): standard to begin with; full screen asks patchd for the
+         * full-screen picture once patchd says it can, the note while CarPlay runs at the other size, 1632x720 with its
+         * safe area is not an outdated patch; standard again takes it back. The engine runs for full screen. */
+        const cm = byName.wocClusterMode, fvNote = byName.wocFullviewNote;
+        assert.strictEqual(cm.cells.SelectedItem, 0, 'standard map to begin with');
+        assert.strictEqual(patch.count('fullview'), 0, 'nothing asked of patchd for the standard map');
         patch.fullview = 0;
         patch._broadcast(patch._status());
-        await until('full-screen map offered', () => fv.enabled === true && fv.selected !== true && fvNote.visible !== true);
         await sleep(500);
-        fv.emit('action', {});
-        await until('full-screen map on', () => patch.count('fullview') === 1 && fv.selected === true);
+        cm.emit('action', { row: 1 });
+        await until('full screen: patchd asked for the picture', () => patch.count('fullview') === 1 && patch.fullview === 1);
         assert.deepStrictEqual(patch.received.filter((m) => m.cmd === 'fullview').pop(), { cmd: 'fullview', on: 1 });
+        await until('full screen selected', () => cm.cells.SelectedItem === 1);
+        assert.ok(logs.some((l) => /cockpit: engine running \(full, overlays off\)/.test(l)), 'the engine runs for full screen');
         {
             const wasState = patch.state, wasRes0 = patch.res, wasSafe0 = patch.safe;
             patch.state = 'patched';
@@ -1077,17 +1082,17 @@ async function main() {
             patch.safe = wasSafe0;
             patch._broadcast(patch._status());
         }
-        await until('full-screen map usable again', () => fv.enabled === true);
+        assert.strictEqual(patch.count('fullview'), 1, 'asked once');
         await sleep(500);
-        fv.emit('action', {});
-        await until('full-screen map off', () => patch.count('fullview') === 2 && fv.selected !== true && patch.fullview === 0);
-        patch._broadcast(patch._status());
+        cm.emit('action', { row: 0 });
+        await until('standard again: the picture taken back, the engine stopped', () => patch.count('fullview') === 2 && patch.fullview === 0 &&
+            logs.some((l) => /cockpit: engine stopped/.test(l)));
         await until('off at the running size: no note', () => fvNote.visible !== true);
-        console.log('ok   full-screen map: offered by a tool with it, sent to patchd, ticked once patchd says so, its note while pending');
+        console.log('ok   cluster mode: full screen asks patchd for the full-screen picture and runs the engine, standard takes both back');
 
-        assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocCpSameViewOff', 'wocFullview', 'wocFullviewNote', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
+        assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocClusterMode', 'wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocOverlays', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
             'wocTurnCard', 'wocTurnCardCp', 'wocTurnCardHint', 'wocTurnCardShow', 'wocWazeTurns', 'wocWifi', 'wocWifiHint'], 'only the conditional rows are shown and hidden');
-        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocFullview|wocLayoutsPending|wocWazeTurns)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
+        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocFullview|wocClusterMode|wocOverlays|wocLayoutsPending|wocWazeTurns)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
             .forEach((d) => assert.strictEqual(byName[d.name].visible, true, `${d.name} stays on the page`));
         ['wocEnable', 'wocDisable', 'wocAaEnable', 'wocAaDisable', 'wocAaZoom', 'wocAaCard', 'wocGuide', 'wocTurnCard', 'wocShowOn', 'wocProfile', 'wocHudSize',
             'wocHudLeft', 'wocHudCentre', 'wocHudKeep', 'wocCpColours', 'wocCpSameView']

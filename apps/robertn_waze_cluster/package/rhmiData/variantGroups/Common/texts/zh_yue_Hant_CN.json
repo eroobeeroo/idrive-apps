@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "地圖儀表板顯示",
-  "SID_WOC_LOGS": "記錄檔"
+  "SID_WOC_LOGS": "記錄檔",
+  "SID_WOC_OVERLAYS": "儀表板資訊",
+  "SID_WOC_CK_NAV": "轉向卡片、抵達時間和車速",
+  "SID_WOC_CK_POS": "移動資訊",
+  "SID_WOC_CK_UNITS": "單位和警示溫度",
+  "SID_WOC_CK_ALERTS": "試看警示"
 }

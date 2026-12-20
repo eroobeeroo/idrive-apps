@@ -35,7 +35,13 @@ const TEXTS = path.join(TREE, 'rhmiData', 'variantGroups', 'Common', 'texts');
 /* The string ids of application.json and uiDescription.json, in English. */
 const RHMI_TEXTS = {
     SID_WOC_TITLE: 'Maps on cluster',
-    SID_WOC_LOGS: 'Logs'
+    SID_WOC_LOGS: 'Logs',
+    /* the cluster overlay pages' titles (src/cockpit_pages.js) */
+    SID_WOC_OVERLAYS: 'Cluster overlays',
+    SID_WOC_CK_NAV: 'Turn card, arrival time and speed',
+    SID_WOC_CK_POS: 'Move overlays',
+    SID_WOC_CK_UNITS: 'Units and warning temperatures',
+    SID_WOC_CK_ALERTS: 'Try the alerts'
 };
 
 /* The HMI's English text files (the oap-sdk's names for ENGLISCH__UK and ENGLISCH__US). */

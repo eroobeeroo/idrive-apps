@@ -32,6 +32,16 @@ const MAIN = {
             { label: 'From map app (CarPlay)', image: 'card-carplay', text: 'Let the iPhone app draw directions on a wider map. Some apps show no turn card.' })
     }),
     wocTurnCardShow: { image: 'example', text: 'Preview a turn on the cluster for 10 seconds to check the card position.' },
+    wocClusterMode: {
+        image: 'cluster',
+        text: 'Choose how the map fills the cluster. Full screen and centre take effect at the next start.',
+        choices: [
+            { label: 'Standard map', image: 'cluster', text: 'The map in the cluster\'s own map space, as BMW lays it out.' },
+            { label: 'Full screen between dials', image: 'cluster', text: 'CarPlay draws a larger map for the whole cluster, from the next start.' },
+            { label: 'Centre map between dials', image: 'cluster', text: 'A larger map between the two dials, with the overlays around it.' }
+        ]
+    },
+    wocOverlays: { image: 'cluster', text: 'Speed, trip, media, turn card and arrival time on the cluster, from Cockpit+.' },
     wocLogs: { image: 'logs', text: 'Save a report to help diagnose a map problem, then download it on your phone.' },
     wocHudKeep: { image: 'hud-keep', text: 'Leave this off to make room for calls, lists and alerts on the windscreen.' },
     wocWazeTurns: { image: 'card-carplay', text: "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen." },
@@ -53,7 +63,6 @@ const MAIN = {
         ]
     },
     wocCpSameView: { image: 'same-view', text: 'Match Apple Maps to the centre screen when your iPhone next connects.' },
-    wocFullview: { image: 'cluster', text: 'CarPlay draws a larger map for the whole cluster, from the next start.' },
     wocAaEnable: { image: 'phone-patch', text: 'Enable the Android Auto map. Set zoom and turn card preferences before restarting iDrive.' },
     wocAaDisable: { image: 'phone-unpatch', text: 'The Android Auto map stays off after updates until you choose Patch again.' },
     wocAaZoom: { image: 'zoom', text: 'Move left for more map or right for larger text. Restart iDrive to apply the change.' },

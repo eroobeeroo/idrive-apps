@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "地図 メーター表示",
-  "SID_WOC_LOGS": "ログ"
+  "SID_WOC_LOGS": "ログ",
+  "SID_WOC_OVERLAYS": "メーターの表示",
+  "SID_WOC_CK_NAV": "案内カード、到着時刻、速度",
+  "SID_WOC_CK_POS": "表示を移動",
+  "SID_WOC_CK_UNITS": "単位と警告温度",
+  "SID_WOC_CK_ALERTS": "警告を試す"
 }

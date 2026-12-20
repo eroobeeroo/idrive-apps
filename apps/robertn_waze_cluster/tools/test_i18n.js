@@ -46,7 +46,8 @@ const used = new Set([...previewWords, ...choiceLabels]);
 const literal = /\bt\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1\s*[,)]/g;
 // t() given an element of a list: the list's words are keys
 const DYNAMIC = {
-    'robertn_waze_cluster.js': ['t(choice.label)', 't(text)', 't(text)'],
+    'robertn_waze_cluster.js': ['t(choice.label)', 't(m[1])', 't(m[1])', 't(text)', 't(text)'],
+    'cockpit_ui.js': ['t(w)', 't(POSITION_NAMES[c.target])', 't(ALERTS[a.key] || a.key)', 't(it[1])', 't(it[2])', 't(it[2])', 't(it[2])', 't(it[2])'],
     'waze_cluster_control.js': ['t(RESTART_FAILED[r.code] || RESTART_FAILED.error)'],
     'logs_control.js': ['t(ERRORS[s.error] || ERRORS.failed)']
 };
@@ -65,6 +66,9 @@ MODULES.forEach((m) => {
 Object.values(require(path.join(SRC, 'waze_cluster_control.js')).RESTART_FAILED).forEach((w) => used.add(w));
 Object.values(require(path.join(SRC, 'logs_control.js')).ERRORS).forEach((w) => used.add(w));
 Object.values(locales.RHMI_TEXTS).forEach((w) => used.add(w));
+/* the cluster overlay pages' words (cockpit_pages.js: labels, headers, choices, the mode list) and their statuses' */
+require(path.join(SRC, 'cockpit_pages.js')).words().forEach((w) => used.add(w));
+['ALERTS', 'POSITION_NAMES'].forEach((k) => Object.values(require(path.join(SRC, 'cockpit_ui.js'))[k]).forEach((w) => used.add(w)));
 ok(used.size > 40, `the app's words (${used.size})`);
 ['Status: {0}', 'Patched', 'Restart: {0}', 'Save logs', 'Maps on cluster', 'the head unit stayed on', 'Not enough space', 'HUD map: {0}', 'Move left']
     .forEach((w) => ok(used.has(w), `"${w}" is a key`));

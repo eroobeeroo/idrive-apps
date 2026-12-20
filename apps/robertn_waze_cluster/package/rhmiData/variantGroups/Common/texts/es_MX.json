@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapas en el tablero",
-  "SID_WOC_LOGS": "Registros"
+  "SID_WOC_LOGS": "Registros",
+  "SID_WOC_OVERLAYS": "Indicaciones en el tablero",
+  "SID_WOC_CK_NAV": "Tarjeta de maniobra, hora de llegada y velocidad",
+  "SID_WOC_CK_POS": "Mover indicaciones",
+  "SID_WOC_CK_UNITS": "Unidades y temperaturas de alerta",
+  "SID_WOC_CK_ALERTS": "Probar las alertas"
 }

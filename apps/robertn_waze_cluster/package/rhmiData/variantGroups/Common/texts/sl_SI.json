@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Zemljevidi na armaturi",
-  "SID_WOC_LOGS": "Dnevniki"
+  "SID_WOC_LOGS": "Dnevniki",
+  "SID_WOC_OVERLAYS": "Prikazi na armaturi",
+  "SID_WOC_CK_NAV": "Kartica zavoja, čas prihoda in hitrost",
+  "SID_WOC_CK_POS": "Premakni prikaze",
+  "SID_WOC_CK_UNITS": "Enote in opozorilne temperature",
+  "SID_WOC_CK_ALERTS": "Preizkusi opozorila"
 }

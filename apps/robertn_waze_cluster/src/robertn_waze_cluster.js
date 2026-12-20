@@ -13,6 +13,9 @@ const { WazeClusterControl, SHOWN_ON, SHOWN_ON_ID8, MAP_COLOURS, TURN_CARD_MODES
 const { LogsControl, ROWS: LOGS_ROWS } = require('./logs_control.js');
 const { MAIN, LOGS, HINTS } = require('./previews.js');
 const { ProfileSync, sessionReader } = require('./profile_sync.js');
+const { CockpitHost } = require('./cockpit_host.js');
+const { CockpitUi } = require('./cockpit_ui.js');
+const { MODE_CHOICES } = require('./cockpit_pages.js');
 
 const logger = logging.getSDKLogger();
 
@@ -28,9 +31,11 @@ const WIFI_HINT_NAME = 'wocWifiHint';
 const CP_COLOURS_NAME = 'wocCpColours';
 const CP_SAME_VIEW_NAME = 'wocCpSameView';
 const CP_SAME_VIEW_OFF_NAME = 'wocCpSameViewOff';
-/* this fork's full-screen map (from Hyperionism's Cockpit+) */
-const FULLVIEW_NAME = 'wocFullview';
+/* this fork's cluster modes and overlays (from Hyperionism's Cockpit+; cockpit_host.js) */
+const CLUSTER_MODE_NAME = 'wocClusterMode';
 const FULLVIEW_NOTE_NAME = 'wocFullviewNote';
+const OVERLAYS_NAME = 'wocOverlays';
+const OVERLAYS_STATE = 'ST_OnlineApps_WazeClusterOverlays';
 const LAYOUTS_PENDING_NAME = 'wocLayoutsPending';
 const AA_STATUS_NAME = 'wocAaStatus';
 const AA_ENABLE_NAME = 'wocAaEnable';
@@ -98,6 +103,8 @@ class WazeClusterApp extends OnlineApp {
         this._written = {};
         this._visible = false;
         this._pages = { main: false, logs: false };
+        this._cockpit = null;   /* the cluster modes and overlays (iDrive 7) */
+        this._cockpitUi = null;
         this._shownPage = 'main';   /* the page last shown, which shows again when the app does */
         this._hideTimer = null;
         this._qr = { url: undefined, file: null, next: Date.now(), chain: Promise.resolve() };
@@ -140,10 +147,32 @@ class WazeClusterApp extends OnlineApp {
         return this._id8() ? SHOWN_ON_ID8 : SHOWN_ON;
     }
 
+    /* The cluster modes and overlays, page shown or not: the engine runs while a mode or the overlays want it,
+     * and sleeps with the car. iDrive 7 only (Cockpit+ is written for its KOMBI). */
+    _startCockpit() {
+        if (this._id8() || this._cockpit) {
+            return;
+        }
+        const dataDir = process.env.WOC_APP_DATA ||
+            (fs.existsSync(path.join(__dirname, '..', '..', 'data')) ? path.join(__dirname, '..', '..', 'data') : process.cwd());
+        /* the installed package: javascript/'s parent; in the repository the tree mgu-app.json names */
+        const up = path.join(__dirname, '..');
+        let packageDir = up;
+        try { packageDir = path.join(up, JSON.parse(fs.readFileSync(path.join(up, 'mgu-app.json'), 'utf8')).tree); } catch (e) { /* installed */ }
+        this._cockpit = new CockpitHost({ log: logger, packageDir, dataDir,
+            language: () => (i18n.language() || 'en') });
+        this._cockpit.on('change', () => {
+            this._control.wantFullview(this._cockpit.wantsFullview());
+            this._render();
+        });
+        this._control.wantFullview(this._cockpit.wantsFullview());
+    }
+
     _appInitialized() {
         const pkg = this._packageJson || this.packageJson || {};
         logger.info(`robertn_waze_cluster ${this.getAppId()} v${pkg.version} starting`);
         this._profiles.start();
+        this._startCockpit();
         if (!this.rhmiApplication) {
             logger.info('no RhmiApplication for this start reason; initializing without a screen');
             return this.initialized();
@@ -188,11 +217,28 @@ class WazeClusterApp extends OnlineApp {
             return Promise.reject(new Error(`uiDescription has no ${STATE_NAME} or ${LOGS_STATE}`));
         }
         const names = [STATUS_NAME, MAP_NAME, RESTART_STATUS_NAME, ENABLE_NAME, DISABLE_NAME, WIFI_NAME, WIFI_HINT_NAME, LAYOUTS_PENDING_NAME, AA_STATUS_NAME,
-            AA_ENABLE_NAME, AA_DISABLE_NAME, AA_ZOOM_NAME, AA_CARD_NAME, CP_COLOURS_NAME, CP_SAME_VIEW_NAME, CP_SAME_VIEW_OFF_NAME, FULLVIEW_NAME, FULLVIEW_NOTE_NAME, RESTART_NAME, GUIDE_NAME, TURN_CARD_NAME, TURN_CARD_SHOW_NAME, TURN_CARD_HINT_NAME,
+            AA_ENABLE_NAME, AA_DISABLE_NAME, AA_ZOOM_NAME, AA_CARD_NAME, CP_COLOURS_NAME, CP_SAME_VIEW_NAME, CP_SAME_VIEW_OFF_NAME, FULLVIEW_NOTE_NAME, RESTART_NAME, GUIDE_NAME, TURN_CARD_NAME, TURN_CARD_SHOW_NAME, TURN_CARD_HINT_NAME,
             HEAD_GENERAL_NAME, HEAD_HUD_NAME, SHOW_ON_NAME, PROFILE_NAME, PROFILE_STATUS_NAME, HUD_NAME, HUD_KEEP_NAME, WAZE_TURNS_NAME, HUD_SIZE_NAME, HUD_POS_NAME]
             .concat(Object.values(HUD_MOVE_NAMES), [HUD_CENTRE_NAME, CAPTURE_NAME, CAPTURE_STATUS,
                 LOGS_NAME, LOGS_SAVE, LOGS_STATUS, LOGS_PREVIEW, LOGS_URL], LOGS_ROW_NAMES);
-        if (!this._id8()) names.push(PREVIEW_NAME, CP_TURN_CARD_NAME);
+        if (!this._id8()) names.push(PREVIEW_NAME, CP_TURN_CARD_NAME, CLUSTER_MODE_NAME, OVERLAYS_NAME);
+        this._startCockpit();
+        if (this._cockpit) {
+            const app = this;
+            this._cockpitUi = new CockpitUi({ host: this._cockpit, t, log: logger, app: {
+                component: (n) => app._components[n],
+                write: (n, v) => app._write(n, v),
+                writeCell: (n, c, v, ty, row) => app._writeCell(n, c, v, ty, row),
+                setSelected: (n, v) => app._setSelected(n, v),
+                setEnabled: (n, v) => app._setEnabled(n, v),
+                written: (k) => app._written[k],
+                forget: (k) => { delete app._written[k]; },
+                press: (n, fn) => app._bind(n, () => { fn(); app._render(); }),
+                pressNow: (n, fn) => app._press(n, fn),
+                openState: (st) => Promise.resolve(rhmi.openState(st)).catch((err) => logger.warn(`openState ${st} failed: ${err && err.message}`)),
+            } });
+            names.push(...this._cockpitUi.names());
+        }
         names.forEach((name) => { this._components[name] = rhmi.getByName(name); });
         const missing = names.filter((name) => !this._components[name]);
         if (missing.length) {
@@ -212,12 +258,21 @@ class WazeClusterApp extends OnlineApp {
             delete this._written[`selected:${CP_SAME_VIEW_NAME}`];
             this._control.toggleSameView();
         });
-        this._bind(FULLVIEW_NAME, () => {
-            /* as for Waze turns: patchd's answer decides the tick */
-            delete this._written[`selected:${FULLVIEW_NAME}`];
-            this._control.toggleFullview();
-            this._render();
-        });
+        if (this._cockpitUi) {
+            this._cockpitUi.bind();
+            this._bind(OVERLAYS_NAME, () => Promise.resolve(rhmi.openState(OVERLAYS_STATE))
+                .catch((err) => logger.warn(`openState ${OVERLAYS_STATE} failed: ${err && err.message}`)));
+            this._components[CLUSTER_MODE_NAME].on('action', (ev) => this._press(CLUSTER_MODE_NAME, () => {
+                delete this._written[`cell:${CLUSTER_MODE_NAME}:SelectedItem`];
+                const choice = MODE_CHOICES[ev && ev.row];
+                if (choice) this._cockpit.setMode(choice[0]);
+                this._render();
+            }));
+            this._cockpitUi.states().forEach((st, i) => {
+                const state = rhmi.getByName(st);
+                if (state) state.on('visible', (event) => this._pageVisible(`cockpit${i}`, isTrue(event && event.visible)));
+            });
+        }
         this._bind(RESTART_NAME, () => this._control.requestRestart());
         this._bind(GUIDE_NAME, () => {
             /* the HMI ticks or unticks the box itself; the render's answer
@@ -458,7 +513,7 @@ class WazeClusterApp extends OnlineApp {
             if (this._control.connectedPatch() && !this._profiles.loading() && (page === 'main' || !wasVisible)) {
                 this._profiles.load();
             }
-        } else if (!this._pages.main && !this._pages.logs) {
+        } else if (!Object.keys(this._pages).some((k) => this._pages[k])) {
             this._hideTimer = setTimeout(() => {
                 this._hideTimer = null;
                 this._setVisible(false);
@@ -530,6 +585,7 @@ class WazeClusterApp extends OnlineApp {
         const c = this._control;
         if (name === SHOW_ON_NAME) return this._shownOnChoices().indexOf(c.shownOn());
         if (name === CP_COLOURS_NAME) return MAP_COLOURS.indexOf(c.mapColours());
+        if (name === CLUSTER_MODE_NAME) return this._cockpit ? MODE_CHOICES.findIndex((m) => m[0] === this._cockpit.mode()) : 0;
         return TURN_CARD_MODES.indexOf(c.turnCard());
     }
 
@@ -629,10 +685,21 @@ class WazeClusterApp extends OnlineApp {
         const sameViewOff = c.sameViewDroppedText();
         this._write(CP_SAME_VIEW_OFF_NAME, sameViewOff);
         this._setVisibleComp(CP_SAME_VIEW_OFF_NAME, sameViewOff !== '');
-        this._write(FULLVIEW_NAME, t('Full-screen map'));
-        this._setSelected(FULLVIEW_NAME, c.fullview() === true);
-        this._setEnabled(FULLVIEW_NAME, c.canToggleFullview());
-        this._setVisibleComp(FULLVIEW_NAME, !this._id8());
+        if (this._cockpit && this._cockpitUi) {
+            const mode = this._cockpit.mode();
+            this._writeCell(CLUSTER_MODE_NAME, 'HeaderText', t('Cluster mode'), 'Text');
+            MODE_CHOICES.forEach((m, row) => {
+                this._writeCell(CLUSTER_MODE_NAME, 'ItemText', t(m[1]), 'Text', row);
+                this._writeCell(CLUSTER_MODE_NAME, 'ItemSelectionText', t(m[1]), 'Text', row);
+            });
+            this._writeCell(CLUSTER_MODE_NAME, 'SelectedItem', Math.max(0, MODE_CHOICES.findIndex((m) => m[0] === mode)), 'UInt');
+            this._write(OVERLAYS_NAME, t('Cluster overlays'));
+            this._cockpitUi.render();
+        }
+        if (this._components[CLUSTER_MODE_NAME]) {
+            this._setVisibleComp(CLUSTER_MODE_NAME, Boolean(this._cockpitUi));
+            this._setVisibleComp(OVERLAYS_NAME, Boolean(this._cockpitUi));
+        }
         const fullviewNote = this._id8() ? '' : c.fullviewNote();
         this._write(FULLVIEW_NOTE_NAME, fullviewNote);
         this._setVisibleComp(FULLVIEW_NOTE_NAME, fullviewNote !== '');
@@ -875,6 +942,7 @@ class WazeClusterApp extends OnlineApp {
         this._control.close();
         this._logs.close();
         this._profiles.stop();
+        if (this._cockpit) this._cockpit.stop();
         this._shutdownPromise = this._qr.chain
             .then(() => this._qr.file && this._retireQr(this.rhmiApplication.getResourceBundle(), this._qr.file))
             .then(() => this.destroyBundles().catch((err) =>

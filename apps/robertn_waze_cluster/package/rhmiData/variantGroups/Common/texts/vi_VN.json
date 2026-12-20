@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Bản đồ trên bảng đồng hồ",
-  "SID_WOC_LOGS": "Nhật ký"
+  "SID_WOC_LOGS": "Nhật ký",
+  "SID_WOC_OVERLAYS": "Hiển thị trên bảng đồng hồ",
+  "SID_WOC_CK_NAV": "Thẻ rẽ, giờ đến và tốc độ",
+  "SID_WOC_CK_POS": "Di chuyển hiển thị",
+  "SID_WOC_CK_UNITS": "Đơn vị và nhiệt độ cảnh báo",
+  "SID_WOC_CK_ALERTS": "Thử cảnh báo"
 }

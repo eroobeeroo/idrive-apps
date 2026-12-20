@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Maps on cluster",
-  "SID_WOC_LOGS": "Logs"
+  "SID_WOC_LOGS": "Logs",
+  "SID_WOC_OVERLAYS": "Cluster overlays",
+  "SID_WOC_CK_NAV": "Turn card, arrival time and speed",
+  "SID_WOC_CK_POS": "Move overlays",
+  "SID_WOC_CK_UNITS": "Units and warning temperatures",
+  "SID_WOC_CK_ALERTS": "Try the alerts"
 }

@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "地图仪表盘显示",
-  "SID_WOC_LOGS": "日志"
+  "SID_WOC_LOGS": "日志",
+  "SID_WOC_OVERLAYS": "仪表盘信息",
+  "SID_WOC_CK_NAV": "转向卡片、到达时间和车速",
+  "SID_WOC_CK_POS": "移动信息",
+  "SID_WOC_CK_UNITS": "单位和警示温度",
+  "SID_WOC_CK_ALERTS": "试看警示"
 }

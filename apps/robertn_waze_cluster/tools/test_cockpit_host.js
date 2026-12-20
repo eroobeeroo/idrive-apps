@@ -1,0 +1,85 @@
+'use strict';
+/* The Cockpit+ host (src/cockpit_host.js) against the engine in package/cockpit, with the car's signals faked:
+ * off by default, loaded only while wanted, its settings kept and checked, this app's fixed ones, the modes, and
+ * the engine dormant while the car is parked. */
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { CockpitHost, LEFT_OUT } = require('../src/cockpit_host.js');
+
+const PKG = path.join(__dirname, '..', 'package');
+const logs = [];
+const log = { info: (m) => logs.push(`I ${m}`), warn: (m) => logs.push(`W ${m}`), error: (m) => logs.push(`E ${m}`), debug() {} };
+const handlers = {};
+const fakeSignals = {
+    watch: (iface, inst, h) => { (handlers[iface] = handlers[iface] || []).push(h); return Promise.resolve({ shutdown() {} }); },
+    proxy: () => Promise.reject(new Error('no proxies here')),
+};
+let loads = 0;
+const load = (file) => {
+    loads++;
+    return /[\\/]kit[\\/]signals\.js$/.test(file) ? fakeSignals : require(file);
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function condition(v) {
+    (handlers['de.bmw.infrastructure.VehicleCondition'] || []).forEach((h) => h.VehicleCondition && h.VehicleCondition({ statusConditionVehicle: v }));
+}
+
+(async () => {
+    const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'woc-cockpit-'));
+    let host = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'de', load });
+    assert.strictEqual(host.mode(), 'standard');
+    assert.strictEqual(host.get('enabled'), false);
+    assert.strictEqual(host.running(), false, 'off by default: the engine is not loaded');
+    assert.strictEqual(loads, 0);
+    const offered = host.settings().map((d) => d.key);
+    assert.ok(offered.length >= 50 && LEFT_OUT.every((k) => offered.indexOf(k) < 0), `offers Cockpit+'s settings but its HUD (${offered.length})`);
+    console.log(`ok   off by default, the engine not loaded; ${offered.length} of Cockpit+'s settings offered, its HUD left out`);
+
+    assert.strictEqual(host.set('widgetTrip', 'yes'), false, 'a bad value refused');
+    assert.strictEqual(host.set('hudLine1', 'gear'), false, 'a HUD setting refused');
+    assert.strictEqual(host.set('coldOilC', 75.5), true);
+    assert.strictEqual(host.set('turnCardScale', 'large'), true);
+    assert.strictEqual(host.running(), false, 'settings alone start nothing');
+    console.log('ok   settings checked against Cockpit+\'s spec, kept, start nothing by themselves');
+
+    host.setMode('full');
+    assert.strictEqual(host.mode(), 'full');
+    assert.strictEqual(host.get('mapHostMode'), 'fullview_dials');
+    assert.strictEqual(host.wantsFullview(), true);
+    assert.strictEqual(host.running(), true, 'a hosting mode runs the engine');
+    const v = host._settings.values;
+    assert.ok(v.enabled === true && v.displayTarget === 'cluster' && v.demo === 'off' && v.uiLanguage === 'en' &&
+        v.widgetTrip === false && v.clusterSpeedOverlay === 'off' && v.turnCardScale === 'large', 'fixed: cluster only, no demo; overlays off');
+    console.log('ok   full screen: the engine runs, on the cluster only, no demo data, every overlay off until they are turned on');
+
+    host.set('enabled', true);
+    assert.strictEqual(host._settings.values.widgetTrip, true, 'overlays on: Cockpit+\'s own defaults');
+    host.setMode('centre');
+    assert.strictEqual(host.get('mapHostMode'), 'center_panel');
+    host.setMode('standard');
+    assert.ok(host.running() && host.wantsFullview() === false, 'the standard map with overlays: still running, no full-screen picture');
+    console.log('ok   overlays on: Cockpit+\'s defaults; centre and standard modes');
+
+    await sleep(300);
+    condition('FAHREN');
+    await sleep(600);
+    condition('STANDFUNKTIONEN_KUNDE_NICHT_IM_FZG');
+    await sleep(600);
+    assert.ok(logs.some((l) => /SLEEP: car parked\/locked -> dormant.*\[PWF 3\]/.test(l)), 'dormant in standby:\n' + logs.join('\n'));
+    console.log('ok   the engine goes dormant in standby (PWF 3, by name)');
+
+    host.set('enabled', false);
+    assert.strictEqual(host.running(), false, 'standard and overlays off: stopped');
+    const kept = JSON.parse(fs.readFileSync(path.join(dataDir, 'cockpit-settings.json'), 'utf8'));
+    assert.ok(kept.turnCardScale === 'large' && kept.enabled === false && kept.mapHostMode === 'native');
+    host = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'zh-TW', load });
+    assert.ok(host.get('turnCardScale') === 'large' && host.running() === false && host._settings.values.uiLanguage === 'zh-TW');
+    console.log('ok   stopped when unwanted; settings kept across starts; Chinese for a Chinese car');
+    host.stop();
+    process.exit(0);
+})().catch((e) => {
+    console.error(e && e.stack || e);
+    process.exit(1);
+});

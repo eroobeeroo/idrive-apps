@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "แผนที่บนหน้าปัด",
-  "SID_WOC_LOGS": "ล็อก"
+  "SID_WOC_LOGS": "ล็อก",
+  "SID_WOC_OVERLAYS": "การแสดงผลบนหน้าปัด",
+  "SID_WOC_CK_NAV": "การ์ดเลี้ยว เวลาถึง และความเร็ว",
+  "SID_WOC_CK_POS": "ย้ายการแสดงผล",
+  "SID_WOC_CK_UNITS": "หน่วยและอุณหภูมิเตือน",
+  "SID_WOC_CK_ALERTS": "ลองการแจ้งเตือน"
 }

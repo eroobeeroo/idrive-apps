@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Haritalar göstergede",
-  "SID_WOC_LOGS": "Günlükler"
+  "SID_WOC_LOGS": "Günlükler",
+  "SID_WOC_OVERLAYS": "Gösterge ekranları",
+  "SID_WOC_CK_NAV": "Dönüş kartı, varış saati ve hız",
+  "SID_WOC_CK_POS": "Ekranları taşı",
+  "SID_WOC_CK_UNITS": "Birimler ve uyarı sıcaklıkları",
+  "SID_WOC_CK_ALERTS": "Uyarıları dene"
 }

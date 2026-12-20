@@ -846,21 +846,24 @@ class WazeClusterControl extends EventEmitter {
         const v = ps && ps.fullview;
         return v === 0 || v === 1 ? v === 1 : null;
     }
-    /* greyed from a press until patchd's status shows the change (at most 10 s) */
-    canToggleFullview() {
-        const on = this.fullview();
-        return on !== null && !(this._fullviewAsked && on === this._fullviewWas);
+    /* The cluster mode (the app's Cockpit+ host) decides it: patchd's switch is sent the mode's wish whenever
+     * patchd says otherwise, once per wish and status (a refusal is not repeated until the next status). */
+    wantFullview(on) {
+        const want = Boolean(on);
+        if (this._fullviewWant !== want) {
+            this._fullviewWant = want;
+            this._fullviewSent = null;
+        }
+        this._syncFullview();
     }
-    toggleFullview() {
-        if (!this.canToggleFullview()) {
+    _syncFullview() {
+        const on = this.fullview();
+        if (on === null || this._fullviewWant === undefined || on === this._fullviewWant || this._fullviewSent === this._fullviewWant) {
             return;
         }
-        this._fullviewAsked = true;
-        this._fullviewWas = this.fullview();
-        this.patch.send({ cmd: 'fullview', on: this.fullview() ? 0 : 1 });
-        clearTimeout(this._fullviewTimer);
-        this._fullviewTimer = setTimeout(() => { this._fullviewAsked = false; this.emit('change'); }, 10000);
-        this.emit('change');
+        this._fullviewSent = this._fullviewWant;
+        this._log.info(`full-screen map ${this._fullviewWant ? 'on' : 'off'} for the cluster mode`);
+        this.patch.send({ cmd: 'fullview', on: this._fullviewWant ? 1 : 0 });
     }
     /* While CarPlay's patch runs at another size than the switch says: when it applies. */
     fullviewNote() {
@@ -1639,6 +1642,8 @@ class WazeClusterControl extends EventEmitter {
             this._noteInEffect();
             this._noteAaAsked(msg);
             this._wake();
+            if (this.fullview() === this._fullviewWant) this._fullviewSent = null;
+            this._syncFullview();
             this.emit('change');
         } else if (/^(cluster|hud|hud-size|hud-pos|hud-keep-shown)-reply$/.test(msg.ev)) {
             if (!msg.ok) {

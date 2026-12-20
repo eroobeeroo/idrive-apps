@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Kaarten in instrumentpaneel",
-  "SID_WOC_LOGS": "Logs"
+  "SID_WOC_LOGS": "Logs",
+  "SID_WOC_OVERLAYS": "Weergaven in het paneel",
+  "SID_WOC_CK_NAV": "Afslagkaart, aankomsttijd en snelheid",
+  "SID_WOC_CK_POS": "Weergaven verplaatsen",
+  "SID_WOC_CK_UNITS": "Eenheden en waarschuwingstemperaturen",
+  "SID_WOC_CK_ALERTS": "Waarschuwingen proberen"
 }

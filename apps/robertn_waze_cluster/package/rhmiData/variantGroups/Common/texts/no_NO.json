@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Kart i instrumentpanelet",
-  "SID_WOC_LOGS": "Logger"
+  "SID_WOC_LOGS": "Logger",
+  "SID_WOC_OVERLAYS": "Visninger i instrumentpanelet",
+  "SID_WOC_CK_NAV": "Svingkort, ankomsttid og fart",
+  "SID_WOC_CK_POS": "Flytt visninger",
+  "SID_WOC_CK_UNITS": "Enheter og varseltemperaturer",
+  "SID_WOC_CK_ALERTS": "Prøv varslene"
 }

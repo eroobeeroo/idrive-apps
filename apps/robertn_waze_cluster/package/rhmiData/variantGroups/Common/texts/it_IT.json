@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mappe sul quadro",
-  "SID_WOC_LOGS": "Log"
+  "SID_WOC_LOGS": "Log",
+  "SID_WOC_OVERLAYS": "Indicazioni sul quadro",
+  "SID_WOC_CK_NAV": "Scheda di svolta, ora di arrivo e velocità",
+  "SID_WOC_CK_POS": "Sposta indicazioni",
+  "SID_WOC_CK_UNITS": "Unità e temperature di avviso",
+  "SID_WOC_CK_ALERTS": "Prova gli avvisi"
 }

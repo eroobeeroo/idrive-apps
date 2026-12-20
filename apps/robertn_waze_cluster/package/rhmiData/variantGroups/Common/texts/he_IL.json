@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "מפות בלוח המחוונים",
-  "SID_WOC_LOGS": "יומנים"
+  "SID_WOC_LOGS": "יומנים",
+  "SID_WOC_OVERLAYS": "תצוגות בלוח המחוונים",
+  "SID_WOC_CK_NAV": "כרטיס פנייה, שעת הגעה ומהירות",
+  "SID_WOC_CK_POS": "הזז תצוגות",
+  "SID_WOC_CK_UNITS": "יחידות וטמפרטורות התראה",
+  "SID_WOC_CK_ALERTS": "נסה את ההתראות"
 }

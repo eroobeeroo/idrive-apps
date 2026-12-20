@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapy na prístrojovke",
-  "SID_WOC_LOGS": "Záznamy"
+  "SID_WOC_LOGS": "Záznamy",
+  "SID_WOC_OVERLAYS": "Zobrazenia na prístrojovej doske",
+  "SID_WOC_CK_NAV": "Karta odbočenia, čas príchodu a rýchlosť",
+  "SID_WOC_CK_POS": "Presunúť zobrazenia",
+  "SID_WOC_CK_UNITS": "Jednotky a varovné teploty",
+  "SID_WOC_CK_ALERTS": "Vyskúšať upozornenia"
 }

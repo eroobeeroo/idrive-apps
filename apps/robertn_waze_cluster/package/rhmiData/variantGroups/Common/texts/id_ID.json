@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Peta di panel instrumen",
-  "SID_WOC_LOGS": "Log"
+  "SID_WOC_LOGS": "Log",
+  "SID_WOC_OVERLAYS": "Tampilan di panel",
+  "SID_WOC_CK_NAV": "Kartu belokan, waktu tiba, dan kecepatan",
+  "SID_WOC_CK_POS": "Pindahkan tampilan",
+  "SID_WOC_CK_UNITS": "Satuan dan suhu peringatan",
+  "SID_WOC_CK_ALERTS": "Coba peringatan"
 }

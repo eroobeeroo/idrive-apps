@@ -95,6 +95,21 @@ See the [iDrive 7 screenshots and controller recording](https://github.com/rober
   also greyed for a moment after a driver change and while this checkbox's
   change is saved, and if the driver profile can't be read, they stay
   greyed and the page says `Driver profile can't be read`.
+- **Cluster mode** (iDrive 7, this fork): **Standard map** (the default),
+  **Full screen between dials** or **Centre map between dials**, from
+  Hyperionism's [Cockpit+](https://github.com/Hyperionism/idrive7-cockpit-plus).
+  Full screen and centre have CarPlay draw a larger 1632x720 map from the
+  next start (the line under it says so while it waits); full screen
+  shows it across the cluster with the dials cut out of it.
+- **Cluster overlays** (iDrive 7, this fork): Cockpit+'s speed, gear,
+  trip and efficiency, media, tyres and alerts, turn card and arrival
+  time on the cluster, with every one of Cockpit+'s settings on its own
+  pages (turn card, arrival time and speed; moving the overlays; units and
+  warning temperatures; trying the alerts). Off until **Show overlays** is
+  ticked. The HUD stays this app's own (Waze turns), so Cockpit+'s HUD
+  settings are not here. The overlays sleep with the car: while it is
+  parked or in standby they hold nothing open on the cluster and read
+  nothing from the car.
 - **Map layouts: Applies at next phone connection:** an app you installed
   brought a map layout of its own; reconnect your phone to use it.
 - **Hide BMW's turn box:** ticked (the default), BMW's turn-by-turn box on
@@ -310,3 +325,10 @@ Enter starts or stops a fake CarPlay stream.
 ### License
 
 GPL-3.0-or-later (`LICENSE`). Third-party files keep their own licenses.
+
+`package/cockpit/` is the overlay engine of Hyperionism's Cockpit+
+(GPL-3.0-only; its `LICENSE`, `NOTICE` and `UPSTREAM` there), from
+eroobeeroo's fork with Cluster+'s sleep fixes, copied in by
+`tools/sync_cockpit.js`. The cluster modes and overlay pages
+(`src/cockpit_host.js`, `src/cockpit_pages.js`, `src/cockpit_ui.js`,
+`tools/gen_cockpit_pages.js`) are eroobeeroo's, for this fork.

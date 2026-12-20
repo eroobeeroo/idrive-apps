@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "지도 계기판 표시",
-  "SID_WOC_LOGS": "로그"
+  "SID_WOC_LOGS": "로그",
+  "SID_WOC_OVERLAYS": "계기판 표시",
+  "SID_WOC_CK_NAV": "회전 카드, 도착 시간 및 속도",
+  "SID_WOC_CK_POS": "표시 이동",
+  "SID_WOC_CK_UNITS": "단위 및 경고 온도",
+  "SID_WOC_CK_ALERTS": "경고 시험"
 }

@@ -4,10 +4,20 @@
 
 ## 0.11.0
 
-Full-screen map: a switch under CarPlay has CarPlay draw a larger map for
-the whole cluster from the next start (from Hyperionism's Cockpit+), shown
-across the panel by an app that hosts it. Off by default. Needs the Maps on
-cluster tool 0.19.0 and Cluster renderer 0.11.0.
+Cockpit+ in Maps on cluster (iDrive 7), from Hyperionism's Cockpit+:
+
+- **Cluster mode:** the standard map, full screen between the dials or a
+  centre map between them. Full screen and centre have CarPlay draw a
+  larger map from the next start.
+- **Cluster overlays:** Cockpit+'s speed, gear, trip, media, tyres and
+  alerts, turn card and arrival time, with all of its settings on their
+  own pages. Off by default; the HUD stays Waze turns.
+- The overlays sleep with the car (no cluster connection, no car reads
+  while parked or in standby).
+- The app now starts with the car, which the overlays need, and may use
+  up to 192 MB.
+
+Needs the Maps on cluster tool 0.19.0 and Cluster renderer 0.11.0.
 
 ## 0.10.2
 

@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Térkép a műszerfalon",
-  "SID_WOC_LOGS": "Naplók"
+  "SID_WOC_LOGS": "Naplók",
+  "SID_WOC_OVERLAYS": "Műszerfali kijelzések",
+  "SID_WOC_CK_NAV": "Kanyarodási kártya, érkezési idő és sebesség",
+  "SID_WOC_CK_POS": "Kijelzések áthelyezése",
+  "SID_WOC_CK_UNITS": "Mértékegységek és figyelmeztető hőmérsékletek",
+  "SID_WOC_CK_ALERTS": "Figyelmeztetések kipróbálása"
 }

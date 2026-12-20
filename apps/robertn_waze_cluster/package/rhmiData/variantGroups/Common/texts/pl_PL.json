@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapy na zegarach",
-  "SID_WOC_LOGS": "Logi"
+  "SID_WOC_LOGS": "Logi",
+  "SID_WOC_OVERLAYS": "Wskazania na zegarach",
+  "SID_WOC_CK_NAV": "Karta manewru, godzina przyjazdu i prędkość",
+  "SID_WOC_CK_POS": "Przesuń wskazania",
+  "SID_WOC_CK_UNITS": "Jednostki i temperatury ostrzegawcze",
+  "SID_WOC_CK_ALERTS": "Wypróbuj ostrzeżenia"
 }

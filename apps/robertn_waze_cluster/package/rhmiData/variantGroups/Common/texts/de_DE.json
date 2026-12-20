@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Karten im Kombiinstrument",
-  "SID_WOC_LOGS": "Protokolle"
+  "SID_WOC_LOGS": "Protokolle",
+  "SID_WOC_OVERLAYS": "Kombi-Einblendungen",
+  "SID_WOC_CK_NAV": "Abbiegekarte, Ankunftszeit und Tempo",
+  "SID_WOC_CK_POS": "Einblendungen verschieben",
+  "SID_WOC_CK_UNITS": "Einheiten und Warntemperaturen",
+  "SID_WOC_CK_ALERTS": "Warnungen ausprobieren"
 }

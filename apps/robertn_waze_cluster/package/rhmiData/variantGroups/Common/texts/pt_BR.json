@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Mapas no painel",
-  "SID_WOC_LOGS": "Registros"
+  "SID_WOC_LOGS": "Registros",
+  "SID_WOC_OVERLAYS": "Indicações no painel",
+  "SID_WOC_CK_NAV": "Card de manobra, horário de chegada e velocidade",
+  "SID_WOC_CK_POS": "Mover indicações",
+  "SID_WOC_CK_UNITS": "Unidades e temperaturas de alerta",
+  "SID_WOC_CK_ALERTS": "Testar os alertas"
 }

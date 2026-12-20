@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Kartor i kombiinstrumentet",
-  "SID_WOC_LOGS": "Loggar"
+  "SID_WOC_LOGS": "Loggar",
+  "SID_WOC_OVERLAYS": "Visningar i kombiinstrumentet",
+  "SID_WOC_CK_NAV": "Svängkort, ankomsttid och hastighet",
+  "SID_WOC_CK_POS": "Flytta visningar",
+  "SID_WOC_CK_UNITS": "Enheter och varningstemperaturer",
+  "SID_WOC_CK_ALERTS": "Prova varningarna"
 }

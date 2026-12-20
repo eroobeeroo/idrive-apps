@@ -1,4 +1,9 @@
 {
   "SID_WOC_TITLE": "Hărți pe bord",
-  "SID_WOC_LOGS": "Jurnale"
+  "SID_WOC_LOGS": "Jurnale",
+  "SID_WOC_OVERLAYS": "Afișaje pe bord",
+  "SID_WOC_CK_NAV": "Card de viraj, ora sosirii și viteza",
+  "SID_WOC_CK_POS": "Mută afișajele",
+  "SID_WOC_CK_UNITS": "Unități și temperaturi de alertă",
+  "SID_WOC_CK_ALERTS": "Încearcă alertele"
 }

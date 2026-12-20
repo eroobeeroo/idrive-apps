@@ -126,10 +126,6 @@
                 <property id="2" value="0"/>
                 <property id="3" value="0"/>
             </component>
-            <component id="75" type="checkBox" widget="LT_Button_Checkbox">
-                <property id="2" value="1"/>
-                <property id="3" value="3"/>
-            </component>
             <component id="76" type="label" widget="LT_Label_1Row">
                 <property id="2" value="0"/>
                 <property id="3" value="0"/>

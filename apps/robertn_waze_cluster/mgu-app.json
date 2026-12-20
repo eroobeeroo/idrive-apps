@@ -12,6 +12,9 @@
     "src/qr.js",
     "src/qrcodegen.js",
     "src/profile_sync.js",
+    "src/cockpit_host.js",
+    "src/cockpit_ui.js",
+    "src/cockpit_pages.js",
     "src/previews.js"
   ],
   "onDemand": [
