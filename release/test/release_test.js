@@ -43,7 +43,7 @@ const zlib = require('zlib');
 const cp = require('child_process');
 const { buildArtifact, writeCatalog } = require('../tool_artifact.js');
 const { components, catalogEntry, catalogTexts, retext, unmetRequires, exportHead, bumpVersion, releaseChangelog, plan, writePlan,
-    prLabels, highWater, regression, setHighest, sourceCommit, gateProblem } = require('../release.js');
+    prLabels, highWater, regression, setHighest, sourceCommit, gateProblem, GATED } = require('../release.js');
 const catalog = require('../catalog.js');
 
 /* The members of a tgz the packer wrote (ustar), by name. */
@@ -551,15 +551,10 @@ test('versions: nothing goes below the highest version of a component ever publi
     assert.ok(r.log().startsWith('# Changelog\n\n## Unreleased\n\n## 1.0.1\n\nNo changes.\n\n## 1.0.0\n'), r.log());
 });
 
-test('the gate: waze-on-cluster needs a successful release-check/waze-on-cluster on its source; the others publish without one', () => {
-    const c = { id: 'waze-on-cluster', kind: 'tool', version: '0.17.2' };
+test('the gate: no component needs a sign-off (GATED empty since 2026-12-20, at the owner\'s request); all publish without one', () => {
     const src = 'a'.repeat(40);
-    const status = (o) => Object.assign({ context: 'release-check/waze-on-cluster', state: 'success', description: 'c'.repeat(64) }, o);
-    assert.strictEqual(gateProblem(c, status({}), src), null, 'a successful status');
-    assert.strictEqual(gateProblem(c, null, src), 'waze-on-cluster@0.17.2: release-check/waze-on-cluster on aaaaaaaaaaaa is missing');
-    assert.match(gateProblem(c, status({ state: 'failure' }), src), /is failure$/);
-    assert.match(gateProblem(c, status({ state: 'pending' }), src), /is pending$/);
-    ['cluster-render', 'robertn_waze_cluster'].forEach((id) => assert.strictEqual(gateProblem({ id, version: '1.0.0' }, null, src), null, id));
+    assert.deepStrictEqual(GATED, []);
+    ['waze-on-cluster', 'cluster-render', 'robertn_waze_cluster'].forEach((id) => assert.strictEqual(gateProblem({ id, version: '1.0.0' }, null, src), null, id));
 });
 
 test('the gate: the source is the last commit that changed what a tool ships or its packer, not the release commit that stamped it', () => {

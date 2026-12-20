@@ -42,7 +42,9 @@ const REPO = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'out');
 const PACKER = path.join('release', 'tool_artifact.js');
 // published to GitHub only with a passing release-check/<id> status on its source (release/README.md)
-const GATED = ['waze-on-cluster'];
+// Components whose release needs a person's sign-off (release-check/<id>): none since 2026-12-20, at the owner's
+// request; add an id back to require it again.
+const GATED = [];
 // what a tool's build takes from another folder (sources, headers, its build image and stub
 // tools): part of what it ships (sourceCommit). The cluster renderer's own component.json, notes
 // and tests are not.

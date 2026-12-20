@@ -52,8 +52,9 @@ when both builds match; it skips a version already published with other
 bytes. A tool kit holds what mgu-store's `deploy/hu artifact` packs, byte
 for byte.
 
-**Gated components.** `waze-on-cluster` publishes a new version to GitHub
-only when the component's source commit has a successful commit status
+**Gated components.** None at present: the owner removed the sign-off on
+2026-12-20 (`release.js` `GATED` is empty). A component listed in `GATED`
+publishes a new version to GitHub only when the component's source commit has a successful commit status
 `release-check/<id>`. `publish` reads it through the GitHub API and refuses
 the version without it. The source commit is the last commit that changed
 what the component ships, its packer or what its build compiles in from
