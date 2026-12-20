@@ -1,7 +1,7 @@
 {
   "id": "waze-on-cluster",
   "kind": "tool",
-  "version": "0.18.3",
+  "version": "0.18.4",
   "license": "GPL-3.0-or-later",
   "title": "Maps on cluster",
   "description": "Runs the cluster map in the background. It is installed with the Maps on cluster app, which you use to control it.",
@@ -47,6 +47,11 @@
     {
       "path": "woc-journal",
       "from": "build/target/woc-journal",
+      "mode": "0755"
+    },
+    {
+      "path": "woc-wazeturns",
+      "from": "build/target/woc-wazeturns",
       "mode": "0755"
     },
     {
@@ -117,6 +122,16 @@
     {
       "path": "patchd.js",
       "from": "patch/patchd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "wazeturns.js",
+      "from": "patch/wazeturns.js",
+      "mode": "0644"
+    },
+    {
+      "path": "pmg_schema.js",
+      "from": "patch/pmg_schema.js",
       "mode": "0644"
     },
     {
@@ -352,6 +367,14 @@
     {
       "name": "waze-on-cluster-logs-fw.service",
       "from": "systemd/waze-on-cluster-logs-fw.service"
+    },
+    {
+      "name": "waze-on-cluster-wazeturns.service",
+      "from": "systemd/waze-on-cluster-wazeturns.service"
+    },
+    {
+      "name": "waze-on-cluster-hudguide.service",
+      "from": "systemd/waze-on-cluster-hudguide.service"
     }
   ],
   "enable": [
@@ -386,6 +409,14 @@
     {
       "unit": "waze-on-cluster-logs.socket",
       "target": "sockets.target"
+    },
+    {
+      "unit": "waze-on-cluster-wazeturns.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "waze-on-cluster-hudguide.service",
+      "target": "multi-user.target"
     }
   ],
   "dropins": [
@@ -416,7 +447,9 @@
     "waze-on-cluster-capture",
     "waze-on-cluster-journal",
     "waze-on-cluster-logs",
-    "waze-on-cluster-logs-fw"
+    "waze-on-cluster-logs-fw",
+    "waze-on-cluster-wazeturns",
+    "waze-on-cluster-hudguide"
   ],
   "crashNames": [
     "aapd"
@@ -425,6 +458,8 @@
     "waze-on-cluster.service",
     "waze-on-cluster-patchd.service",
     "waze-on-cluster-recovery.service",
-    "waze-on-cluster-journal.service"
+    "waze-on-cluster-journal.service",
+    "waze-on-cluster-wazeturns.service",
+    "waze-on-cluster-hudguide.service"
   ]
 }

@@ -67,6 +67,10 @@
  *                  {"cmd":"hud-size","hud_width_pct":0|20..100}   (over 85 saved as 85)
  *                  {"cmd":"hud-pos","hud_x":-800..800,"hud_y":-800..800}
  *                  {"cmd":"hud-keep-shown","on":0|1}
+ *                  {"cmd":"waze-turns","on":0|1}     Waze turns on the HUD (woc-wazeturns + woc-hudguide,
+ *                                   JustAnotherPU's reader and hudguide): leaves or removes
+ *                                   state/waze_turns, which both units need, and starts or stops them
+ *                                   (waze-turns-reply {ok, on}); status says "waze_turns" 0|1
  *                                   the map on the cluster on or off, on the HUD on
  *                                   or off, the HUD's size
  *                                   (0: the default box), where it is moved from
@@ -278,6 +282,10 @@ var AA_CARD_FILE = path.join(STATE_DIR, 'aa-card');
  * shipped waze-on-cluster.conf holds the crop for the card shown. */
 var AA_CROP_ENV = path.join(STATE_DIR, 'aa-crop.env');
 var REBOOTS_FILE = path.join(STATE_DIR, 'reboots.json');
+/* Waze turns on the HUD: while this file is there, the units below may run (their ConditionPathExists). */
+var WAZE_TURNS_FILE = path.join(STATE_DIR, 'state', 'waze_turns');
+var WAZE_TURNS_UNITS = ['waze-on-cluster-wazeturns.service', 'waze-on-cluster-hudguide.service'];
+function wazeTurnsOn() { try { fs.accessSync(WAZE_TURNS_FILE); return 1; } catch (e) { return 0; } }
 /* The targets the HIGH F reset is done with (highfReset): { carplay, aa },
  * each "applied", "left" or "user". */
 var HIGHF_MARKER = path.join(STATE_DIR, 'highf-repatched');
@@ -1401,6 +1409,28 @@ function restartMsg() {
     return m;
 }
 
+/* Waze turns on the HUD on or off: the file both units need, then start or stop them. */
+function wazeTurnsCmd(msg, sock) {
+    if (msg.on !== 0 && msg.on !== 1) { reply(sock, { ev: 'waze-turns-reply', ok: false, reason: 'on must be 0 or 1' }); return; }
+    try {
+        if (msg.on) {
+            try { fs.mkdirSync(path.dirname(WAZE_TURNS_FILE)); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+            fs.writeFileSync(WAZE_TURNS_FILE, '1\n', { mode: 420 });
+        } else if (wazeTurnsOn()) {
+            fs.unlinkSync(WAZE_TURNS_FILE);
+        }
+    } catch (e) {
+        log('waze turns: ' + WAZE_TURNS_FILE + ': ' + e.message);
+        reply(sock, { ev: 'waze-turns-reply', ok: false, on: wazeTurnsOn(), reason: e.message });
+        return;
+    }
+    cp.execFile(SYSTEMCTL, [msg.on ? 'start' : 'stop'].concat(WAZE_TURNS_UNITS), { timeout: tmo(30000) }, function (err) {
+        log('waze turns ' + (msg.on ? 'on' : 'off') + (err ? ': systemctl ' + (msg.on ? 'start' : 'stop') + ' failed: ' + err.message : ''));
+        reply(sock, { ev: 'waze-turns-reply', ok: !err, on: wazeTurnsOn(), reason: err ? err.message : undefined });
+        status();
+    });
+}
+
 function status(extra, aaExtra, opts) {
     var fresh = opts && opts.fresh === true ? true : false;
     var sock = opts && opts.sock ? opts.sock : null;
@@ -1421,6 +1451,7 @@ function status(extra, aaExtra, opts) {
         msg.aa = aaMsg(aa);
         if (aaExtra) Object.keys(aaExtra).forEach(function (k) { msg.aa[k] = aaExtra[k]; });
         msg.wifi = wifi ? wifi.current() : null;
+        msg.waze_turns = wazeTurnsOn();
         msg.own_settings = ownSettings();
         ensureViewFiles();
         var vs = readViewState(), dropped = viewDrop(vs);
@@ -3233,6 +3264,8 @@ function handle(line, sock) {
         saveMapSettings(sock, 'hud-keep-shown-reply', { hud_keep_shown: msg.on }, 'the HUD map over pop-ups');
         return;
     }
+    /* Waze turns on the HUD: not an operation on carplay either. */
+    if (msg.cmd === 'waze-turns') { wazeTurnsCmd(msg, sock); return; }
     /* CarPlay's cluster map view: not an operation on carplay either. */
     if (msg.cmd === 'carplay-view') { carplayViewCmd(msg, sock); return; }
     /* The cluster map layouts: not operations on carplay either. */

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Waze turns on the HUD (Maps on cluster's "Waze turns"): woc-wazeturns reads Waze's turn card from the centre
+# screen (JustAnotherPU's reader, waze-hud 1.2.0) into /run/woc-wazeturns/hud.json for
+# waze-on-cluster-hudguide.service. Enabled with the tool; runs only while patchd's waze-turns command has left
+# /var/opt/waze-on-cluster/state/waze_turns (it starts and stops it too).
+[Unit]
+Description=waze-on-cluster: Waze's turn card read from the centre screen, for the HUD
+RequiresMountsFor=/var/opt
+ConditionPathExists=/var/opt/waze-on-cluster/state/waze_turns
+After=local-fs.target waze-on-cluster.service
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+User=hmi_5000
+Group=hmi_5000
+SupplementaryGroups=mgu_ufipc tm_oap_app
+RuntimeDirectory=woc-wazeturns
+RuntimeDirectoryMode=0755
+ExecStart=/var/opt/waze-on-cluster/current/woc-wazeturns
+Slice=standard.slice
+MemoryLimit=64M
+TasksMax=32
+LimitCORE=1
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

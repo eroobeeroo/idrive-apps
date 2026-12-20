@@ -161,6 +161,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "Opdater Instrumentpanel-renderer i Store. Kortet i instrumentpanelet kan stadig bruges.",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "Vælg først Anvend patch under Android Auto. Juster derefter zoom og svingkort.",
     "These settings need a compatible Android Auto patch. Check the status above.": "Disse indstillinger kræver en kompatibel Android Auto-patch. Tjek status ovenfor.",
-    "Shown by the cluster": "Vises af instrumentpanelet"
+    "Shown by the cluster": "Vises af instrumentpanelet",
+    "Waze turns on the HUD": "Waze-sving på HUD",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Vis Waze' næste sving som BMW's egen HUD-pil, læst fra Waze-kortet på denne skærm."
   }
 }

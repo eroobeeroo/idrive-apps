@@ -161,6 +161,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "Frissítse a Műszerfal-megjelenítőt a Store-ban. A térkép továbbra is elérhető a műszerfalon.",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "A nagyítás és a kártya beállításához válassza az Android Auto alatt a Javítás alkalmazása lehetőséget.",
     "These settings need a compatible Android Auto patch. Check the status above.": "A beállításokhoz kompatibilis Android Auto-javítás kell. Ellenőrizze fent az állapotot.",
-    "Shown by the cluster": "A műszerfal jeleníti meg"
+    "Shown by the cluster": "A műszerfal jeleníti meg",
+    "Waze turns on the HUD": "Waze-kanyarodások a HUD-on",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "A Waze következő kanyarját a BMW saját HUD-nyilaként mutatja, a képernyő Waze-kártyájáról olvasva."
   }
 }

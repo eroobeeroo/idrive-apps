@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.18.4
+
+Waze turns on the HUD, off by default (Maps on cluster 0.10.2 turns them on):
+Waze's next turn as BMW's own HUD arrow, with the distance and street, read
+from Waze's turn card on the centre screen, as Apple Maps and Google Maps
+send theirs. JustAnotherPU's reader and HUD guidance from Waze HUD 1.2.0
+(woc-wazeturns, wazeturns.js), apart from the map's video; the distance and
+the street need templates from your own copy of SF Pro
+(tools/hud_font_templates.py). Gives way to BMW's own guidance and to any
+phone app that sends its own.
+
 ## 0.18.3
 
 The boot check waits for an ongoing restore to finish if a stop arrives

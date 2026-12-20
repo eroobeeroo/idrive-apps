@@ -81,7 +81,8 @@ CPP_TESTS = $(BUILD)/host/nal_reader_test $(BUILD)/host/rtp_h264_test $(BUILD)/h
 		$(BUILD)/host/arrival_test \
 		$(BUILD)/host/decoder_test \
 		$(BUILD)/host/map_state_test $(BUILD)/host/opt_in_test $(BUILD)/host/atlas_scale_test $(BUILD)/host/sps_info_test \
-		$(BUILD)/host/picture_pace_test $(BUILD)/host/aa_relays_test $(BUILD)/host/keys_test
+		$(BUILD)/host/picture_pace_test $(BUILD)/host/aa_relays_test $(BUILD)/host/keys_test \
+		$(BUILD)/host/hud_banner_test $(BUILD)/host/hud_maparrow_test $(BUILD)/host/hud_route_test $(BUILD)/host/wazeturns_test
 # The control socket (accept4) and the producer (pipe2) are Linux's: built and run on Linux only
 # (make test-x86).
 LINUX_TESTS = $(if $(filter Linux,$(shell uname -s)),$(BUILD)/host/refused_test $(BUILD)/host/video_producer_test)
@@ -117,7 +118,7 @@ test-bin: $(CPP_TESTS)
 NODE_TESTS = locate permissions file_mode mutation undo rollback_conf patch patchd_patch patchd_activate \
 	patchd_hud patchd_profile patchd_profile_write patchd_dlt patchd_reboot patchd_wifi patchd_view patchd_problem wifi_band projection dlt_capture capture_host recovery recovery_watcher recovery_boot \
 	recovery_lock recmgr_list inmem journal_keep journal_keep_native logs collect_logs logs_fw units x86_flow aapd_locate aapd head_unit coding patch_report cinemo_view_locate cinemo_layouts_locate \
-	layouts patchd_layouts cinemo_aa_layouts_locate conf
+	layouts patchd_layouts cinemo_aa_layouts_locate conf wazeturns patchd_wazeturns
 ROLLBACK_RUNS = $(addprefix node-rollback.,$(ROLLBACK_PART_IDS))
 ACTIVATION = patchd_activate.coding patchd_activate.migration patchd_activate.conflicts patchd_activate.install
 LONG_TESTS = $(ACTIVATION) aapd.socket aapd.hooks aapd.patcher aapd.head-unit aapd.recovery recovery recovery_watcher recovery_boot patchd_patch patch
@@ -177,6 +178,12 @@ test-cpp: $(CPP_TESTS)
 
 run-rtp_h264: $(BUILD)/host/rtp_h264_test
 	$(BUILD)/host/rtp_h264_test test/data/stream15_start.rtp
+
+# woc-wazeturns runs until SIGTERM: started, stopped after 2 s, it must end on its own
+run-wazeturns: $(BUILD)/host/wazeturns_test
+	$< --check | grep -qx wazeturns
+	timeout -s TERM 2 $< >/dev/null 2>&1; s=$$?; [ $$s = 124 ] || [ $$s = 0 ] || { echo "FAIL woc-wazeturns ended $$s" >&2; exit 1; }
+	@echo "ok   woc-wazeturns starts, and stops on SIGTERM"
 
 run-%: $(BUILD)/host/%_test
 	$(BUILD)/host/$*_test
@@ -288,7 +295,7 @@ target: daemons-target
 	docker run --rm --platform linux/amd64 --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/w" -v "$(abspath $(CR)):/cr" -w /w $(IMAGE) \
 		make -s -j$(JOBS) BUILD=$(BUILD) CR=/cr target-in-docker
 
-target-in-docker: $(T)/waze-on-cluster $(T)/woc-aa-relays $(T)/libwocpatch.so
+target-in-docker: $(T)/waze-on-cluster $(T)/woc-aa-relays $(T)/libwocpatch.so $(T)/woc-wazeturns
 
 # The daemons for the head unit: static (musl), in the image
 # daemon/docker/Dockerfile pins, the crates Cargo.lock names; each checked
@@ -494,6 +501,29 @@ $(T)/woc-aa-relays: src/aa_relays.cpp src/aa_relays.h $(T)/stub/libvsomeip3.so.3
 	g++ $(RELAYS_FLAGS) $(WOC_LINK) -o $@ src/aa_relays.cpp $(T)/stub/libvsomeip3.so.3
 	strip $@
 	$(PYTHON) $(CR)/dcsm/tools/abi.py check $@ $(CR)/dcsm/abi/libvsomeip3.so.3.symbols
+
+# Waze turns on the HUD (woc-wazeturns, src/wazeturns_main.cpp): JustAnotherPU's card reader (waze-hud 1.2.0),
+# apart from the map's video; started only while Maps on cluster's "Waze turns" is on (patchd: waze-turns).
+HUD_SRC = src/hud_draw.cpp src/hud_banner.cpp
+WT_SRC  = src/wazeturns_main.cpp src/hud_arrows.cpp src/hud_maparrow.cpp src/hud_route.cpp src/screen_grab.cpp $(HUD_SRC) \
+          $(CR_SRC) $(CR)/src/log.cpp
+$(T)/woc-wazeturns: $(call objs,$(WT_SRC),$(T)/obj)
+	g++ $(WOC_FLAGS) $(WOC_LINK) -o $@ $^
+	strip $@
+	$(PYTHON) $(CR)/dcsm/tools/abi.py check $@ $(CR)/dcsm/abi/libvsomeip3.so.3.symbols   # loader, glibc/libstdc++ limits
+$(BUILD)/host/hud_maparrow_test: test/hud_maparrow_test.cpp src/hud_maparrow.cpp src/hud_maparrow.h $(HUD_SRC) src/hud_draw.h src/hud_banner.h
+	@mkdir -p $(@D)
+	$(CXX) $(HOST_FLAGS) -o $@ test/hud_maparrow_test.cpp src/hud_maparrow.cpp $(HUD_SRC)
+$(BUILD)/host/hud_route_test: test/hud_route_test.cpp src/hud_route.cpp src/hud_route.h src/hud_maparrow.h src/hud_banner.h
+	@mkdir -p $(@D)
+	$(CXX) $(HOST_FLAGS) -o $@ test/hud_route_test.cpp src/hud_route.cpp
+$(BUILD)/host/hud_banner_test: test/hud_banner_test.cpp $(HUD_SRC) src/hud_draw.h src/hud_banner.h
+	@mkdir -p $(@D)
+	$(CXX) $(HOST_FLAGS) -o $@ test/hud_banner_test.cpp $(HUD_SRC)
+# the whole helper on the host: it starts, writes an empty turn without a grabber and stops on SIGTERM
+$(BUILD)/host/wazeturns_test: $(WT_SRC) $(wildcard src/hud_*.h) src/screen_grab.h
+	@mkdir -p $(@D)
+	$(CXX) $(HOST_FLAGS) -o $@ $(WT_SRC) -lpthread
 
 clean:
 	rm -rf $(BUILD)

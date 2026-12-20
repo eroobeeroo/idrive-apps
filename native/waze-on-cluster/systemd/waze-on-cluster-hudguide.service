@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Waze turns on the HUD: wazeturns.js (JustAnotherPU's hudguide.js, waze-hud 1.2.0) hands the turn
+# woc-wazeturns reads to the navigation's ProjectedModeGuiding, as carplay does for Apple Maps and Google Maps;
+# it gives way to BMW's own guidance and to any phone app that sends its own. Runs only while
+# /var/opt/waze-on-cluster/state/waze_turns is there (patchd's waze-turns).
+[Unit]
+Description=waze-on-cluster: Waze's next turn to BMW's own HUD arrows (ProjectedModeGuiding)
+RequiresMountsFor=/var/opt
+ConditionPathExists=/var/opt/waze-on-cluster/state/waze_turns
+After=local-fs.target waze-on-cluster-wazeturns.service
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+User=cia_13002
+Group=cia_13002
+ExecStart=/usr/bin/node /var/opt/waze-on-cluster/current/wazeturns.js
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

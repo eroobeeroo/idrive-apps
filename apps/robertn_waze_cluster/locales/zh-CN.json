@@ -163,6 +163,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "请在应用商店中更新“仪表盘渲染器”。仪表盘地图仍可使用。",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "在 Android Auto 下选择“应用补丁”，即可调整缩放和转向卡片。",
     "These settings need a compatible Android Auto patch. Check the status above.": "这些设置需要兼容的 Android Auto 补丁。请查看上方的状态。",
-    "Shown by the cluster": "由仪表盘显示"
+    "Shown by the cluster": "由仪表盘显示",
+    "Waze turns on the HUD": "在 HUD 上显示 Waze 转弯",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "从此屏幕上的 Waze 卡片读取下一个转弯，并以宝马原厂 HUD 箭头显示。"
   }
 }

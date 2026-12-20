@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.10.2
+
+Waze turns on the HUD: a switch under Head-up display shows Waze's next
+turn as BMW's own HUD arrow, read from Waze's turn card on the centre
+screen (from JustAnotherPU's Waze HUD). Off by default. Needs the Maps on
+cluster tool 0.18.4.
+
 ## 0.10.1
 
 On iDrive 8, choose Cluster or Cluster and HUD for CarPlay. Size and

@@ -161,6 +161,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "Perbarui Perender panel instrumen di Store. Peta di panel instrumen tetap dapat digunakan.",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "Pilih Terapkan patch di bagian Android Auto untuk mengatur zoom dan kartu belokan.",
     "These settings need a compatible Android Auto patch. Check the status above.": "Pengaturan ini memerlukan patch Android Auto yang sesuai. Periksa status di atas.",
-    "Shown by the cluster": "Ditampilkan oleh panel instrumen"
+    "Shown by the cluster": "Ditampilkan oleh panel instrumen",
+    "Waze turns on the HUD": "Belokan Waze di HUD",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Tampilkan belokan Waze berikutnya sebagai panah HUD BMW, dibaca dari kartu Waze di layar ini."
   }
 }

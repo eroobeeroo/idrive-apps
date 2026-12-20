@@ -669,6 +669,32 @@
             }
           ]
         },
+        "99": {
+          "type": "checkBox",
+          "name": "wocWazeTurns",
+          "properties": {
+            "Visible": {
+              "value": 1,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Waze turns on the HUD",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
         "62": {
           "type": "dropDownMenu",
           "name": "wocShowOn",

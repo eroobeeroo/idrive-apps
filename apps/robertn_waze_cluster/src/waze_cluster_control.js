@@ -811,6 +811,32 @@ class WazeClusterControl extends EventEmitter {
         this._write([[{ cmd: 'hud', hud_x: String(x), hud_y: String(y) }, { cmd: 'hud-pos', hud_x: x, hud_y: y }]]);
         this.emit('change');
     }
+    /* ---- Waze turns on the HUD (patchd's waze-turns: woc-wazeturns and woc-hudguide) ---- */
+    /* True while on, false while off; null while patchd has not said (or a tool before it). */
+    wazeTurns() {
+        const ps = this.connectedPatch() ? this.patchStatus : null;
+        const v = ps && ps.waze_turns;
+        return v === 0 || v === 1 ? v === 1 : null;
+    }
+
+    /* greyed from a press until patchd's status shows the change (at most 10 s) */
+    canToggleWazeTurns() {
+        const on = this.wazeTurns();
+        return on !== null && !(this._wazeTurnsAsked && on === this._wazeTurnsWas);
+    }
+    /* Flips it; patchd's status that follows shows it. */
+    toggleWazeTurns() {
+        if (!this.canToggleWazeTurns()) {
+            return;
+        }
+        this._wazeTurnsAsked = true;
+        this._wazeTurnsWas = this.wazeTurns();
+        this.patch.send({ cmd: 'waze-turns', on: this.wazeTurns() ? 0 : 1 });
+        clearTimeout(this._wazeTurnsTimer);
+        this._wazeTurnsTimer = setTimeout(() => { this._wazeTurnsAsked = false; this.emit('change'); }, 10000);
+        this.emit('change');
+    }
+
     /* ---- the HUD map over BMW's pop-ups ---- */
     /* True while the HUD map stays shown over them, false while it gives way;
      * null while the render has not said. */

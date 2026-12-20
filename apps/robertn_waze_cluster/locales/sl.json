@@ -161,6 +161,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "V aplikaciji Store posodobite Izris na armaturi. Zemljevid na armaturi je še vedno na voljo.",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "V razdelku Android Auto izberite Uveljavi popravek, da nastavite povečavo in kartico zavoja.",
     "These settings need a compatible Android Auto patch. Check the status above.": "Te nastavitve zahtevajo združljiv popravek Android Auto. Zgoraj preverite stanje.",
-    "Shown by the cluster": "Prikazuje armaturna plošča"
+    "Shown by the cluster": "Prikazuje armaturna plošča",
+    "Waze turns on the HUD": "Zavoji Waze na HUD",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Prikaže naslednji zavoj Waze kot BMW-jevo puščico na HUD, prebrano s kartice Waze na tem zaslonu."
   }
 }

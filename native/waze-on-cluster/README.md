@@ -9,6 +9,38 @@ You don't install or use it on its own. The Store installs it with the
 do if the map doesn't show, and how to send logs:
 [Maps on cluster](../../apps/robertn_waze_cluster/README.md).
 
+## Waze turns on the HUD (this fork)
+
+Waze sends CarPlay no turn-by-turn guidance, so BMW's HUD shows no arrow for
+it. With **Waze turns on the HUD** ticked in Maps on cluster (off by
+default), `woc-wazeturns` reads Waze's turn card from the centre screen (the
+head unit's own `winston-grabber`, 4 frames a second) and writes the turn to
+`/run/woc-wazeturns/hud.json`; `wazeturns.js` hands it to the navigation's
+ProjectedModeGuiding, the way carplay sends Apple Maps' and Google Maps'
+turns, so the HUD draws BMW's own arrow, distance and street. It gives way to
+BMW's own guidance and to any phone app that sends its own, and is apart from
+the cluster map's video.
+
+- Only while Waze's card shows on the centre screen (CarPlay in front); no
+  card, no arrow (cleared after 3 s). Roundabouts can read as a plain left or
+  right turn.
+- The distance and the street need glyph templates made from your own copy
+  of Apple's SF Pro: `python3 tools/hud_font_templates.py OUT_DIR <SF Pro>`,
+  then copy OUT_DIR's files to `/var/opt/waze-on-cluster/hud-templates` on
+  the car. None ship here. Without them the arrow shows alone.
+- On: patchd's `{"cmd":"waze-turns","on":1}` leaves
+  `/var/opt/waze-on-cluster/state/waze_turns` and starts
+  `waze-on-cluster-wazeturns.service` and `waze-on-cluster-hudguide.service`;
+  off removes it and stops them. Logs: `/var/opt/waze-on-cluster/log/wazeturns.log`
+  and both units in the saved journal.
+
+Credits: the reader (`src/hud_*`, `src/screen_grab.*`), the guidance service
+(`patch/wazeturns.js`, from `hudguide.js`), `patch/pmg_schema.js`, their tests
+and `tools/hud_*templates.py` are JustAnotherPU's, from
+[Waze HUD](https://github.com/JustAnotherPU/waze-hud) 1.2.0 (GPL-3.0-or-later,
+itself a fork of this tool), each file marked where it was changed. Put into
+robertnisipeanu's waze-on-cluster by eroobeeroo.
+
 ## For developers
 
 Shows the CarPlay instrument-cluster map (Waze, Apple Maps or Google Maps),

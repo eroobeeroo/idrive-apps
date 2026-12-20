@@ -161,6 +161,8 @@
     "Update Cluster renderer in the Store. You can still use the map on the cluster.": "Aktualisieren Sie den Kombi-Renderer im Store. Die Karte im Kombi bleibt verfügbar.",
     "Choose Patch under Android Auto first. You can then adjust zoom and the turn card.": "Unter Android Auto zuerst „Patchen“ wählen. Dann lassen sich Zoom und Abbiegekarte einstellen.",
     "These settings need a compatible Android Auto patch. Check the status above.": "Diese Einstellungen erfordern einen kompatiblen Android Auto-Patch. Den Status oben prüfen.",
-    "Shown by the cluster": "Vom Kombi angezeigt"
+    "Shown by the cluster": "Vom Kombi angezeigt",
+    "Waze turns on the HUD": "Waze-Abbiegehinweise im HUD",
+    "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Zeigt Wazes nächste Abbiegung als BMW-Pfeil im HUD, gelesen aus der Waze-Karte auf diesem Bildschirm."
   }
 }

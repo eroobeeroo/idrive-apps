@@ -350,6 +350,8 @@ class FakePatch extends LineServer {
             ...(this.carplayView !== undefined ? { carplay_view: this.carplayView } : {}) };
         /* undefined: a tool before map layouts (no field) */
         if (this.layoutsPending !== undefined) s.layouts_pending = this.layoutsPending;
+        /* undefined: a tool before Waze turns (no field) */
+        if (this.wazeTurns !== undefined) s.waze_turns = this.wazeTurns;
         return s;
     }
 
@@ -440,6 +442,12 @@ class FakePatch extends LineServer {
             if (this.profileDrop) socket.destroy();
             else if (this.profileRefuse) this._send(socket, { ev: 'refused', cmd: msg.cmd, reason: 'not now' });
             else if (!this.profileMute) this._profile(msg, socket);
+            return;
+        }
+        if (msg.cmd === 'waze-turns' && this.wazeTurns !== undefined && (msg.on === 0 || msg.on === 1)) {
+            this.wazeTurns = msg.on;
+            this._send(socket, { ev: 'waze-turns-reply', ok: true, on: msg.on });
+            this._broadcast(this._status());
             return;
         }
         if (msg.cmd === 'carplay-view') {

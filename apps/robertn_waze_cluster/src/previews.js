@@ -34,6 +34,7 @@ const MAIN = {
     wocTurnCardShow: { image: 'example', text: 'Preview a turn on the cluster for 10 seconds to check the card position.' },
     wocLogs: { image: 'logs', text: 'Save a report to help diagnose a map problem, then download it on your phone.' },
     wocHudKeep: { image: 'hud-keep', text: 'Leave this off to make room for calls, lists and alerts on the windscreen.' },
+    wocWazeTurns: { image: 'card-carplay', text: "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen." },
     wocHudSize: { image: 'hud-size', text: 'Set the map width to 30–85% of the HUD. The map resizes as you adjust it.' },
     wocHudLeft: { image: 'hud-left', text: MOVE },
     wocHudRight: { image: 'hud-right', text: MOVE },
