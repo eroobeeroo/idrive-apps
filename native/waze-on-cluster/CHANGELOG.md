@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-## 0.20.0
-
 - **The turn card on the HUD:** the one-line card at the top of the HUD's
   map, as large as it is or smaller to fit, whenever the cluster's card is
   on (Turn card set to Top or Below the arrow).
