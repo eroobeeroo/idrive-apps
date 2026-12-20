@@ -51,7 +51,7 @@ function condition(v) {
     assert.strictEqual(host.running(), true, 'a hosting mode runs the engine');
     const v = host._settings.values;
     assert.ok(v.enabled === true && v.displayTarget === 'cluster' && v.demo === 'off' && v.uiLanguage === 'en' &&
-        v.widgetTrip === false && v.clusterSpeedOverlay === 'off' && v.turnCardScale === 'large', 'fixed: cluster only, no demo; overlays off');
+        v.widgetTrip === false && v.clusterSpeedOverlay === 'auto' && v.turnCardScale === 'large', 'fixed: cluster only, no demo; overlays off but the speed over the full-screen map');
     console.log('ok   full screen: the engine runs, on the cluster only, no demo data, every overlay off until they are turned on');
 
     host.set('enabled', true);

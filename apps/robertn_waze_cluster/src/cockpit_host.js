@@ -41,9 +41,10 @@ const FIXED = { displayTarget: 'cluster', demo: 'off', hudNavMode: 'yield_route'
     hudLine1: 'off', hudLine2: 'off', hudLine3: 'off', hudNudgeX: 0, hudNudgeY: 0 };
 /* this app's defaults where they differ from Cockpit+'s: off until chosen, the standard map */
 const DEFAULTS = { enabled: false, mapHostMode: 'native' };
-/* With the overlays off, a mode that hosts the map still runs the engine, with every overlay off. */
+/* With the overlays off, a mode that hosts the map still runs the engine, with every overlay off but the digital
+ * speed, shown only over the full-screen map ('auto'): that map covers the cluster's own. */
 const OVERLAYS_OFF = { widgetMedia: false, widgetTrip: false, widgetTpms: false, clusterTurnCard: false, clusterEtaPill: false,
-    clusterSpeedOverlay: 'off', belowSpeedLine1: 'off', belowSpeedLine2: 'off', gearDisplay: 'off', cabinTempDisplay: false,
+    clusterSpeedOverlay: 'auto', belowSpeedLine1: 'off', belowSpeedLine2: 'off', gearDisplay: 'off', cabinTempDisplay: false,
     brakeIndicator: 'off', cornerLeftDisplay: 'off', cornerRightDisplay: 'off', hvSocGauge: false, iceChargeBar: false,
     smartAlerts: false };
 

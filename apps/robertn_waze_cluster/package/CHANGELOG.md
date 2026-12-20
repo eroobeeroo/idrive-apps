@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.8
+
+- **Speed on the full-screen map:** the map covers the cluster's own
+  digital speed. With the overlays off, Cockpit+'s speed readout now
+  still shows over the full-screen map (its Auto setting), and nowhere
+  else.
+
 ## 0.11.7
 
 - **Full screen:** the cluster renderer moves the map onto the panel only
