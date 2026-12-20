@@ -292,7 +292,11 @@ class WazeClusterApp extends OnlineApp {
             }));
             this._cockpitUi.states().forEach((st, i) => {
                 const state = rhmi.getByName(st);
-                if (state) state.on('visible', (event) => this._pageVisible(`cockpit${i}`, isTrue(event && event.visible)));
+                if (state) state.on('visible', (event) => {
+                    const shown = isTrue(event && event.visible);
+                    if (shown) this._probePage(this._cockpitUi.keys()[i]);
+                    this._pageVisible(`cockpit${i}`, shown);
+                });
             });
         }
         this._bind(RESTART_NAME, () => this._control.requestRestart());
@@ -668,6 +672,29 @@ class WazeClusterApp extends OnlineApp {
     }
 
     /* Shows or hides a component unless it already holds that state. */
+    /* Once a run, when an overlay page first shows: each of its components on its own (its visibility, then a flush),
+     * logging those the head unit refuses. The HMI answers a whole batch with one INVALID_MODELID, naming none. */
+    async _probePage(key) {
+        this._probed = this._probed || {};
+        if (this._probed[key]) return;
+        this._probed[key] = true;
+        const rhmi = this.rhmiApplication;
+        const bad = [];
+        let good = 0;
+        for (const name of this._cockpitUi.pageNames(key)) {
+            const comp = this._components[name];
+            if (!comp) { bad.push(`${name} (not found)`); continue; }
+            try {
+                await (comp.setVisible ? comp.setVisible(true) : comp.setProperty('Visible', 1, 'UInt'));
+                await rhmi.flush();
+                good += 1;
+            } catch (err) {
+                bad.push(`${name}#${comp.id !== undefined ? comp.id : '?'} (${err && err.message ? String(err.message).slice(-60) : err})`);
+            }
+        }
+        logger.warn(`overlay page ${key}: ${good} components taken, ${bad.length} refused${bad.length ? `: ${bad.join(', ')}` : ''}`);
+    }
+
     _setVisibleComp(name, visible) {
         const key = `visible:${name}`;
         if (this._written[key] !== visible) {

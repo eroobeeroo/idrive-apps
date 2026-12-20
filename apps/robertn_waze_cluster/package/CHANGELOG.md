@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.11.6
+
+- **Full screen with the overlays off:** the car's logs showed CarPlay
+  drawing the full-screen map, but the cluster's panel never came on
+  screen ("panel is not on screen"), so the map was never moved onto it.
+  The renderer shows the panel only for something drawn there, and with
+  every overlay off there was nothing. The engine now keeps a clear
+  2-pixel layer on the panel while the map is full screen.
+- The Cluster overlays pages: the first time each opens, the app checks
+  its rows one at a time and logs any the head unit refuses, by name, for
+  the log QR codes.
+
 ## 0.11.5
 
 - **Full screen came back as the small map** when the cluster mode was

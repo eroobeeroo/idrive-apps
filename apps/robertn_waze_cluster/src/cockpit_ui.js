@@ -42,6 +42,12 @@ class CockpitUi {
         return out;
     }
 
+    /* page key's component names: title, preview, rows */
+    pageNames(key) {
+        const p = PAGES.find((x) => x.key === key);
+        return p ? [`${p.name}Title`, `${p.name}Preview`].concat(p.items.map((it) => itemName(p, it))) : [];
+    }
+
     states() {
         return PAGES.map((p) => p.state);
     }

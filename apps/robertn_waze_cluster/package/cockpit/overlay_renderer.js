@@ -1840,6 +1840,20 @@ class OverlayRenderer {
 
         // 1. CLUSTER PANEL LAYERS (slot 0x203)
         if (panelAllowed) {
+            // 1-0. Panel anchor: a clear 2x2 layer while the map is hosted, so the panel comes on screen (and the map's
+            // hosting with it) even with every overlay off. cluster-render shows a target only for a layer that wants
+            // it; the hosted map waited at "panel is not on screen" when nothing else was drawn there.
+            // Added 2026-12 by eroobeeroo (Maps on cluster).
+            if (this.hostModeActive !== 'native') {
+                const lAn = this._ensureOrLocal('panel_anchor', { target: 'panel', visible: true, z: 1, x: 0, y: 0, w: 2, h: 2 });
+                if (lAn) {
+                    lAn.cv.clear(COL.clear);
+                    this._setVisible('panel_anchor', true);
+                    this._upload('panel_anchor');
+                }
+            } else {
+                this._setVisible('panel_anchor', false);
+            }
             // 1a. Zone 1: Below Speed Indicator (392..606, 445..529; clear gap under speed & above traffic light sign)
             if (showBelowSpeed) {
                 const bsRect = resolveWidgetRect(layoutState, 'below_speed', BELOW_SPEED_BASE, cx, cy, {
