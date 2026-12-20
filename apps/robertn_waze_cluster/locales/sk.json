@@ -296,9 +296,9 @@
     "No alert showing": "Žiadne upozornenie",
     "Cluster mode": "Režim dosky",
     "Stopped after crashing: see Logs": "Zastavené po páde: pozrite Záznamy",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "Kód {0} z {1}: odfoťte každý kód a vyberte znova pre ďalší.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Záznamy ako QR kódy: {0} z {1}",
     "Logs as QR codes": "Záznamy ako QR kódy",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Zobrazí záznamy aplikácie ako QR kódy na tejto obrazovke, jeden na stlačenie, na odfotenie bez pripojenia telefónu."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

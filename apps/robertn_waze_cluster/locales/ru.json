@@ -296,9 +296,9 @@
     "No alert showing": "Предупреждений нет",
     "Cluster mode": "Режим приборов",
     "Stopped after crashing: see Logs": "Остановлено после сбоя: см. Журналы",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "Код {0} из {1}: сфотографируйте каждый код, затем выберите снова для следующего.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Журналы в QR-кодах: {0} из {1}",
     "Logs as QR codes": "Журналы в QR-кодах",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Журналы приложения в QR-кодах на экране, по одному за нажатие, для фото без телефона."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

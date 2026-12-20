@@ -298,9 +298,9 @@
     "No alert showing": "沒有顯示警示",
     "Cluster mode": "儀表模式",
     "Stopped after crashing: see Logs": "當機後已停止：請查看記錄檔",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "第 {0}/{1} 個 QR 碼：拍下每個後再選一次以顯示下一個。",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "記錄檔 QR 碼：{0}/{1}",
     "Logs as QR codes": "以 QR 碼顯示記錄檔",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "在此螢幕上以 QR 碼顯示應用程式記錄檔，每按一次顯示一個，不需連接手機即可拍照。"
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

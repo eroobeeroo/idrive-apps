@@ -296,9 +296,9 @@
     "No alert showing": "Nincs figyelmeztetés",
     "Cluster mode": "Műszerfal módja",
     "Stopped after crashing: see Logs": "Összeomlás után leállítva: lásd Naplók",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "{0}/{1}. kód: fényképezze le az egyes kódokat, majd válassza újra a következőhöz.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Naplók QR-kódként: {0}/{1}",
     "Logs as QR codes": "Naplók QR-kódként",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Az alkalmazás naplóit QR-kódként mutatja ezen a képernyőn, nyomásonként egyet, telefonkapcsolat nélküli fényképezéshez."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

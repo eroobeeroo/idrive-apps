@@ -74,7 +74,7 @@ const LOGS = {
     capture: 'Start capture, then reconnect your phone. Select Save logs when the problem occurs.',
     stop: 'You can stop early or wait 5 minutes. Select Save logs to include the capture.',
     save: 'Save the map logs and recent iDrive messages in one file to attach to a problem report.',
-    qr: 'Show the app\'s logs as QR codes on this screen, one per press, to photograph without a phone connection.',
+    qr: 'Show the app\'s logs as QR codes on this screen, three per press, to photograph without a phone connection.',
     hotspot: "Turn on the car's Wi-Fi hotspot. Connect your phone to it to download saved logs.",
     download: "Connect to the car's Wi-Fi hotspot. Scan the code or open the address to download the logs.",
     failed: 'You can still choose Save logs to report a problem without a capture.'

@@ -78,4 +78,49 @@ function qrPng(text, square, opts) {
     return png;
 }
 
-module.exports = { qrPng };
+/* Several codes side by side above the caption (the logs' codes, app_log.js
+ * PER_IMAGE a press): each as large as fits its share of the width and
+ * opts.maxSide, all at one module size, a gap between them. */
+function qrPngRow(texts, opts) {
+    if (texts.length === 1) return qrPng(texts[0], false, opts);
+    const codes = texts.map((t) => qrcodegen.QrCode.encodeText(t, qrcodegen.QrCode.Ecc.MEDIUM));
+    const modules = Math.max(...codes.map((c) => c.size)) + 2 * QUIET;
+    const share = Math.floor(WIDTH / codes.length);
+    const scale = Math.max(1, Math.floor(Math.min(share, (opts && opts.maxSide) || TOP) / modules));
+    const side = modules * scale;
+    const gap = Math.floor((WIDTH - side * codes.length) / (codes.length + 1));
+    const top = Math.floor((TOP - side) / 2);
+    const stride = WIDTH * 4 + 1;
+    const raw = Buffer.alloc(stride * HEIGHT);
+    const black = Buffer.from([0, 0, 0, 255]);
+    codes.forEach((code, n) => {
+        const own = code.size + 2 * QUIET;
+        const pad = Math.floor((modules - own) / 2);   /* a smaller code centred in its square */
+        const left = gap + n * (side + gap);
+        for (let y = 0; y < modules; y += 1) {
+            const start = (top + y * scale) * stride + 1 + left * 4;
+            raw.fill(255, start, start + side * 4);
+            for (let x = 0; x < modules; x += 1) {
+                if (code.getModule(x - pad - QUIET, y - pad - QUIET)) {
+                    raw.fill(black, start + x * scale * 4, start + (x + 1) * scale * 4);
+                }
+            }
+            for (let i = 1; i < scale; i += 1) {
+                raw.copy(raw, start + i * stride, start, start + side * 4);
+            }
+        }
+    });
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(WIDTH, 0);
+    ihdr.writeUInt32BE(HEIGHT, 4);
+    ihdr[8] = 8;
+    ihdr[9] = 6;
+    return Buffer.concat([
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+        chunk('IHDR', ihdr),
+        chunk('IDAT', zlib.deflateSync(raw, { level: 1 })),
+        chunk('IEND', Buffer.alloc(0))
+    ]);
+}
+
+module.exports = { qrPng, qrPngRow };

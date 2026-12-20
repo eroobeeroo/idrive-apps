@@ -296,9 +296,9 @@
     "No alert showing": "Ei varoitusta näkyvissä",
     "Cluster mode": "Mittariston tila",
     "Stopped after crashing: see Logs": "Pysäytetty kaatumisen jälkeen: katso Lokit",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "Koodi {0}/{1}: kuvaa jokainen koodi ja valitse uudelleen seuraavaa varten.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Lokit QR-koodeina: {0}/{1}",
     "Logs as QR codes": "Lokit QR-koodeina",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Näyttää sovelluksen lokit QR-koodeina tällä näytöllä, yksi painallusta kohden, kuvattavaksi ilman puhelinyhteyttä."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

@@ -296,9 +296,9 @@
     "No alert showing": "Ingen advarsel vises",
     "Cluster mode": "Panelvisning",
     "Stopped after crashing: see Logs": "Stoppet efter nedbrud: se Logfiler",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "Kode {0} af {1}: fotografér hver kode, og vælg igen for den næste.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Logfiler som QR-koder: {0} af {1}",
     "Logs as QR codes": "Logfiler som QR-koder",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Viser appens logfiler som QR-koder på denne skærm, én pr. tryk, til at fotografere uden telefonforbindelse."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

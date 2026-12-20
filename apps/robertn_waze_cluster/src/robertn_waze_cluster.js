@@ -16,7 +16,9 @@ const { ProfileSync, sessionReader } = require('./profile_sync.js');
 const { CockpitHost } = require('./cockpit_host.js');
 const { CockpitUi } = require('./cockpit_ui.js');
 const { MODE_CHOICES } = require('./cockpit_pages.js');
-const { AppLog, QR_SIDE } = require('./app_log.js');
+const { AppLog, PER_IMAGE, QR_SIDE } = require('./app_log.js');
+/* the logs' codes of one picture, joined for _showQr's key and split again by _writeQr */
+const QR_JOIN = '\u0001';
 
 /* the app's own data folder: oap_<uid>/data beside source/javascript, else the working directory */
 function appDataDir() {
@@ -28,6 +30,12 @@ function appDataDir() {
 /* everything the app logs also kept in data/app-log.txt (Logs > Logs as QR codes) */
 const appLog = new AppLog({ dataDir: appDataDir() });
 const logger = appLog.tee(logging.getSDKLogger());
+/* an error nothing caught goes to the app log too, so a crash shows in the QR codes */
+process.on('uncaughtException', (err) => {
+    appLog.line('E', `uncaught: ${err && err.stack || err}`);
+    throw err;
+});
+process.on('unhandledRejection', (err) => appLog.line('W', `unhandled rejection: ${err && err.stack || err}`));
 
 const STATE_NAME = 'ST_OnlineApps_WazeCluster';
 const STATUS_NAME = 'wocStatus';
@@ -79,7 +87,7 @@ const LOGS_STATUS = 'wocLogsStatus';
 const PREVIEW_NAME = 'wocPreview';
 const LOGS_PREVIEW = 'wocLogsPreview';
 const LOGS_URL = 'wocLogsUrl';
-const LOGS_QR = 'wocLogsQr';   /* iDrive 7: the logs themselves as QR codes, one per press */
+const LOGS_QR = 'wocLogsQr';   /* iDrive 7: the logs themselves as QR codes, three per press */
 const LOGS_ROW_NAMES = Array.from({ length: LOGS_ROWS }, (_, i) => `wocLogsRow${i + 1}`);
 const ROW_CHARS = 90;
 const PRESS_DEDUPE_MS = 400;
@@ -173,6 +181,10 @@ class WazeClusterApp extends OnlineApp {
             language: () => (i18n.language() || 'en') });
         this._cockpit.on('change', () => {
             this._control.wantFullview(this._cockpit.wantsFullview());
+            /* the engine running with the page hidden: ACTIVE again (_reportVisibilityStatus) */
+            if (!this._visible && this._cockpit.running() && this._initialized && this._appStatusService) {
+                Promise.resolve(this.registerActive()).catch((err) => logger.warn(`app status report failed: ${err && err.message}`));
+            }
             this._render();
         });
         this._control.wantFullview(this._cockpit.wantsFullview());
@@ -567,9 +579,14 @@ class WazeClusterApp extends OnlineApp {
         if (!this._initialized || !this._appStatusService) {
             return;
         }
+        /* While the cluster overlays' engine runs in the app, the app stays
+         * ACTIVE when its page is hidden: MainApp stops an INACTIVE autostart
+         * app (0.11.1 on the car: killed a minute after start, taking the
+         * engine and its full-screen map with it, then started again). */
+        const keepActive = this._cockpit && this._cockpit.running();
         const reports = visible ?
             [this.registerActive(), this.registerHmiVisible()] :
-            [this.unregisterHmiVisible(), this.registerInactive()];
+            [this.unregisterHmiVisible()].concat(keepActive ? [] : [this.registerInactive()]);
         reports.forEach((report) => Promise.resolve(report).catch((err) =>
             logger.warn(`app status report failed: ${err && err.message}`)));
     }
@@ -839,7 +856,7 @@ class WazeClusterApp extends OnlineApp {
             text = LOGS.save;
         } else if (this._logsFocus === LOGS_QR) {
             this._writeCell(LOGS_PREVIEW, 'Description', this._logsQr ?
-                t('Code {0} of {1}: photograph each code, then select again for the next.', this._logsQr.index + 1, this._logsQr.pages.length) :
+                t('Codes {0} of {1}: photograph them, then select again for the next.', this._qrRange(), this._logsQr.pages.length) :
                 t(LOGS.qr), 'Text', 0);
             return;
         } else {
@@ -862,19 +879,19 @@ class WazeClusterApp extends OnlineApp {
             this._setVisibleComp(name, !!rows[i]);
         });
         if (this._components[LOGS_QR]) {
-            this._write(LOGS_QR, this._logsQr ? t('Logs as QR codes: {0} of {1}', this._logsQr.index + 1, this._logsQr.pages.length) :
+            this._write(LOGS_QR, this._logsQr ? t('Logs as QR codes: {0} of {1}', this._qrRange(), this._logsQr.pages.length) :
                 t('Logs as QR codes'));
         }
         this._renderLogsPreview();
-        this._showQr(this._logsQr ? this._logsQr.pages[this._logsQr.index] : this._logs.url());
+        this._showQr(this._logsQr ? this._logsQr.pages.slice(this._logsQr.index, this._logsQr.index + PER_IMAGE).join(QR_JOIN) : this._logs.url());
     }
 
     /* The logs as QR codes (app_log.js): a press shows the first (made then), each next press the next; the press after
      * the last, or leaving the Logs page, ends them (the download address's code again). */
     _nextLogsQr() {
         const q = this._logsQr;
-        if (q && q.index + 1 < q.pages.length) {
-            q.index += 1;
+        if (q && q.index + PER_IMAGE < q.pages.length) {
+            q.index += PER_IMAGE;
         } else if (q) {
             this._logsQr = null;
         } else {
@@ -888,6 +905,13 @@ class WazeClusterApp extends OnlineApp {
             logger.info(`logs as QR codes: ${this._logsQr.pages.length}`);
         }
         this._renderLogs();
+    }
+
+    /* the codes on show, "1–3" (or "19–20", or "7" alone) */
+    _qrRange() {
+        const q = this._logsQr;
+        const last = Math.min(q.index + PER_IMAGE, q.pages.length);
+        return last > q.index + 1 ? `${q.index + 1}–${last}` : String(q.index + 1);
     }
 
     // A code belongs to one download address. Serialise replacements because
@@ -954,7 +978,9 @@ class WazeClusterApp extends OnlineApp {
         fs.chmodSync(QR_DIR, 0o755);
         const file = path.join(QR_DIR, `qr_${this._qr.next++}.png`);
         /* the logs' own codes (app_log.js, "WOC k/N") take the whole space above the caption */
-        fs.writeFileSync(file, require('./qr.js').qrPng(url, this._id8(), /^WOC \d+\/\d+\n/.test(url) ? { maxSide: QR_SIDE } : undefined));
+        const qr = require('./qr.js');
+        fs.writeFileSync(file, /^WOC \d+\/\d+\n/.test(url) && !this._id8() ?
+            qr.qrPngRow(url.split(QR_JOIN), { maxSide: QR_SIDE }) : qr.qrPng(url, this._id8()));
         fs.chmodSync(file, 0o644);
         return file;
     }

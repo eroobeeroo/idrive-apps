@@ -296,9 +296,9 @@
     "No alert showing": "אין התראה מוצגת",
     "Cluster mode": "מצב לוח המחוונים",
     "Stopped after crashing: see Logs": "נעצר לאחר קריסה: ראה יומנים",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "קוד {0} מתוך {1}: צלם כל קוד ובחר שוב לקוד הבא.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "יומנים כקודי QR: {0} מתוך {1}",
     "Logs as QR codes": "יומנים כקודי QR",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "מציג את יומני האפליקציה כקודי QR במסך זה, אחד בכל לחיצה, לצילום בלי לחבר טלפון."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

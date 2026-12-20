@@ -298,9 +298,9 @@
     "No alert showing": "Geen waarschuwing getoond",
     "Cluster mode": "Paneelmodus",
     "Stopped after crashing: see Logs": "Gestopt na een crash: zie Logs",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "Code {0} van {1}: fotografeer elke code en kies opnieuw voor de volgende.",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "Logs als QR-codes: {0} van {1}",
     "Logs as QR codes": "Logs als QR-codes",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Toont de logs van de app als QR-codes op dit scherm, één per druk, om te fotograferen zonder telefoonverbinding."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.11.2
+
+- **Three log QR codes per press**, side by side, so there are fewer
+  photos to take. The SDK's routine messages are left out of the codes,
+  so the app's and the overlays engine's own lines fit, and the HUD turns
+  service's log (wazeturns.log) is included.
+- The app was stopped about a minute after the car started, taking the
+  overlays engine and its full-screen map with it until it started again
+  (full screen, then the small map, then full screen again). While the
+  engine runs, the app stays active with its page closed.
+- An error that crashes the app is written to its log, so it shows in the
+  QR codes.
+- The app's page version is stamped as the app's own (it said 0.10.1), so
+  the head unit picks up changed pages.
+
 ## 0.11.1
 
 - **Logs as QR codes** on the Logs page (iDrive 7): the app's own log,

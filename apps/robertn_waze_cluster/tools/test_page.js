@@ -24,6 +24,13 @@ const UI_DIR = path.join(PKG, 'rhmiData', 'uiDescriptions', HMI);
 const UI = JSON.parse(fs.readFileSync(path.join(UI_DIR, 'uiDescription.json'), 'utf8'));
 const XML = fs.readFileSync(path.join(UI_DIR, 'application.xml'), 'utf8');
 const APP_JSON = JSON.parse(fs.readFileSync(path.join(PKG, 'rhmiData', 'application.json'), 'utf8'));
+/* The head unit reloads an app's pages and texts when rhmiData/application.json's version changes: it must be the
+ * app's (release.js stamps it; set by hand, it was left behind and the car kept the old pages). */
+{
+    const pkgVersion = JSON.parse(fs.readFileSync(path.join(PKG, 'package.json'), 'utf8')).version;
+    assert.strictEqual(APP_JSON.application.version, MANIFEST.version, 'rhmiData/application.json carries the app\'s version');
+    assert.strictEqual(pkgVersion, MANIFEST.version, 'package.json carries the app\'s version');
+}
 
 /* short: macOS limits a socket path to 104 bytes */
 const RSOCK = `/tmp/woc-pr-${process.pid}.sock`;
@@ -1090,26 +1097,25 @@ async function main() {
         await until('off at the running size: no note', () => fvNote.visible !== true);
         console.log('ok   cluster mode: full screen asks patchd for the full-screen picture and runs the engine, standard takes both back');
 
-        /* Logs as QR codes (iDrive 7): a press makes the codes and shows the first, the next press the next */
+        /* Logs as QR codes (iDrive 7): a press makes the codes and shows the first three side by side, each press the next three */
         const lq = byName.wocLogsQr;
+        const range = (i, n) => (Math.min(i + 3, n) > i + 1 ? `${i + 1}–${Math.min(i + 3, n)}` : String(i + 1));
         await sleep(500);
         lq.emit('action', {});
-        await until('the first log code', () => /^Logs as QR codes: 1 of \d+$/.test(lq.text));
+        await until('the first log codes', () => /^Logs as QR codes: 1(–[23])? of \d+$/.test(lq.text));
         const total = Number(lq.text.split(' of ')[1]);
-        if (total > 1) {
-            await sleep(500);
-            lq.emit('action', {});
-            await until('the second log code', () => lq.text === `Logs as QR codes: 2 of ${total}`);
-        }
-        for (let i = total > 1 ? 2 : 1; i <= total; i++) {   /* through the last, then one more press ends them */
+        assert.strictEqual(lq.text, `Logs as QR codes: ${range(0, total)} of ${total}`);
+        for (let i = 3; i < total; i += 3) {
             await sleep(450);
             lq.emit('action', {});
-            if (i < total) await until(`log code ${i + 1}`, () => lq.text === `Logs as QR codes: ${i + 1} of ${total}`);
+            await until(`log codes from ${i + 1}`, () => lq.text === `Logs as QR codes: ${range(i, total)} of ${total}`);
         }
+        await sleep(450);
+        lq.emit('action', {});   /* past the last picture: they end */
         await until('the codes ended', () => lq.text === 'Logs as QR codes');
         assert.ok(logs.some((l) => /logs as QR codes: \d+/.test(l)));
         assert.ok(fs.existsSync(path.join(process.env.WOC_APP_DATA, 'app-log.txt')), 'the app log kept in its data folder');
-        console.log(`ok   logs as QR codes: ${total} codes, one per press; the app log kept in data/app-log.txt`);
+        console.log(`ok   logs as QR codes: ${total} codes, three per press; the app log kept in data/app-log.txt`);
 
         assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocClusterMode', 'wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocOverlays', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
             'wocTurnCard', 'wocTurnCardCp', 'wocTurnCardHint', 'wocTurnCardShow', 'wocWazeTurns', 'wocWifi', 'wocWifiHint'], 'only the conditional rows are shown and hidden');

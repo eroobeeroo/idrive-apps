@@ -298,9 +298,9 @@
     "No alert showing": "没有显示警示",
     "Cluster mode": "仪表模式",
     "Stopped after crashing: see Logs": "崩溃后已停止：请查看日志",
-    "Code {0} of {1}: photograph each code, then select again for the next.": "第 {0}/{1} 个二维码：拍下每个后再次选择以显示下一个。",
+    "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "日志二维码：{0}/{1}",
     "Logs as QR codes": "以二维码显示日志",
-    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "在此屏幕上以二维码显示应用日志，每按一次显示一个，无需连接手机即可拍照。"
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
   }
 }

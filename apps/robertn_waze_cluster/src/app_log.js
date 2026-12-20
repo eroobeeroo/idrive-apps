@@ -11,7 +11,8 @@
  * last run's, and the tool's logs where the app may read them, deflated and
  * base64'd, split into codes of CHARS characters each, each "WOC k/N" then
  * a line break then its part. Joined in order and decoded they give the
- * text (base64 -> raw deflate).
+ * text (base64 -> raw deflate). The SDK's chatter is left out of the codes.
+ * PER_IMAGE codes show side by side, one picture a press.
  *
  *   const appLog = new AppLog({ dataDir });
  *   appLog.tee(logger)        logger's info, warn and error also logged here
@@ -28,14 +29,26 @@ const PREV = 'app-log.prev.txt';
 const MAX_BYTES = 262144;      /* the file, cut to its last half past this */
 const MEM_MS = 30000;
 const CHARS = 250;             /* per QR code: version 12 at ECC medium, 5 px modules in 410 px: photographable off the screen */
-const TAILS = { current: 8192, previous: 8192, tool: 1536 };
+const TAILS = { current: 8192, previous: 8192, tool: 2048 };
+const PER_IMAGE = 3;           /* codes side by side in one picture, one picture a press */
+/* the SDK's chatter, left out of the codes so the app's and the engine's own
+ * lines fit (the file keeps them) */
+const NOISE = /RhmiApplication::sendCachedUpdates|RhmiApplication#onRecieve|HeartbeatProvider::fireHeartbeatEvent|BIND OK: |ResourceBundle::createResourceHandles/;
 /* the tool's logs, where the app may read them (each skipped if not) */
 const TOOL_LOGS = ['/var/opt/waze-on-cluster/log/cluster-render.log', '/var/opt/waze-on-cluster/log/waze-on-cluster.log',
-    '/var/opt/waze-on-cluster/log/patchd.log'];
+    '/var/opt/waze-on-cluster/log/patchd.log', '/var/opt/waze-on-cluster/log/wazeturns.log'];
 
 function stamp(d) {
     const p = (n, w) => String(n).padStart(w || 2, '0');
     return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+}
+
+/* the last bytes of file's lines that are not noise */
+function quietTail(file, bytes) {
+    const s = tail(file, bytes * 6);
+    if (s == null) return null;
+    const keep = s.split('\n').filter((l) => !NOISE.test(l)).join('\n');
+    return keep.length > bytes ? keep.slice(keep.indexOf('\n', keep.length - bytes) + 1) : keep;
 }
 
 function tail(file, bytes) {
@@ -103,8 +116,8 @@ class AppLog {
     text(header) {
         const parts = [`== Maps on cluster logs ==\n${header || ''}\n`];
         const add = (title, body) => { if (body) parts.push(`\n== ${title} ==\n${body}`); };
-        add('this run (last lines)', tail(this._file, TAILS.current));
-        add('the run before (last lines)', tail(this._prev, TAILS.previous));
+        add('this run (last lines)', quietTail(this._file, TAILS.current));
+        add('the run before (last lines)', quietTail(this._prev, TAILS.previous));
         TOOL_LOGS.forEach((f) => add(path.basename(f), tail(f, TAILS.tool)));
         return parts.join('');
     }
@@ -124,4 +137,4 @@ class AppLog {
     }
 }
 
-module.exports = { AppLog, CHARS, QR_SIDE: 410, tail };
+module.exports = { AppLog, CHARS, PER_IMAGE, QR_SIDE: 410, tail, quietTail };
