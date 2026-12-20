@@ -45,8 +45,8 @@ const realRead = fs.readFileSync;
 fs.readFileSync = (p, ...rest) => realRead.call(fs, p === PENDING_PATH ? PENDING : p, ...rest);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-function until(what, check) {
-    const deadline = Date.now() + 2000;
+function until(what, check, ms) {
+    const deadline = Date.now() + (ms || 2000);
     return new Promise((resolve, reject) => {
         const poll = () => {
             if (check()) resolve();
@@ -1094,6 +1094,14 @@ async function main() {
         cm.emit('action', { row: 0 });
         await until('standard again: the picture taken back, the engine stopped', () => patch.count('fullview') === 2 && patch.fullview === 0 &&
             logs.some((l) => /cockpit: engine stopped/.test(l)));
+        /* back to full screen at once, while patchd is still busy with the last switch: refused, asked again until it takes */
+        patch.fullviewBusy = 1;
+        await sleep(500);
+        cm.emit('action', { row: 1 });
+        await until('refused once, then asked again: full screen', () => patch.count('fullview') === 4 && patch.fullview === 1, 8000);
+        await sleep(500);
+        cm.emit('action', { row: 0 });
+        await until('standard again', () => patch.count('fullview') === 5 && patch.fullview === 0);
         await until('off at the running size: no note', () => fvNote.visible !== true);
         console.log('ok   cluster mode: full screen asks patchd for the full-screen picture and runs the engine, standard takes both back');
 

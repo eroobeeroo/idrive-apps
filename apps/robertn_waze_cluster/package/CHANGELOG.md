@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.11.5
+
+- **Full screen came back as the small map** when the cluster mode was
+  switched away and back within a few seconds: the tool was still busy
+  with the first switch, refused the second, and the app never asked
+  again. It now asks again every few seconds until the switch is taken.
+- **Cluster overlays pages blank:** the car's logs showed the head unit
+  had no data for their rows (INVALID_MODELID). Their rows were numbered
+  from 520; they are numbered below 256 now, like the app's other pages
+  and Cockpit+'s.
+
 ## 0.11.4
 
 - **About half as many log QR codes:** each code holds the log's bytes as

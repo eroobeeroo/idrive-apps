@@ -134,6 +134,8 @@ const TURN_CARD_MODES = ['off', 'bottom', 'top', 'phone'];
 const MAP_COLOURS = ['auto', 'day', 'night'];
 const TURN_CARD_EXAMPLE_MS = 10000;
 /* Why a restart failed, by patchd's code (English keys of src/i18n.js). */
+/* a refused full-screen switch is asked again after this */
+const FULLVIEW_RETRY_MS = 3000;
 const RESTART_FAILED = { refused: 'not accepted', stayed: 'the head unit stayed on', error: 'command failed' };
 
 /* The native central-map slot's size, which the patch advertises to the phone. */
@@ -1690,6 +1692,12 @@ class WazeClusterControl extends EventEmitter {
             } else if (msg.cmd === 'aa-density') {
                 this._clearZoomAsked();
                 this.emit('change');
+            } else if (msg.cmd === 'fullview') {
+                /* busy (the last switch still re-planning): ask again shortly, until it takes */
+                this._fullviewSent = null;
+                clearTimeout(this._fullviewRetry);
+                this._fullviewRetry = setTimeout(() => this._syncFullview(), FULLVIEW_RETRY_MS);
+                if (this._fullviewRetry.unref) this._fullviewRetry.unref();
             }
         }
     }

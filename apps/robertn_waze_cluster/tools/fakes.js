@@ -453,6 +453,11 @@ class FakePatch extends LineServer {
             return;
         }
         if (msg.cmd === 'fullview' && this.fullview !== undefined && (msg.on === 0 || msg.on === 1)) {
+            if (this.fullviewBusy > 0) {   /* the last switch still re-planning, as patchd says */
+                this.fullviewBusy -= 1;
+                this._send(socket, { ev: 'refused', cmd: 'fullview', reason: 'another operation is running' });
+                return;
+            }
             this.fullview = msg.on;
             this._send(socket, { ev: 'fullview-reply', ok: true, on: msg.on, replan: this.state === 'patched' });
             this._broadcast(this._status());
