@@ -95,7 +95,20 @@ var HELPER = path.join(__dirname, 'carplay_proc.js');
  * its user is cia_13002. A start runs carplay from the file on disk, armed
  * when this boot's env file is there. restart/stop are recorded and
  * otherwise do nothing; the test asserts they never occur. */
-fs.writeFileSync(path.join(BIN, 'systemctl'), '#!' + process.execPath + '\n' + [
+var active = path.join(BIN, 'active');
+var control = path.join(BIN, 'control.js');
+/* is-active can be polled 41 times for one restart. Read the fake
+ * service state without loading Node and the binary overlay each time. */
+fs.writeFileSync(path.join(BIN, 'systemctl'), [
+    '#!/bin/sh',
+    'if [ "$1" = is-active ]; then',
+    '  echo "$*" >> "' + CALLS + '"',
+    '  if [ -f "' + active + '" ]; then echo active; exit 0; fi',
+    '  echo failed; exit 3',
+    'fi',
+    'exec "' + process.execPath + '" "' + control + '" "$@"',
+].join('\n') + '\n');
+fs.writeFileSync(control, [
     "var cp = require('child_process'), path = require('path');",
     "var P = " + JSON.stringify(PROC) + ", T = " + JSON.stringify(TGT) + ", RUN = " + JSON.stringify(RUN) + ";",
     "var proc = require(" + JSON.stringify(HELPER) + ");",
@@ -117,8 +130,10 @@ fs.writeFileSync(path.join(BIN, 'systemctl'), '#!' + process.execPath + '\n' + [
     "    if (st.mode === 'startfail') { proc.stop(P); process.stderr.write('Job for carplay.service failed.\\n'); process.exit(1); }",
     "    st.state = st.mode === 'inactive' ? 'failed' : 'active';",
     "    fs.writeFileSync(ST, JSON.stringify(st));",
+    "    if (st.state === 'active') fs.writeFileSync(" + JSON.stringify(active) + ", '');",
+    "    else fs.rmSync(" + JSON.stringify(active) + ", { force: true });",
     "    proc.start(P, st.pid, T, RUN);",
-    "} else if (a[0] === 'is-active') { process.stdout.write(st.state + '\\n'); process.exit(st.state === 'active' ? 0 : 3); }",
+    "}",
 ].join('\n') + '\n');
 fs.chmodSync(path.join(BIN, 'systemctl'), 0o755);
 fs.writeFileSync(path.join(BIN, 'journalctl'), '#!/bin/sh\nexit 0\n');
@@ -161,7 +176,7 @@ function nextStart() {
     return carplayStarts();
 }
 function diedWithin(c) { return Promise.race([c.died, sleep(5000).then(function () { return 'still running'; })]); }
-function setUnit(mode, pid, dropin) { fs.writeFileSync(SYSTEMD, JSON.stringify({ mode: mode, pid: pid, state: 'active', dropin: dropin !== false })); }
+function setUnit(mode, pid, dropin) { fs.writeFileSync(active, ''); fs.writeFileSync(SYSTEMD, JSON.stringify({ mode: mode, pid: pid, state: 'active', dropin: dropin !== false })); }
 var callsSeen = 0;
 function newCalls() {
     var all = fs.readFileSync(CALLS, 'utf8').split('\n').filter(Boolean);
@@ -241,10 +256,12 @@ var patchd = cp.spawn(process.execPath, [PATCHD], {
         WOC_PASSWD: PASSWD,
         WOC_REMOUNT_LOCK: path.join(dir, 'sock', 'remount.lock'),
         WOC_PROC: PROC,
-        NODE_OPTIONS: '--require=' + CRASH_HOOK,
+        NODE_OPTIONS: (process.env.NODE_OPTIONS || '') + ' --require=' + CRASH_HOOK,
     }),
-    stdio: ['ignore', 'ignore', 'inherit'],
+    stdio: ['ignore', 'pipe', 'inherit'],
 });
+var patchdLog = '';
+patchd.stdout.on('data', function (d) { patchdLog += d; });
 
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -295,7 +312,8 @@ function rebootCmd(cmd) {
 function rebootCount() { return fs.readFileSync(REBOOTS, 'utf8').split('\n').filter(Boolean).length; }
 
 async function main() {
-    for (var i = 0; i < 200 && !fs.existsSync(SOCK); i++) await sleep(25);
+    /* patchd's line once its socket takes connections (the file is there a moment before) */
+    for (var i = 0; i < 200 && patchdLog.indexOf('patchd listening on') < 0; i++) await sleep(25);
     var r, calls, dummy, rc, res;
 
     /* Status of a patch an earlier release wrote to the file: patched needs
@@ -312,7 +330,7 @@ async function main() {
     patcher(['apply', '--target', TGT, '--panel', 'high', '--sink', UDP_SINK, '--coding', car.CODING, '--yes']);
     r = await status();
     ok('status: an earlier release\'s full patch on disk is patched, res 1088x480', r.state === 'patched' && r.mode === 'udp' && r.res === '1088x480' && !r.reason, JSON.stringify(r));
-    ok('status: an earlier release\'s full patch on disk carries the default safe area', r.safe === '504x368+286+72', JSON.stringify(r));
+    ok('status: an earlier release\'s full patch on disk carries the safe area it wrote, not this version\'s default on this build: reported as it is', r.safe === '504x368+286+72', JSON.stringify(r));
     /* The full-frame safe area (the geometry before the safe-area default):
      * still patched at 1088x480, with its safe area reported for the app. */
     var patchedBuf = onDisk();
@@ -362,7 +380,7 @@ async function main() {
     r = await status();
     ok('status: carplay\'s memory holds the plan: patched, res 1088x480', r.state === 'patched' && r.mode === 'udp' && r.res === '1088x480' && !r.reason && !r.pending &&
         !r.carplay, JSON.stringify(r));
-    ok('status: the plan\'s default safe area', r.safe === '504x368+286+72', JSON.stringify(r));
+    ok('status: the plan\'s default safe area (8x368 at 534,72) reported as none', r.safe === null && r.res === '1088x480', JSON.stringify(r));
 
     /* No main PID: an apply that needs a restart is an error, and carplay is
      * neither started nor restarted; its next start is armed. */
@@ -494,7 +512,7 @@ async function main() {
 
     /* CarPlay's Patch button on KI_KOMBI_VARIANT 7 or a coding that cannot
      * be read: no conflict, patched in memory, on trial (boot recovery turns
-     * it off after one failed start until a healthy run). Any other coding:
+     * it off after three failed starts until a healthy run). Any other coding:
      * the conflict, the button plans nothing; a car recoded under a patch
      * reports the conflict while carplay still runs it. */
     setRecmgr(['HBAdasMgu'], true);
@@ -515,12 +533,12 @@ async function main() {
         ok(what + ': after the start it reads patched, no conflict', r.state === 'patched' && !r.conflict, JSON.stringify(r));
         car.coding(7);
     }
-    car.coding(4);
+    car.coding(1);
     r = await status();
-    ok('recoded 4 under a running patch: patched, with the conflict', r.state === 'patched' && /^not supported on this cluster \(KI_KOMBI_VARIANT 4;/.test(r.conflict || ''), JSON.stringify(r));
+    ok('recoded 1 under a running patch: patched, with the conflict', r.state === 'patched' && /^not supported on this cluster \(kombi high_35up;/.test(r.conflict || ''), JSON.stringify(r));
     car.coding(7);
-    for (var cc of [[0, 'not supported on this car (KI_KOMBI_VARIANT 0: no cluster display is coded)'], [9, 'built in on this cluster (KI_KOMBI_VARIANT 9: CarPlay and Android Auto stream the cluster map themselves)'], [10, 'built in on this cluster (KI_KOMBI_VARIANT 10: CarPlay and Android Auto stream the cluster map themselves)'],
-        [4, 'not supported on this cluster (KI_KOMBI_VARIANT 4; the map is made for KI_KOMBI_VARIANT 7)'], [12, 'not supported on this cluster (KI_KOMBI_VARIANT 12; the map is made for KI_KOMBI_VARIANT 7)']]) {
+    for (var cc of [[0, 'not supported on this car (kombi nicht_aktiv: no cluster display is coded)'], [9, 'built in on this cluster (kombi ic_box_high: CarPlay and Android Auto stream the cluster map themselves)'], [10, 'built in on this cluster (kombi ic_box_mid: CarPlay and Android Auto stream the cluster map themselves)'],
+        [1, 'not supported on this cluster (kombi high_35up; the map is made for high_4_1)'], [2, 'not supported on this cluster (kombi mid_35up_apix; the map is made for high_4_1)']]) {
         noInmem();
         nextStart();
         car.coding(cc[0]);
@@ -560,7 +578,13 @@ async function main() {
     ok('never systemctl restart or stop', !/^(restart|stop|try-restart|reload-or-restart)\b/m.test(all), all);
 }
 
-main().catch(function (e) { ok('no exception', false, e.stack); }).then(function () {
+main().catch(function (e) { ok('no exception', false, e.stack); }).then(async function () {
+    if (patchd.exitCode === null && patchd.signalCode === null) {
+        await new Promise(function (resolve) {
+            patchd.once('exit', resolve);
+            patchd.kill('SIGKILL');
+        });
+    }
     process.stdout.write(fails ? fails + ' FAILED\n' : 'all passed\n');
     process.exit(fails ? 1 : 0);
 });
