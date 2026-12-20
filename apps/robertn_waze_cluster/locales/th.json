@@ -294,6 +294,11 @@
     "step": "ระยะ",
     "Turn on the overlays to try the alerts": "เปิดการแสดงผลเพื่อลองการแจ้งเตือน",
     "No alert showing": "ไม่มีการแจ้งเตือน",
-    "Cluster mode": "โหมดหน้าปัด"
+    "Cluster mode": "โหมดหน้าปัด",
+    "Stopped after crashing: see Logs": "หยุดหลังจากล่ม: ดูล็อก",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "รหัส {0} จาก {1}: ถ่ายรูปแต่ละรหัส แล้วเลือกอีกครั้งเพื่อดูรหัสถัดไป",
+    "Logs as QR codes: {0} of {1}": "ล็อกเป็นคิวอาร์โค้ด: {0} จาก {1}",
+    "Logs as QR codes": "ล็อกเป็นคิวอาร์โค้ด",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "แสดงล็อกของแอปเป็นคิวอาร์โค้ดบนหน้าจอนี้ กดหนึ่งครั้งต่อหนึ่งรหัส เพื่อถ่ายรูปโดยไม่ต้องเชื่อมต่อโทรศัพท์"
   }
 }

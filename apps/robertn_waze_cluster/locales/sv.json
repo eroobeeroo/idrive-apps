@@ -294,6 +294,11 @@
     "step": "steg",
     "Turn on the overlays to try the alerts": "Slå på visningarna för att prova varningarna",
     "No alert showing": "Ingen varning visas",
-    "Cluster mode": "Kombiläge"
+    "Cluster mode": "Kombiläge",
+    "Stopped after crashing: see Logs": "Stoppad efter krasch: se Loggar",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Kod {0} av {1}: fotografera varje kod och välj igen för nästa.",
+    "Logs as QR codes: {0} of {1}": "Loggar som QR-koder: {0} av {1}",
+    "Logs as QR codes": "Loggar som QR-koder",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Visar appens loggar som QR-koder på den här skärmen, en per tryck, att fotografera utan telefonanslutning."
   }
 }

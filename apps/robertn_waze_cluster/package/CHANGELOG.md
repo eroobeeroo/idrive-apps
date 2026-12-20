@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.11.1
+
+- **Logs as QR codes** on the Logs page (iDrive 7): the app's own log,
+  including the last run before a crash, as QR codes on the screen, one per
+  press, to photograph without connecting a phone.
+- The Cluster overlays pages could show up blank; their components are
+  numbered like the app's other pages now.
+- The app is lighter: an overlay page is only written to the screen while
+  it shows.
+- If the app dies twice within 15 minutes with the overlays' engine
+  running, the engine stays off (the overlays page says so) until a cluster
+  setting changes, instead of crashing in a loop.
+
 ## 0.11.0
 
 Cockpit+ in Maps on cluster (iDrive 7), from Hyperionism's Cockpit+:

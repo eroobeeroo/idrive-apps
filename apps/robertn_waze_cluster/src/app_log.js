@@ -1,0 +1,127 @@
+'use strict';
+/**
+ * app_log - the app's own log, kept so it can be read off the car without a
+ * phone: every line the app (and the cluster overlays' engine) logs, with
+ * the time, also goes to data/app-log.txt; the run before this one is kept
+ * as app-log.prev.txt, so a run that crashed can still be read after the
+ * app starts again. Memory use is logged every MEM_MS.
+ *
+ * qrPages() packs the logs into texts for QR codes: a header (version,
+ * time, memory, what the overlays are doing), this run's last lines, the
+ * last run's, and the tool's logs where the app may read them, deflated and
+ * base64'd, split into codes of CHARS characters each, each "WOC k/N" then
+ * a line break then its part. Joined in order and decoded they give the
+ * text (base64 -> raw deflate).
+ *
+ *   const appLog = new AppLog({ dataDir });
+ *   appLog.tee(logger)        logger's info, warn and error also logged here
+ *   appLog.qrPages(header)    [text, ...]
+ *
+ * Node 8; no dependencies.
+ */
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+
+const FILE = 'app-log.txt';
+const PREV = 'app-log.prev.txt';
+const MAX_BYTES = 262144;      /* the file, cut to its last half past this */
+const MEM_MS = 30000;
+const CHARS = 250;             /* per QR code: version 12 at ECC medium, 5 px modules in 410 px: photographable off the screen */
+const TAILS = { current: 8192, previous: 8192, tool: 1536 };
+/* the tool's logs, where the app may read them (each skipped if not) */
+const TOOL_LOGS = ['/var/opt/waze-on-cluster/log/cluster-render.log', '/var/opt/waze-on-cluster/log/waze-on-cluster.log',
+    '/var/opt/waze-on-cluster/log/patchd.log'];
+
+function stamp(d) {
+    const p = (n, w) => String(n).padStart(w || 2, '0');
+    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+}
+
+function tail(file, bytes) {
+    let fd = null;
+    try {
+        fd = fs.openSync(file, 'r');
+        const size = fs.fstatSync(fd).size;
+        const n = Math.min(size, bytes);
+        const buf = Buffer.alloc(n);
+        fs.readSync(fd, buf, 0, n, size - n);
+        const s = buf.toString('utf8');
+        return n < size ? s.slice(s.indexOf('\n') + 1) : s;
+    } catch (e) {
+        return null;
+    } finally {
+        if (fd !== null) try { fs.closeSync(fd); } catch (e) { /* closed */ }
+    }
+}
+
+class AppLog {
+    constructor(opts) {
+        this._dir = opts.dataDir;
+        this._file = path.join(this._dir, FILE);
+        this._prev = path.join(this._dir, PREV);
+        this._mem = null;
+        try {
+            if (fs.existsSync(this._file)) fs.renameSync(this._file, this._prev);
+        } catch (e) { /* no last run kept */ }
+        this.line('I', `app log started (pid ${process.pid})`);
+        this._mem = setInterval(() => this.memory(), opts.memMs || MEM_MS);
+        if (this._mem.unref) this._mem.unref();
+    }
+
+    line(level, msg) {
+        const text = `${stamp(new Date())} ${level} ${String(msg).replace(/\n/g, '\n    ')}\n`;
+        try {
+            fs.appendFileSync(this._file, text);
+            if (fs.statSync(this._file).size > MAX_BYTES) {
+                const keep = tail(this._file, MAX_BYTES / 2) || '';
+                fs.writeFileSync(this._file, keep);
+            }
+        } catch (e) { /* a full or read-only disk: the app goes on without it */ }
+    }
+
+    memory() {
+        const m = process.memoryUsage();
+        const mb = (n) => (n / 1048576).toFixed(0);
+        this.line('I', `memory: rss ${mb(m.rss)} MB, heap ${mb(m.heapUsed)}/${mb(m.heapTotal)} MB, external ${mb(m.external || 0)} MB`);
+    }
+
+    /* logger's info, warn and error (debug too, if it has one) also logged here; returns logger */
+    tee(logger) {
+        ['debug', 'info', 'warn', 'error'].forEach((k) => {
+            const orig = logger[k];
+            if (typeof orig !== 'function') return;
+            const level = k[0].toUpperCase();
+            logger[k] = (...args) => {
+                if (k !== 'debug') this.line(level, args.map((a) => (a instanceof Error ? a.stack : String(a))).join(' '));
+                return orig.apply(logger, args);
+            };
+        });
+        return logger;
+    }
+
+    text(header) {
+        const parts = [`== Maps on cluster logs ==\n${header || ''}\n`];
+        const add = (title, body) => { if (body) parts.push(`\n== ${title} ==\n${body}`); };
+        add('this run (last lines)', tail(this._file, TAILS.current));
+        add('the run before (last lines)', tail(this._prev, TAILS.previous));
+        TOOL_LOGS.forEach((f) => add(path.basename(f), tail(f, TAILS.tool)));
+        return parts.join('');
+    }
+
+    /* the logs as QR code texts, "WOC k/N\n" + part */
+    qrPages(header) {
+        const b64 = zlib.deflateRawSync(Buffer.from(this.text(header), 'utf8'), { level: 9 }).toString('base64');
+        const n = Math.max(1, Math.ceil(b64.length / CHARS));
+        const pages = [];
+        for (let i = 0; i < n; i++) pages.push(`WOC ${i + 1}/${n}\n${b64.slice(i * CHARS, (i + 1) * CHARS)}`);
+        return pages;
+    }
+
+    stop() {
+        if (this._mem) clearInterval(this._mem);
+        this._mem = null;
+    }
+}
+
+module.exports = { AppLog, CHARS, QR_SIDE: 410, tail };

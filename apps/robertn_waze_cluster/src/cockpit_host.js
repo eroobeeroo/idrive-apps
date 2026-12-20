@@ -30,6 +30,8 @@ const { EventEmitter } = require('events');
 /* this app's modes: Cockpit+'s mapHostMode */
 const MODES = ['standard', 'full', 'centre'];
 const HOST_MODES = { standard: 'native', full: 'fullview_dials', centre: 'center_panel' };
+const CRASHES = 2;
+const CRASH_WINDOW_MS = 15 * 60000;
 
 /* Cockpit+'s settings this app leaves out: its HUD (this app's Waze turns draw there), where it draws, its
  * language (the app's) and demo data (never on the car's cluster). Fixed to FIXED. */
@@ -81,6 +83,22 @@ class CockpitHost extends EventEmitter {
         } catch (e) { /* none yet */ }
         this._listeners = [];
         this._state = null;
+        /* Crash guard: a marker while the engine runs, taken away when it stops; one left by a run that did not stop
+         * counts as a crash. CRASHES of them within CRASH_WINDOW_MS keep the engine off until a setting changes. */
+        this._marker = path.join(opts.dataDir, 'cockpit-running.json');
+        this._crashes = [];
+        this.held = false;
+        try {
+            const m = JSON.parse(fs.readFileSync(this._marker, 'utf8'));
+            const now = Date.now();
+            this._crashes = (Array.isArray(m.crashes) ? m.crashes : []).concat([now]).filter((t) => now - t < CRASH_WINDOW_MS);
+            this._log.warn(`cockpit: the engine did not stop last time (started ${new Date(m.startedAt).toISOString()}); ` +
+                `${this._crashes.length} such in ${CRASH_WINDOW_MS / 60000} min`);
+            if (this._crashes.length >= CRASHES) {
+                this.held = true;
+                this._log.warn('cockpit: engine held off after repeated crashes; change a cluster setting to try again');
+            }
+        } catch (e) { /* no marker: the last run stopped */ }
         const self = this;
         /* Cockpit+'s settings object: the values it sees (stored over defaults, fixed, overlays off), set() keeps them */
         this._settings = {
@@ -113,6 +131,10 @@ class CockpitHost extends EventEmitter {
         if (!d || LEFT_OUT.indexOf(key) >= 0 || !this._valid(d, value) || this.get(key) === value) return false;
         this._stored[key] = value;
         this._save();
+        if (this.held) {   /* the driver changed something: the engine may try again */
+            this.held = false;
+            this._crashes = [];
+        }
         this._log.info(`cockpit: ${key} = ${JSON.stringify(value)}`);
         this._listeners.forEach((fn) => { try { fn(key); } catch (e) { this._log.warn(`cockpit settings listener: ${e.message}`); } });
         this._sync();
@@ -177,6 +199,11 @@ class CockpitHost extends EventEmitter {
         return Boolean(this._spec) && (this.get('enabled') === true || this.mode() !== 'standard');
     }
 
+    /* the engine wanted and allowed to run (not held after crashes) */
+    _runnable() {
+        return this.wanted() && !this.held;
+    }
+
     running() {
         return Boolean(this._state);
     }
@@ -185,6 +212,7 @@ class CockpitHost extends EventEmitter {
         if (!this._state) return;
         try { this._state.cleanup(); } catch (e) { this._log.warn(`cockpit: stop: ${e.message}`); }
         this._state = null;
+        try { fs.unlinkSync(this._marker); } catch (e) { /* none */ }
         this._log.info('cockpit: engine stopped');
     }
 
@@ -220,11 +248,14 @@ class CockpitHost extends EventEmitter {
 
     /* the engine loaded while wanted, stopped when not */
     _sync() {
-        if (!this.wanted()) {
+        if (!this._runnable()) {
             this.stop();
             return;
         }
         if (this._state) return;
+        try {
+            fs.writeFileSync(this._marker, JSON.stringify({ startedAt: Date.now(), crashes: this._crashes }));
+        } catch (e) { /* no guard without a data folder */ }
         try {
             const rt = this._load(path.join(this._dir, 'runtime.js'));
             const signals = this._load(path.join(this._dir, 'kit', 'signals.js'));
@@ -235,9 +266,10 @@ class CockpitHost extends EventEmitter {
             this._log.info(`cockpit: engine running (${this.mode()}, overlays ${this.get('enabled') ? 'on' : 'off'})`);
         } catch (e) {
             this._state = null;
+            try { fs.unlinkSync(this._marker); } catch (e2) { /* none */ }
             this._log.warn(`cockpit: engine did not start: ${e && e.stack || e}`);
         }
     }
 }
 
-module.exports = { CockpitHost, MODES, HOST_MODES, LEFT_OUT, FIXED, specSettings };
+module.exports = { CockpitHost, MODES, HOST_MODES, LEFT_OUT, FIXED, CRASHES, specSettings };

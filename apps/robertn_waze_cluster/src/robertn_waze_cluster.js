@@ -16,8 +16,18 @@ const { ProfileSync, sessionReader } = require('./profile_sync.js');
 const { CockpitHost } = require('./cockpit_host.js');
 const { CockpitUi } = require('./cockpit_ui.js');
 const { MODE_CHOICES } = require('./cockpit_pages.js');
+const { AppLog, QR_SIDE } = require('./app_log.js');
 
-const logger = logging.getSDKLogger();
+/* the app's own data folder: oap_<uid>/data beside source/javascript, else the working directory */
+function appDataDir() {
+    if (process.env.WOC_APP_DATA) return process.env.WOC_APP_DATA;
+    const d = path.join(__dirname, '..', '..', 'data');
+    return fs.existsSync(d) ? d : process.cwd();
+}
+
+/* everything the app logs also kept in data/app-log.txt (Logs > Logs as QR codes) */
+const appLog = new AppLog({ dataDir: appDataDir() });
+const logger = appLog.tee(logging.getSDKLogger());
 
 const STATE_NAME = 'ST_OnlineApps_WazeCluster';
 const STATUS_NAME = 'wocStatus';
@@ -69,6 +79,7 @@ const LOGS_STATUS = 'wocLogsStatus';
 const PREVIEW_NAME = 'wocPreview';
 const LOGS_PREVIEW = 'wocLogsPreview';
 const LOGS_URL = 'wocLogsUrl';
+const LOGS_QR = 'wocLogsQr';   /* iDrive 7: the logs themselves as QR codes, one per press */
 const LOGS_ROW_NAMES = Array.from({ length: LOGS_ROWS }, (_, i) => `wocLogsRow${i + 1}`);
 const ROW_CHARS = 90;
 const PRESS_DEDUPE_MS = 400;
@@ -153,8 +164,7 @@ class WazeClusterApp extends OnlineApp {
         if (this._id8() || this._cockpit) {
             return;
         }
-        const dataDir = process.env.WOC_APP_DATA ||
-            (fs.existsSync(path.join(__dirname, '..', '..', 'data')) ? path.join(__dirname, '..', '..', 'data') : process.cwd());
+        const dataDir = appDataDir();
         /* the installed package: javascript/'s parent; in the repository the tree mgu-app.json names */
         const up = path.join(__dirname, '..');
         let packageDir = up;
@@ -221,7 +231,7 @@ class WazeClusterApp extends OnlineApp {
             HEAD_GENERAL_NAME, HEAD_HUD_NAME, SHOW_ON_NAME, PROFILE_NAME, PROFILE_STATUS_NAME, HUD_NAME, HUD_KEEP_NAME, WAZE_TURNS_NAME, HUD_SIZE_NAME, HUD_POS_NAME]
             .concat(Object.values(HUD_MOVE_NAMES), [HUD_CENTRE_NAME, CAPTURE_NAME, CAPTURE_STATUS,
                 LOGS_NAME, LOGS_SAVE, LOGS_STATUS, LOGS_PREVIEW, LOGS_URL], LOGS_ROW_NAMES);
-        if (!this._id8()) names.push(PREVIEW_NAME, CP_TURN_CARD_NAME, CLUSTER_MODE_NAME, OVERLAYS_NAME);
+        if (!this._id8()) names.push(PREVIEW_NAME, CP_TURN_CARD_NAME, CLUSTER_MODE_NAME, OVERLAYS_NAME, LOGS_QR);
         this._startCockpit();
         if (this._cockpit) {
             const app = this;
@@ -326,12 +336,13 @@ class WazeClusterApp extends OnlineApp {
         this._bind(LOGS_NAME, () => Promise.resolve(rhmi.openState(LOGS_STATE))
             .catch((err) => logger.warn(`openState ${LOGS_STATE} failed: ${err && err.message}`)));
         this._bind(LOGS_SAVE, () => this._logs.save());
+        if (this._components[LOGS_QR]) this._bind(LOGS_QR, () => this._nextLogsQr());
         if (!this._id8()) {
             this._bindFocus(Object.keys(MAIN), (name, row) => {
                 this._focus = { name, row };
                 this._renderPreview();
             });
-            this._bindFocus([CAPTURE_NAME, LOGS_SAVE, LOGS_URL].concat(LOGS_ROW_NAMES), (name) => {
+            this._bindFocus([CAPTURE_NAME, LOGS_SAVE, LOGS_QR, LOGS_URL].concat(LOGS_ROW_NAMES), (name) => {
                 this._logsFocus = name;
                 this._renderLogsPreview();
             });
@@ -496,12 +507,18 @@ class WazeClusterApp extends OnlineApp {
         if (visible) {
             this._shownPage = page;
         }
+        if (visible && /^cockpit\d+$/.test(page)) {
+            this._render();   /* an overlay page on screen: written now (only pages on screen are) */
+        }
         if (page === 'logs') {
             if (visible) {
                 this._logs.open();
                 this._renderLogs();
             } else {
                 this._logs.close();
+                if (this._logsQr) {   /* leaving the page ends the QR codes; the download address comes back */
+                    this._logsQr = null;
+                }
             }
         }
         clearTimeout(this._hideTimer);
@@ -694,7 +711,8 @@ class WazeClusterApp extends OnlineApp {
             });
             this._writeCell(CLUSTER_MODE_NAME, 'SelectedItem', Math.max(0, MODE_CHOICES.findIndex((m) => m[0] === mode)), 'UInt');
             this._write(OVERLAYS_NAME, t('Cluster overlays'));
-            this._cockpitUi.render();
+            const keys = this._cockpitUi.keys();
+            this._cockpitUi.render((key) => this._pages[`cockpit${keys.indexOf(key)}`] === true);
         }
         if (this._components[CLUSTER_MODE_NAME]) {
             this._setVisibleComp(CLUSTER_MODE_NAME, Boolean(this._cockpitUi));
@@ -819,6 +837,11 @@ class WazeClusterApp extends OnlineApp {
             text = c.capturing() ? LOGS.stop : c.captureState.error ? LOGS.failed : LOGS.capture;
         } else if (this._logsFocus === LOGS_SAVE) {
             text = LOGS.save;
+        } else if (this._logsFocus === LOGS_QR) {
+            this._writeCell(LOGS_PREVIEW, 'Description', this._logsQr ?
+                t('Code {0} of {1}: photograph each code, then select again for the next.', this._logsQr.index + 1, this._logsQr.pages.length) :
+                t(LOGS.qr), 'Text', 0);
+            return;
         } else {
             text = this._logs.url() ? LOGS.download : LOGS.hotspot;
         }
@@ -838,8 +861,33 @@ class WazeClusterApp extends OnlineApp {
             this._write(name, oneRow(rows[i]));
             this._setVisibleComp(name, !!rows[i]);
         });
+        if (this._components[LOGS_QR]) {
+            this._write(LOGS_QR, this._logsQr ? t('Logs as QR codes: {0} of {1}', this._logsQr.index + 1, this._logsQr.pages.length) :
+                t('Logs as QR codes'));
+        }
         this._renderLogsPreview();
-        this._showQr(this._logs.url());
+        this._showQr(this._logsQr ? this._logsQr.pages[this._logsQr.index] : this._logs.url());
+    }
+
+    /* The logs as QR codes (app_log.js): a press shows the first (made then), each next press the next; the press after
+     * the last, or leaving the Logs page, ends them (the download address's code again). */
+    _nextLogsQr() {
+        const q = this._logsQr;
+        if (q && q.index + 1 < q.pages.length) {
+            q.index += 1;
+        } else if (q) {
+            this._logsQr = null;
+        } else {
+            const c = this._cockpit;
+            const m = process.memoryUsage();
+            const header = [`app ${(this._packageJson || this.packageJson || {}).version}, ${new Date().toISOString()}, pid ${process.pid}, up ${Math.round(process.uptime())} s`,
+                `memory rss ${Math.round(m.rss / 1048576)} MB, heap ${Math.round(m.heapUsed / 1048576)} MB`,
+                c ? `cluster mode ${c.mode()}, overlays ${c.get('enabled') ? 'on' : 'off'}, engine ${c.running() ? 'running' : 'stopped'}${c.held ? ', held after crashes' : ''}` : 'no cluster modes (iDrive 8)',
+                `patch: ${JSON.stringify(this._control.patchStatus || null).slice(0, 600)}`].join('\n');
+            this._logsQr = { pages: appLog.qrPages(header), index: 0 };
+            logger.info(`logs as QR codes: ${this._logsQr.pages.length}`);
+        }
+        this._renderLogs();
     }
 
     // A code belongs to one download address. Serialise replacements because
@@ -905,7 +953,8 @@ class WazeClusterApp extends OnlineApp {
         }
         fs.chmodSync(QR_DIR, 0o755);
         const file = path.join(QR_DIR, `qr_${this._qr.next++}.png`);
-        fs.writeFileSync(file, require('./qr.js').qrPng(url, this._id8()));
+        /* the logs' own codes (app_log.js, "WOC k/N") take the whole space above the caption */
+        fs.writeFileSync(file, require('./qr.js').qrPng(url, this._id8(), /^WOC \d+\/\d+\n/.test(url) ? { maxSide: QR_SIDE } : undefined));
         fs.chmodSync(file, 0o644);
         return file;
     }
@@ -943,6 +992,7 @@ class WazeClusterApp extends OnlineApp {
         this._logs.close();
         this._profiles.stop();
         if (this._cockpit) this._cockpit.stop();
+        appLog.stop();
         this._shutdownPromise = this._qr.chain
             .then(() => this._qr.file && this._retireQr(this.rhmiApplication.getResourceBundle(), this._qr.file))
             .then(() => this.destroyBundles().catch((err) =>

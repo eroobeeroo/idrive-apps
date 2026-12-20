@@ -294,6 +294,11 @@
     "step": "bước",
     "Turn on the overlays to try the alerts": "Bật hiển thị để thử cảnh báo",
     "No alert showing": "Không có cảnh báo",
-    "Cluster mode": "Chế độ bảng đồng hồ"
+    "Cluster mode": "Chế độ bảng đồng hồ",
+    "Stopped after crashing: see Logs": "Đã dừng sau khi lỗi: xem Nhật ký",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Mã {0}/{1}: chụp từng mã, rồi chọn lại để xem mã tiếp theo.",
+    "Logs as QR codes: {0} of {1}": "Nhật ký dạng mã QR: {0}/{1}",
+    "Logs as QR codes": "Nhật ký dạng mã QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Hiện nhật ký của ứng dụng dưới dạng mã QR trên màn hình này, mỗi lần nhấn một mã, để chụp mà không cần kết nối điện thoại."
   }
 }

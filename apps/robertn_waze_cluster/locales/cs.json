@@ -294,6 +294,11 @@
     "step": "krok",
     "Turn on the overlays to try the alerts": "Zapněte zobrazení a vyzkoušejte upozornění",
     "No alert showing": "Žádné upozornění",
-    "Cluster mode": "Režim štítu"
+    "Cluster mode": "Režim štítu",
+    "Stopped after crashing: see Logs": "Zastaveno po pádu: viz Protokoly",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Kód {0} z {1}: vyfoťte každý kód a vyberte znovu pro další.",
+    "Logs as QR codes: {0} of {1}": "Protokoly jako QR kódy: {0} z {1}",
+    "Logs as QR codes": "Protokoly jako QR kódy",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Zobrazí protokoly aplikace jako QR kódy na této obrazovce, jeden na stisk, k vyfocení bez připojení telefonu."
   }
 }

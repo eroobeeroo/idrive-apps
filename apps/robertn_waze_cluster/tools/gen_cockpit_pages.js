@@ -2,7 +2,7 @@
 /**
  * Writes the cluster overlay pages (src/cockpit_pages.js) into iDrive 7's RHMI
  * description: one state each (containers from 3), its
- * components (ids from 2000) in uiDescription.json and application.xml,
+ * components (ids from 520, groups from 501) in uiDescription.json and application.xml,
  * each page's parent the page that opens it. Run again after changing
  * cockpit_pages.js; it replaces what it wrote before and touches nothing else.
  *
@@ -20,8 +20,8 @@ const { PAGES, itemName } = require('../src/cockpit_pages.js');
 const HERE = path.join(__dirname, '..');
 const DIR = path.join(HERE, 'package', 'rhmiData', 'uiDescriptions');
 const FIRST_CONTAINER = 3;
-const FIRST_COMPONENT = 2000;
-const FIRST_GROUP = 3000;
+const FIRST_COMPONENT = 520;   /* under 1000, as every working page here and the kit use */
+const FIRST_GROUP = 501;
 const PARENT = { overlays: 1, nav: 'overlays', positions: 'overlays', units: 'overlays', alerts: 'overlays' };
 
 const prop = (value, type) => ({ value, type: type || 'UInt' });

@@ -294,6 +294,11 @@
     "step": "ステップ",
     "Turn on the overlays to try the alerts": "警告を試すには表示をオンにします",
     "No alert showing": "表示中の警告なし",
-    "Cluster mode": "メーターのモード"
+    "Cluster mode": "メーターのモード",
+    "Stopped after crashing: see Logs": "クラッシュのため停止：ログを確認",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "コード {0}/{1}：各コードを撮影し、もう一度選ぶと次へ。",
+    "Logs as QR codes: {0} of {1}": "ログのQRコード：{0}/{1}",
+    "Logs as QR codes": "ログをQRコードで表示",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "アプリのログをこの画面にQRコードで表示します。押すたびに1つずつ。電話をつながずに撮影できます。"
   }
 }

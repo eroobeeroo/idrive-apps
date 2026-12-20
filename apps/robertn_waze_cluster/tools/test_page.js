@@ -306,7 +306,7 @@ async function main() {
     assert.deepStrictEqual(xmlIds('2').map(([id, type]) => `${id} ${type}`).sort(),
         Object.entries(logsPage.components).map(([id, d]) => `${id} ${d.type}`).sort(), 'application.xml and uiDescription agree on the Logs page');
     assert.deepStrictEqual(xmlIds('2').map(([id]) => logsPage.components[id].name), ['wocLogsTitle', 'wocLogsPreview', 'wocCapture', 'wocCaptureStatus',
-        'wocLogsSave', 'wocLogsStatus', 'wocLogsUrl', 'wocLogsRow1', 'wocLogsRow2', 'wocLogsRow3', 'wocLogsRow4', 'wocLogsRow5']);
+        'wocLogsSave', 'wocLogsStatus', 'wocLogsQr', 'wocLogsUrl', 'wocLogsRow1', 'wocLogsRow2', 'wocLogsRow3', 'wocLogsRow4', 'wocLogsRow5']);
     for (const [cid, slot] of [['1', 70], ['2', 83]]) {
         const state = UI.containers[cid];
         const xml = XML.split(`<container id="${cid}"`)[1].split('</container>')[0];
@@ -395,7 +395,7 @@ async function main() {
         assert.strictEqual(logsPreview['0:Description'], LOGS.capture, 'layout events are not focus');
         const bound = logs.filter((l) => l.startsWith('info: BIND OK: ')).map((l) => l.split(' ')[3]).sort();
         assert.deepStrictEqual(bound.filter((n) => !/^wocCk/.test(n)), ['wocAaCard', 'wocAaDisable', 'wocAaEnable', 'wocCapture', 'wocCpSameView', 'wocDisable', 'wocEnable',
-            'wocGuide', 'wocHudCentre', 'wocHudDown', 'wocHudKeep', 'wocHudLeft', 'wocHudRight', 'wocHudUp', 'wocLogs', 'wocLogsSave', 'wocOverlays', 'wocProfile',
+            'wocGuide', 'wocHudCentre', 'wocHudDown', 'wocHudKeep', 'wocHudLeft', 'wocHudRight', 'wocHudUp', 'wocLogs', 'wocLogsQr', 'wocLogsSave', 'wocOverlays', 'wocProfile',
             'wocRestart', 'wocTurnCardShow', 'wocWazeTurns'],
             'bound buttons and checkbox');
         assert.strictEqual(byName.wocRestart.visible, false, 'restart button hidden while the map shows');
@@ -1089,6 +1089,27 @@ async function main() {
             logs.some((l) => /cockpit: engine stopped/.test(l)));
         await until('off at the running size: no note', () => fvNote.visible !== true);
         console.log('ok   cluster mode: full screen asks patchd for the full-screen picture and runs the engine, standard takes both back');
+
+        /* Logs as QR codes (iDrive 7): a press makes the codes and shows the first, the next press the next */
+        const lq = byName.wocLogsQr;
+        await sleep(500);
+        lq.emit('action', {});
+        await until('the first log code', () => /^Logs as QR codes: 1 of \d+$/.test(lq.text));
+        const total = Number(lq.text.split(' of ')[1]);
+        if (total > 1) {
+            await sleep(500);
+            lq.emit('action', {});
+            await until('the second log code', () => lq.text === `Logs as QR codes: 2 of ${total}`);
+        }
+        for (let i = total > 1 ? 2 : 1; i <= total; i++) {   /* through the last, then one more press ends them */
+            await sleep(450);
+            lq.emit('action', {});
+            if (i < total) await until(`log code ${i + 1}`, () => lq.text === `Logs as QR codes: ${i + 1} of ${total}`);
+        }
+        await until('the codes ended', () => lq.text === 'Logs as QR codes');
+        assert.ok(logs.some((l) => /logs as QR codes: \d+/.test(l)));
+        assert.ok(fs.existsSync(path.join(process.env.WOC_APP_DATA, 'app-log.txt')), 'the app log kept in its data folder');
+        console.log(`ok   logs as QR codes: ${total} codes, one per press; the app log kept in data/app-log.txt`);
 
         assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocClusterMode', 'wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocOverlays', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
             'wocTurnCard', 'wocTurnCardCp', 'wocTurnCardHint', 'wocTurnCardShow', 'wocWazeTurns', 'wocWifi', 'wocWifiHint'], 'only the conditional rows are shown and hidden');

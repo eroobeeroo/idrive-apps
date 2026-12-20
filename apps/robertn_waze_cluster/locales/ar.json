@@ -294,6 +294,11 @@
     "step": "الخطوة",
     "Turn on the overlays to try the alerts": "شغّل المعلومات لتجربة التنبيهات",
     "No alert showing": "لا يوجد تنبيه",
-    "Cluster mode": "وضع لوحة العدادات"
+    "Cluster mode": "وضع لوحة العدادات",
+    "Stopped after crashing: see Logs": "توقف بعد تعطل: راجع السجلات",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "الرمز {0} من {1}: صوّر كل رمز ثم اختر مجددًا للتالي.",
+    "Logs as QR codes: {0} of {1}": "السجلات كرموز QR: {0} من {1}",
+    "Logs as QR codes": "السجلات كرموز QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "يعرض سجلات التطبيق كرموز QR على هذه الشاشة، رمزًا لكل ضغطة، لتصويرها دون توصيل الهاتف."
   }
 }

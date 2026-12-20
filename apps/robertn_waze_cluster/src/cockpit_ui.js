@@ -45,6 +45,10 @@ class CockpitUi {
         return PAGES.map((p) => p.state);
     }
 
+    keys() {
+        return PAGES.map((p) => p.key);
+    }
+
     _steps(key) {
         const d = this._host.def(key);
         return (d && d.steps) || [];
@@ -102,6 +106,7 @@ class CockpitUi {
         const t = this._t;
         if (s === 'state') {
             if (!h.wanted()) return t('Off: the standard map, no overlays');
+            if (h.held) return t('Stopped after crashing: see Logs');
             const mode = { standard: t('Standard map'), full: t('Full screen between dials'), centre: t('Centre map between dials') }[h.mode()];
             return h.running() ? `${t('On')}: ${mode}${h.get('enabled') ? '' : `, ${t('no overlays')}`}` : t('Not running: see Logs');
         }
@@ -118,11 +123,13 @@ class CockpitUi {
         return '';
     }
 
-    render() {
+    /* Only the pages on screen (shown(key)): each write goes to the head unit, and five pages are some 400 of them. A
+     * page coming on screen is written in full (the app forgets its cached writes for it first). */
+    render(shown) {
         const h = this._host;
         const t = this._t;
         const app = this._app;
-        PAGES.forEach((p) => p.items.forEach((it) => {
+        PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => p.items.forEach((it) => {
             const name = itemName(p, it);
             const kind = it[0];
             if (kind === 'head') app.write(name, t(it[1]));
@@ -155,9 +162,11 @@ class CockpitUi {
         }));
         /* the custom edge fade only when chosen; a turn card's settings only with the turn card, and so on */
         const nav = PAGES.find((x) => x.key === 'nav');
-        app.setEnabled(itemName(nav, ['slider', 'mapBezelFeatherCustomPx']), h.get('mapBezelFeather') === 'custom');
+        if (!shown || shown('nav')) app.setEnabled(itemName(nav, ['slider', 'mapBezelFeatherCustomPx']), h.get('mapBezelFeather') === 'custom');
         const ov = PAGES.find((x) => x.key === 'overlays');
-        ['mediaBackdrop', 'mediaShowAlbum'].forEach((k) => app.setEnabled(itemName(ov, ['check', k]), h.get('widgetMedia') === true));
+        if (!shown || shown('overlays')) {
+            ['mediaBackdrop', 'mediaShowAlbum'].forEach((k) => app.setEnabled(itemName(ov, ['check', k]), h.get('widgetMedia') === true));
+        }
     }
 }
 

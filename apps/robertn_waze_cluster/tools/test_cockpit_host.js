@@ -77,6 +77,24 @@ function condition(v) {
     host = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'zh-TW', load });
     assert.ok(host.get('turnCardScale') === 'large' && host.running() === false && host._settings.values.uiLanguage === 'zh-TW');
     console.log('ok   stopped when unwanted; settings kept across starts; Chinese for a Chinese car');
+
+    /* the crash guard: a run that left the engine's marker counts as a crash; two within 15 min hold the engine off
+     * until a setting changes */
+    host.set('enabled', true);
+    assert.strictEqual(host.running(), true);
+    assert.ok(fs.existsSync(path.join(dataDir, 'cockpit-running.json')), 'the marker while the engine runs');
+    const crashed1 = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'en', load });   /* as if the app died */
+    assert.ok(crashed1.running() && !crashed1.held, 'one crash: tries again');
+    const crashed2 = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'en', load });
+    assert.ok(crashed2.held && !crashed2.running(), 'two crashes: held off');
+    assert.ok(logs.some((l) => /engine held off after repeated crashes/.test(l)));
+    crashed2.set('turnCardScale', 'compact');
+    assert.ok(!crashed2.held && crashed2.running(), 'a changed setting: tries again');
+    crashed2.stop();
+    host.stop();
+    crashed1.stop();
+    assert.ok(!fs.existsSync(path.join(dataDir, 'cockpit-running.json')), 'no marker after a clean stop');
+    console.log('ok   crash guard: two runs that died hold the engine off until a setting changes');
     host.stop();
     process.exit(0);
 })().catch((e) => {

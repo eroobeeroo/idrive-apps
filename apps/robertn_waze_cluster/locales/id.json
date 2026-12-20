@@ -294,6 +294,11 @@
     "step": "langkah",
     "Turn on the overlays to try the alerts": "Nyalakan tampilan untuk mencoba peringatan",
     "No alert showing": "Tidak ada peringatan",
-    "Cluster mode": "Mode panel"
+    "Cluster mode": "Mode panel",
+    "Stopped after crashing: see Logs": "Berhenti setelah crash: lihat Log",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Kode {0} dari {1}: foto setiap kode, lalu pilih lagi untuk berikutnya.",
+    "Logs as QR codes: {0} of {1}": "Log sebagai kode QR: {0} dari {1}",
+    "Logs as QR codes": "Log sebagai kode QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Menampilkan log aplikasi sebagai kode QR di layar ini, satu per tekan, untuk difoto tanpa menghubungkan ponsel."
   }
 }

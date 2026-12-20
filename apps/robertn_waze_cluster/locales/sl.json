@@ -294,6 +294,11 @@
     "step": "korak",
     "Turn on the overlays to try the alerts": "Vklopite prikaze, da preizkusite opozorila",
     "No alert showing": "Ni prikazanega opozorila",
-    "Cluster mode": "Način armature"
+    "Cluster mode": "Način armature",
+    "Stopped after crashing: see Logs": "Ustavljeno po zrušitvi: glejte Dnevniki",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Koda {0} od {1}: fotografirajte vsako kodo in znova izberite za naslednjo.",
+    "Logs as QR codes: {0} of {1}": "Dnevniki kot kode QR: {0} od {1}",
+    "Logs as QR codes": "Dnevniki kot kode QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Prikaže dnevnike aplikacije kot kode QR na tem zaslonu, eno na pritisk, za fotografiranje brez povezave telefona."
   }
 }

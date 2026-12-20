@@ -294,6 +294,11 @@
     "step": "pas",
     "Turn on the overlays to try the alerts": "Porniți afișajele pentru a încerca alertele",
     "No alert showing": "Nicio alertă afișată",
-    "Cluster mode": "Modul bordului"
+    "Cluster mode": "Modul bordului",
+    "Stopped after crashing: see Logs": "Oprit după o eroare: vezi Jurnale",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Codul {0} din {1}: fotografiați fiecare cod, apoi selectați din nou pentru următorul.",
+    "Logs as QR codes: {0} of {1}": "Jurnale ca coduri QR: {0} din {1}",
+    "Logs as QR codes": "Jurnale ca coduri QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Afișează jurnalele aplicației ca coduri QR pe acest ecran, câte unul la apăsare, de fotografiat fără conectarea telefonului."
   }
 }

@@ -294,6 +294,11 @@
     "step": "крок",
     "Turn on the overlays to try the alerts": "Увімкніть індикацію, щоб спробувати попередження",
     "No alert showing": "Попереджень немає",
-    "Cluster mode": "Режим приладів"
+    "Cluster mode": "Режим приладів",
+    "Stopped after crashing: see Logs": "Зупинено після збою: див. Журнали",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Код {0} з {1}: сфотографуйте кожен код, потім виберіть знову для наступного.",
+    "Logs as QR codes: {0} of {1}": "Журнали у QR-кодах: {0} з {1}",
+    "Logs as QR codes": "Журнали у QR-кодах",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Показує журнали застосунку у QR-кодах на цьому екрані, по одному за натискання, щоб сфотографувати без підключення телефона."
   }
 }

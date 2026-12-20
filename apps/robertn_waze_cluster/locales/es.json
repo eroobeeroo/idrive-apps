@@ -294,6 +294,11 @@
     "step": "paso",
     "Turn on the overlays to try the alerts": "Active las indicaciones para probar los avisos",
     "No alert showing": "Ningún aviso visible",
-    "Cluster mode": "Modo del cuadro"
+    "Cluster mode": "Modo del cuadro",
+    "Stopped after crashing: see Logs": "Detenido tras un fallo: ver Registros",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Código {0} de {1}: fotografíe cada código y vuelva a seleccionar para el siguiente.",
+    "Logs as QR codes: {0} of {1}": "Registros en códigos QR: {0} de {1}",
+    "Logs as QR codes": "Registros en códigos QR",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Los registros de la app como códigos QR aquí, uno por pulsación, para fotografiarlos sin teléfono."
   }
 }

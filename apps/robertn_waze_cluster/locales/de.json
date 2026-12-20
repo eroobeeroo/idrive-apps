@@ -294,6 +294,11 @@
     "step": "Schritt",
     "Turn on the overlays to try the alerts": "Einblendungen einschalten, um Warnungen auszuprobieren",
     "No alert showing": "Keine Warnung angezeigt",
-    "Cluster mode": "Kombi-Modus"
+    "Cluster mode": "Kombi-Modus",
+    "Stopped after crashing: see Logs": "Nach Absturz gestoppt: siehe Protokolle",
+    "Code {0} of {1}: photograph each code, then select again for the next.": "Code {0} von {1}: jeden Code fotografieren, dann erneut wählen für den nächsten.",
+    "Logs as QR codes: {0} of {1}": "Protokolle als QR-Codes: {0} von {1}",
+    "Logs as QR codes": "Protokolle als QR-Codes",
+    "Show the app's logs as QR codes on this screen, one per press, to photograph without a phone connection.": "Zeigt die Protokolle der App als QR-Codes auf diesem Bildschirm, einen pro Druck, zum Fotografieren ohne Telefonverbindung."
   }
 }

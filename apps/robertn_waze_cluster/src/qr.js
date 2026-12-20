@@ -38,10 +38,11 @@ function chunk(type, data) {
     return Buffer.concat([len, body, crc]);
 }
 
-function qrPng(text, square) {
+/* opts.maxSide: the code's largest side in pixels (360; the logs' codes take the whole space above the caption) */
+function qrPng(text, square, opts) {
     const code = qrcodegen.QrCode.encodeText(text, qrcodegen.QrCode.Ecc.MEDIUM);
     const modules = code.size + 2 * QUIET;
-    const scale = Math.floor(360 / modules);
+    const scale = Math.max(1, Math.floor(((opts && opts.maxSide) || 360) / modules));
     const side = modules * scale;
     // Hmi8 has a dedicated QR widget with no caption.
     const width = square ? side : WIDTH;
