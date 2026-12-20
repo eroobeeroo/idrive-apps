@@ -17,8 +17,8 @@ const { CockpitHost } = require('./cockpit_host.js');
 const { CockpitUi } = require('./cockpit_ui.js');
 const { MODE_CHOICES } = require('./cockpit_pages.js');
 const { AppLog, PER_IMAGE, QR_SIDE } = require('./app_log.js');
-/* the logs' codes of one picture, joined for _showQr's key and split again by _writeQr */
-const QR_JOIN = '\u0001';
+/* the logs' codes of one picture, as one key for _showQr, read again by _writeQr */
+const QR_ROW = 'WOC-ROW:';
 
 /* the app's own data folder: oap_<uid>/data beside source/javascript, else the working directory */
 function appDataDir() {
@@ -883,7 +883,7 @@ class WazeClusterApp extends OnlineApp {
                 t('Logs as QR codes'));
         }
         this._renderLogsPreview();
-        this._showQr(this._logsQr ? this._logsQr.pages.slice(this._logsQr.index, this._logsQr.index + PER_IMAGE).join(QR_JOIN) : this._logs.url());
+        this._showQr(this._logsQr ? QR_ROW + JSON.stringify(this._logsQr.pages.slice(this._logsQr.index, this._logsQr.index + PER_IMAGE)) : this._logs.url());
     }
 
     /* The logs as QR codes (app_log.js): a press shows the first (made then), each next press the next; the press after
@@ -980,8 +980,8 @@ class WazeClusterApp extends OnlineApp {
         const file = path.join(QR_DIR, `qr_${this._qr.next++}.png`);
         /* the logs' own codes (app_log.js, "WOC k/N") take the whole space above the caption */
         const qr = require('./qr.js');
-        fs.writeFileSync(file, /^WOC \d+\/\d+\n/.test(url) && !this._id8() ?
-            qr.qrPngRow(url.split(QR_JOIN), { maxSide: QR_SIDE }) : qr.qrPng(url, this._id8()));
+        fs.writeFileSync(file, url.startsWith(QR_ROW) ?
+            qr.qrPngRow(JSON.parse(url.slice(QR_ROW.length)), { maxSide: QR_SIDE }) : qr.qrPng(url, this._id8()));
         fs.chmodSync(file, 0o644);
         return file;
     }

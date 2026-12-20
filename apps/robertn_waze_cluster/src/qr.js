@@ -82,8 +82,8 @@ function qrPng(text, square, opts) {
  * PER_IMAGE a press): each as large as fits its share of the width and
  * opts.maxSide, all at one module size, a gap between them. */
 function qrPngRow(texts, opts) {
-    if (texts.length === 1) return qrPng(texts[0], false, opts);
-    const codes = texts.map((t) => qrcodegen.QrCode.encodeText(t, qrcodegen.QrCode.Ecc.MEDIUM));
+    /* the logs' codes are bytes (latin1 strings, app_log.js) */
+    const codes = texts.map((t) => qrcodegen.QrCode.encodeBinary(Array.from(Buffer.from(t, 'latin1')), qrcodegen.QrCode.Ecc.MEDIUM));
     const modules = Math.max(...codes.map((c) => c.size)) + 2 * QUIET;
     const share = Math.floor(WIDTH / codes.length);
     const scale = Math.max(1, Math.floor(Math.min(share, (opts && opts.maxSide) || TOP) / modules));

@@ -9,9 +9,9 @@
  * qrPages() packs the logs into texts for QR codes: a header (version,
  * time, memory, what the overlays are doing), this run's last lines, the
  * last run's, and the tool's logs where the app may read them, deflated and
- * base64'd, split into codes of CHARS characters each, each "WOC k/N" then
- * a line break then its part. Joined in order and decoded they give the
- * text (base64 -> raw deflate). The SDK's chatter is left out of the codes.
+ * split into codes of CHARS bytes each (QR byte mode), each "WOC k/N" then
+ * a line break then its part. Joined in order they give the text (raw
+ * deflate). The SDK's chatter is left out of the codes.
  * PER_IMAGE codes show side by side, one picture a press.
  *
  *   const appLog = new AppLog({ dataDir });
@@ -28,8 +28,8 @@ const FILE = 'app-log.txt';
 const PREV = 'app-log.prev.txt';
 const MAX_BYTES = 262144;      /* the file, cut to its last half past this */
 const MEM_MS = 30000;
-const CHARS = 250;             /* per QR code: version 12 at ECC medium, 5 px modules in 410 px: photographable off the screen */
-const TAILS = { head: 2048, current: 8192, previous: 6144, tool: 2048 };
+const CHARS = 270;             /* bytes per QR code, raw (byte mode): version 12 at ECC medium, as 250 base64 characters were */
+const TAILS = { head: 1536, current: 6144, previous: 3072, tool: 1536 };
 const PER_IMAGE = 3;           /* codes side by side in one picture, one picture a press */
 /* the SDK's chatter, left out of the codes so the app's and the engine's own
  * lines fit (the file keeps them) */
@@ -137,12 +137,12 @@ class AppLog {
         return parts.join('');
     }
 
-    /* the logs as QR code texts, "WOC k/N\n" + part */
+    /* the logs as QR codes' bytes, each "WOC k/N\n" + its part of the raw deflate, as latin1 strings (one char a byte) */
     qrPages(header) {
-        const b64 = zlib.deflateRawSync(Buffer.from(this.text(header), 'utf8'), { level: 9 }).toString('base64');
-        const n = Math.max(1, Math.ceil(b64.length / CHARS));
+        const z = zlib.deflateRawSync(Buffer.from(this.text(header), 'utf8'), { level: 9 });
+        const n = Math.max(1, Math.ceil(z.length / CHARS));
         const pages = [];
-        for (let i = 0; i < n; i++) pages.push(`WOC ${i + 1}/${n}\n${b64.slice(i * CHARS, (i + 1) * CHARS)}`);
+        for (let i = 0; i < n; i++) pages.push(`WOC ${i + 1}/${n}\n${z.slice(i * CHARS, (i + 1) * CHARS).toString('latin1')}`);
         return pages;
     }
 

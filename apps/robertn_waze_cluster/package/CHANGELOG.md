@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.11.4
+
+- **About half as many log QR codes:** each code holds the log's bytes as
+  they are (0.11.3 spelled them out as text, a third more), and less of the
+  last run and the tool's logs goes in. Still three a press.
+
 ## 0.11.3
 
 - The Cluster overlays pages opened blank. Each now has the preview panel
