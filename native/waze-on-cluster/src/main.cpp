@@ -471,6 +471,15 @@ int serve(Config cfg)
     /* iDrive 8: the HUD's part of the cluster display's picture (id8_hud.h) */
     const bool id8 = head_unit_generation() == 8;
     const std::string tex_key = id8 ? "id8_tex_size" : "tex_size", crop_key = id8 ? "id8_src_crop" : "src_crop";
+    /* the full-screen map (this fork): CarPlay's picture 1632x720, drawn in the KOMBI's whole panel by a host
+     * or, in the map slot, its centre (map_feed.cpp) */
+    if (!id8 && !cfg.str("fullview_file").empty() && access(cfg.str("fullview_file").c_str(), F_OK) == 0) {
+        std::string err;
+        if (cfg.set_pair("tex_size=1632x720", &err))
+            log_info("full-screen map on (%s): the map's picture 1632x720", cfg.str("fullview_file").c_str());
+        else
+            log_warn("full-screen map: %s", err.c_str());
+    }
     if (!cfg.size(tex_key.c_str(), &vc.tex_width, &vc.tex_height)) {
         log_error("%s must be WxH", tex_key.c_str());
         return 1;

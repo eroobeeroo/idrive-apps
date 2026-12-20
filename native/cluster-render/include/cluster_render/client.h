@@ -272,6 +272,9 @@ struct Host {
     /* the edge drawn on the hosted picture (sent, all five, with edge_top or
      * edge_bottom; the event never carries it) */
     unsigned edge_top = 0, edge_bottom = 0, edge_fade = 0, edge_dim = 0, edge_blur = 0;
+    /* the full-screen map's mask (this fork; PROTOCOL.md "host"): 0 none, 1
+     * the bezel and dials, 2 the centre; feather px (sent both with mask_mode) */
+    unsigned mask_mode = 0, mask_feather = 52;
     /* the host's name for the picture it wants in the rect, <owner>/<name>
      * (sent when set; the event carries it, empty when none). Only the
      * hosted producer reads it; a service whose hello has no host_layout
@@ -283,7 +286,8 @@ struct Host {
                src_x == o.src_x && src_y == o.src_y && src_w == o.src_w && src_h == o.src_h && shown == o.shown &&
                hide == o.hide && layout == o.layout &&
                edge_top == o.edge_top && edge_bottom == o.edge_bottom && edge_fade == o.edge_fade &&
-               edge_dim == o.edge_dim && edge_blur == o.edge_blur;
+               edge_dim == o.edge_dim && edge_blur == o.edge_blur && mask_mode == o.mask_mode &&
+               mask_feather == o.mask_feather;
     }
     bool operator!=(const Host &o) const { return !(*this == o); }
 };

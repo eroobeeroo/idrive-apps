@@ -71,6 +71,12 @@
  *                                   JustAnotherPU's reader and hudguide): leaves or removes
  *                                   state/waze_turns, which both units need, and starts or stops them
  *                                   (waze-turns-reply {ok, on}); status says "waze_turns" 0|1
+ *                  {"cmd":"fullview","on":0|1}       the full-screen map (this fork, from Hyperionism's Cockpit+):
+ *                                   leaves or removes state/fullview, the map's 1632x720 picture
+ *                                   from waze-on-cluster's next start, and plans an enabled CarPlay
+ *                                   patch again with --res 1632x720 --safe 560x500+536+110 (or
+ *                                   without), from carplay's next start (fullview-reply {ok, on,
+ *                                   replan}); status says "fullview" 0|1
  *                                   the map on the cluster on or off, on the HUD on
  *                                   or off, the HUD's size
  *                                   (0: the default box), where it is moved from
@@ -286,6 +292,25 @@ var REBOOTS_FILE = path.join(STATE_DIR, 'reboots.json');
 var WAZE_TURNS_FILE = path.join(STATE_DIR, 'state', 'waze_turns');
 var WAZE_TURNS_UNITS = ['waze-on-cluster-wazeturns.service', 'waze-on-cluster-hudguide.service'];
 function wazeTurnsOn() { try { fs.accessSync(WAZE_TURNS_FILE); return 1; } catch (e) { return 0; } }
+/* This fork's full-screen map (from Hyperionism's Cockpit+): while this file is there (waze-on-cluster.conf
+ * fullview_file), the map's picture is 1632x720 and the IC_HIGH plan advertises that size, with the safe area
+ * in the KOMBI's centre between the dials. Both from the next start. */
+var FULLVIEW_FILE = path.join(STATE_DIR, 'state', 'fullview');
+var FULLVIEW_RES = '1632x720', FULLVIEW_SAFE = '560x500+536+110';
+function fullviewOn() { try { fs.accessSync(FULLVIEW_FILE); return 1; } catch (e) { return 0; } }
+/* A plan's arguments with the full-screen size as the switch says: ours taken out, put in again for the high
+ * panel while it is on, unless the owner chose another size or safe area. */
+function fullviewArgs(args) {
+    var out = [];
+    for (var i = 0; i < args.length; i++) {
+        if ((args[i] === '--res' && args[i + 1] === FULLVIEW_RES) || (args[i] === '--safe' && args[i + 1] === FULLVIEW_SAFE)) { i++; continue; }
+        out.push(args[i]);
+    }
+    var pi = out.indexOf('--panel');
+    if (fullviewOn() && pi !== -1 && out[pi + 1] === 'high' && out.indexOf('--res') === -1 && out.indexOf('--safe') === -1)
+        out.push('--res', FULLVIEW_RES, '--safe', FULLVIEW_SAFE);
+    return out;
+}
 /* The targets the HIGH F reset is done with (highfReset): { carplay, aa },
  * each "applied", "left" or "user". */
 var HIGHF_MARKER = path.join(STATE_DIR, 'highf-repatched');
@@ -1452,6 +1477,7 @@ function status(extra, aaExtra, opts) {
         if (aaExtra) Object.keys(aaExtra).forEach(function (k) { msg.aa[k] = aaExtra[k]; });
         msg.wifi = wifi ? wifi.current() : null;
         msg.waze_turns = wazeTurnsOn();
+        msg.fullview = fullviewOn();
         msg.own_settings = ownSettings();
         ensureViewFiles();
         var vs = readViewState(), dropped = viewDrop(vs);
@@ -2272,7 +2298,7 @@ function planArgs(panel, mode) {
     var args = ['--panel', panel];
     if (mode === 'udp') args.push('--sink', 'udp://127.0.0.1:' + UDP_PORT + '?mime_type=video/H264');
     else if (mode !== 'avb') args.push('--capture', FIFO);
-    return args;
+    return fullviewArgs(args);
 }
 
 /* Android Auto's: aapd.conf and the owner's density and turn-card
@@ -2532,7 +2558,7 @@ function inmemHook(which, cb) {
          * enabled plan was made with), with this version's edits. Any build
          * whose sites the patcher finds and verifies is planned, on trial
          * until it ran healthy on this car. */
-        var keep = rec && rec.enabled === true && Array.isArray(rec.args) && rec.args.length ? rec.args : null;
+        var keep = rec && rec.enabled === true && Array.isArray(rec.args) && rec.args.length ? fullviewArgs(rec.args) : null;
         inmemApply(CP, keep || planArgs('high', 'avb'), true, function (err, roErr, activation, conflict2, why) {
             if (roErr) log('WARNING: ' + roErr.message + ' — the next head-unit start mounts / read-only again');
             if (conflict2) { out(0, 'carplay left as it is: ' + conflict2, conflict2); return; }
@@ -3284,6 +3310,33 @@ function handle(line, sock) {
     var hu = (msg.cmd === 'apply' || msg.cmd === 'aa-apply') && headUnit.refused();
     if (hu) { log(msg.cmd + ' refused: ' + hu); refuse(hu); return; }
     if (/^(aa-)?(apply|revert)$/.test(msg.cmd) && headUnit.variant() === 'HIGHF') highfMark(/^aa-/.test(msg.cmd) ? AA : CP, 'user');
+
+    /* The full-screen map: the switch saved; an enabled CarPlay plan made again with it (from carplay's next
+     * start); waze-on-cluster reads it at its next start. Nothing restarted here. */
+    if (msg.cmd === 'fullview') {
+        if (msg.on !== 0 && msg.on !== 1) { reply(sock, { ev: 'fullview-reply', ok: false, reason: 'on must be 0 or 1' }); return; }
+        try {
+            if (msg.on) {
+                try { fs.mkdirSync(path.dirname(FULLVIEW_FILE)); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+                fs.writeFileSync(FULLVIEW_FILE, '1\n', { mode: 420 });
+            } else if (fullviewOn()) {
+                fs.unlinkSync(FULLVIEW_FILE);
+            }
+        } catch (e) {
+            log('full-screen map: ' + FULLVIEW_FILE + ': ' + e.message);
+            reply(sock, { ev: 'fullview-reply', ok: false, on: fullviewOn(), reason: e.message });
+            return;
+        }
+        log('full-screen map ' + (msg.on ? 'on' : 'off') + ' (from the next start)');
+        var frec = inmem.readRecord('carplay');
+        var fargs = frec && frec.enabled === true && Array.isArray(frec.args) && frec.args.length ? frec.args : null;
+        reply(sock, { ev: 'fullview-reply', ok: true, on: fullviewOn(), replan: !!fargs });
+        if (!fargs) { status(); return; }
+        operate('carplay', 'applying', function (cb) {
+            inmemApply(CP, fullviewArgs(fargs), false, function (e, r, a, conflict, why) { cb(e || (conflict || why ? new Error(conflict || why) : null), r, a); });
+        });
+        return;
+    }
 
     if (msg.cmd === 'apply' || msg.cmd === 'revert') {
         var panel = msg.panel;

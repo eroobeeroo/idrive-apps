@@ -138,6 +138,8 @@ const RESTART_FAILED = { refused: 'not accepted', stayed: 'the head unit stayed 
 
 /* The native central-map slot's size, which the patch advertises to the phone. */
 const SIZE = '1088x480';
+/* this fork's full-screen map: CarPlay's size and safe area while it is on (patchd's fullview) */
+const FULLVIEW_SIZE = '1632x720', FULLVIEW_SAFE = '560x500+536+110';
 /* The HUD map's size: HUD_STEP_PCT steps from HUD_MIN_PCT to HUD_MAX_PCT (85 %, the widest the HUD shows
  * whole), HUD_SIZE_STEPS of them. Standard (0) counts as the render's hud_standard_pct, else HUD_STANDARD_PCT,
  * about what iDrive 7's fitted box is. */
@@ -837,6 +839,38 @@ class WazeClusterControl extends EventEmitter {
         this.emit('change');
     }
 
+    /* ---- the full-screen map (this fork, from Hyperionism's Cockpit+; patchd's fullview) ---- */
+    /* True while on, false while off; null while patchd has not said (or a tool before it). */
+    fullview() {
+        const ps = this.connectedPatch() ? this.patchStatus : null;
+        const v = ps && ps.fullview;
+        return v === 0 || v === 1 ? v === 1 : null;
+    }
+    /* greyed from a press until patchd's status shows the change (at most 10 s) */
+    canToggleFullview() {
+        const on = this.fullview();
+        return on !== null && !(this._fullviewAsked && on === this._fullviewWas);
+    }
+    toggleFullview() {
+        if (!this.canToggleFullview()) {
+            return;
+        }
+        this._fullviewAsked = true;
+        this._fullviewWas = this.fullview();
+        this.patch.send({ cmd: 'fullview', on: this.fullview() ? 0 : 1 });
+        clearTimeout(this._fullviewTimer);
+        this._fullviewTimer = setTimeout(() => { this._fullviewAsked = false; this.emit('change'); }, 10000);
+        this.emit('change');
+    }
+    /* While CarPlay's patch runs at another size than the switch says: when it applies. */
+    fullviewNote() {
+        const on = this.fullview(), ps = this.connectedPatch() ? this.patchStatus : null;
+        if (on === null || !ps || ps.state !== 'patched' || !ps.res) {
+            return '';
+        }
+        return (ps.res === FULLVIEW_SIZE) !== on ? t('Takes effect at the next start') : '';
+    }
+
     /* ---- the HUD map over BMW's pop-ups ---- */
     /* True while the HUD map stays shown over them, false while it gives way;
      * null while the render has not said. */
@@ -999,7 +1033,8 @@ class WazeClusterControl extends EventEmitter {
      * none), or the URLs the phone is asked for in a form an earlier release wrote. */
     _outdated(ps) {
         return !!((ps.mode && ps.mode !== 'avb') || (ps.panel && ps.panel !== 'high') ||
-            (ps.res && ps.res !== SIZE) || ps.safe || ps.mapurl === 'outdated');
+            (ps.res && ps.res !== SIZE && ps.res !== FULLVIEW_SIZE) || (ps.safe && ps.safe !== FULLVIEW_SAFE) ||
+            ps.mapurl === 'outdated');
     }
 
     /* ---- the turn card over the map ---- */

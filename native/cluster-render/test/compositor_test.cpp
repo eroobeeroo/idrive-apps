@@ -4134,8 +4134,30 @@ static void value_keys()
        g->made_by[1] == 2 * key_bytes(big) && g->made_by[2] == key_bytes(layer_keys));
 }
 
+/* This fork's full-screen mask: each picture shader has its masked twin, its varying, uniforms and colour kept, the
+ * mask's alpha on its opacity (video_layer.cpp with_mask). */
+static void mask_shaders()
+{
+    const std::string a = mask_atlas_shader(), d = mask_block_shader(false), i = mask_block_shader(true);
+    auto twin = [](const std::string &m, const std::string &own) {
+        auto count = [](const std::string &t, const std::string &w) {
+            int n = 0;
+            for (size_t p = t.find(w); p != std::string::npos; p = t.find(w, p + 1)) n++;
+            return n;
+        };
+        return !m.empty() && count(m, "{") == count(m, "}") && m.find("uniform vec4 u_mask;") != std::string::npos &&
+               m.find("gl_FragColor = vec4(mask_c, u_opacity * mask_a);") != std::string::npos &&
+               m.find("discard;") != std::string::npos && count(m, "gl_FragColor") == count(own, "gl_FragColor") &&
+               m.compare(0, 13, "#version 100\n") == 0 && m.size() > own.size();
+    };
+    ok("full-screen mask: the atlas shader's masked twin", twin(a, crk::kAtlasFragmentShader));
+    ok("full-screen mask: the packed blocks' masked twin", twin(d, crk::kBlockFragmentShader));
+    ok("full-screen mask: the indexed packed blocks' masked twin", twin(i, crk::map_block_shader()) && i.find("u_indexed") != std::string::npos);
+}
+
 int main()
 {
+    mask_shaders();
     image_first_upload();
     repeats();
     share_hud();

@@ -974,6 +974,11 @@ private:
     int edge_fx_[3] = {};   /* atlas, direct blocks, indexed blocks */
     bool edge_tried_ = false;
     bool edge_effects();
+    /* The full-screen mask's effects (video_layer.h mask_*_shader): atlas, direct blocks, indexed blocks;
+     * compiled the first time a host asks for a mask. */
+    int mask_fx_[3] = {};
+    bool mask_tried_ = false;
+    bool mask_effects();
     /* The edge of the host whose rect holds e's video on target ti, or none. */
     VideoEdge edge_for(int ti, const Entry &e) const;
     int cut_fx_ = 0;   /* the cut-outs' quads (cutout()), compiled at the first */

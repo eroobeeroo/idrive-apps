@@ -188,6 +188,9 @@ var SHIPPED = {
  * pixel. Every geometry this tool writes has this physical size, which tells
  * it from a build's stock geometry. */
 var RES_DEFAULT = { w: 1088, h: 480, mmw: 138, mmh: 61 };
+/* This fork's full-screen map: its size and physical size (resFor). */
+var FULLVIEW_MM = { w: 1632, h: 720, mmw: 207, mmh: 92 };
+function isFullview(w, h) { return w === FULLVIEW_MM.w && h === FULLVIEW_MM.h; }
 /* The default safe areas (safe_area.js): a safe area an earlier release
  * wrote (504x368 at 286,72 on a build with the ShowUI URL edit; 476x306 at
  * 306,72 by 0.10.6) reads as patched, and the patch writes the default in
@@ -321,7 +324,8 @@ function resState(buf, r) {
     if (r.config) return { state: 'config' };
     var g = readRes(buf, r);
     var inside = g.w > 0 && g.h > 0 && g.safew > 0 && g.safeh > 0 && g.safex + g.safew <= g.w && g.safey + g.safeh <= g.h;
-    var ours = g.mmw === RES_DEFAULT.mmw && g.mmh === RES_DEFAULT.mmh;
+    var ours = (g.mmw === RES_DEFAULT.mmw && g.mmh === RES_DEFAULT.mmh) ||
+        (isFullview(g.w, g.h) && g.mmw === FULLVIEW_MM.mmw && g.mmh === FULLVIEW_MM.mmh);
     if (inside && !ours && g.mmw > 0 && g.mmh > 0) return { state: 'original', res: g };
     if (inside && ours && g.viewx === 0 && g.viewy === 0) return { state: 'patched', res: g };
     return { state: 'unknown', reason: 'resolution: geometry not recognised', res: g };
@@ -568,7 +572,11 @@ function resFor(panel, res, safe, mapAlone) {
             die('--res ' + res + ' out of range: width 16..1920, height 16..1080, both even (H.264)');
     }
     var d = safeArea.defaultSafe(w, h, mapAlone);
-    var g = { w: w, h: h, mmw: RES_DEFAULT.mmw, mmh: RES_DEFAULT.mmh, safew: d.safew, safeh: d.safeh, safex: d.safex, safey: d.safey };
+    /* the full-screen map's 1632x720 (this fork, from Hyperionism's Cockpit+): its own physical size, 207x92 mm,
+     * so iOS keeps about 200 PPI (@2x) rather than drawing @3x */
+    var full = isFullview(w, h);
+    var g = { w: w, h: h, mmw: full ? FULLVIEW_MM.mmw : RES_DEFAULT.mmw, mmh: full ? FULLVIEW_MM.mmh : RES_DEFAULT.mmh,
+              safew: d.safew, safeh: d.safeh, safex: d.safex, safey: d.safey };
     if (safe === 'full') {
         g.safew = w; g.safeh = h; g.safex = 0; g.safey = 0;
     } else if (safe !== undefined) {
@@ -1119,9 +1127,9 @@ function foreignIn(target, pre) {
     } catch (e) { return null; }
 }
 
-/* edited, classify, resFor and sinkUrlFor: the image an earlier release's
+/* edited, classify, resFor, resState and sinkUrlFor: the image an earlier release's
  * apply wrote, for the tests' fixtures. */
 module.exports = { trustedBackup: trustedBackup, SHIPPED: SHIPPED, parsePlan: parsePlan, overlay: overlay, againstPlan: againstPlan, planOf: planOf,
-    foreignIn: foreignIn, edited: edited, classify: classify, resFor: resFor, sinkUrlFor: sinkUrlFor };
+    foreignIn: foreignIn, edited: edited, classify: classify, resFor: resFor, resState: resState, sinkUrlFor: sinkUrlFor };
 
 if (require.main === module) main();

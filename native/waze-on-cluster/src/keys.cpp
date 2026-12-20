@@ -43,6 +43,9 @@ void define_keys(cld::Config *cfg)
     cfg->define("state_file", "/var/opt/waze-on-cluster/state/waze-on-cluster.state.conf");
     cfg->define("map_state_file", "/var/opt/waze-on-cluster/map.state.conf");
     cfg->define("features_file", "/var/opt/waze-on-cluster/features.conf");
+    /* This fork's full-screen map (from Hyperionism's Cockpit+): while this file exists (the app's switch,
+     * patchd's fullview command), tex_size is 1632x720 on iDrive 7; "": never. */
+    cfg->define("fullview_file", "/var/opt/waze-on-cluster/state/fullview");
     cfg->define("cluster", "1");
     cfg->define("hud", "0");
     cfg->define("hud_fps", "10");

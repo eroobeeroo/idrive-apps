@@ -247,7 +247,7 @@ async function main() {
         'wocHeadHud Head-up display', 'wocHud HUD map: \u2014', "wocHudKeep Keep HUD map over BMW's pop-ups", 'wocWazeTurns Waze turns on the HUD', 'wocHudSize Size: \u2014', 'wocHudPos Position: \u2014', 'wocHudLeft Move left',
         'wocHudRight Move right', 'wocHudUp Move up', 'wocHudDown Move down', 'wocHudCentre Centre',
         'wocHeadCarPlay CarPlay', 'wocStatus Status: Connecting…', 'wocEnable Patch', 'wocDisable Remove patch', 'wocCpColours Cluster map colours: Auto',
-        'wocCpSameView Same Apple Maps view on both screens', 'wocCpSameViewOff ', 'wocWifi ', 'wocWifiHint ',
+        'wocCpSameView Same Apple Maps view on both screens', 'wocCpSameViewOff ', 'wocFullview Full-screen map', 'wocFullviewNote ', 'wocWifi ', 'wocWifiHint ',
         'wocHeadAa Android Auto', 'wocAaStatus Status: Connecting…', 'wocAaEnable Patch', 'wocAaDisable Remove patch',
         'wocAaZoom Zoom: —', "wocAaCard Hide phone's turn card",
         'wocRestart Restart head unit', 'wocRestartStatus '],
@@ -267,7 +267,7 @@ async function main() {
     assert.strictEqual(main.find(([, , name]) => focus[name] === '3')[2], 'wocShowOn', 'the first row the controller stops on: Show on');
     assert(!main.some(([, , name]) => /^wocRow|^wocSetup|^wocCapture/.test(name)), 'no log rows, setup line or capture on the main page');
     assert.deepStrictEqual([widgets.wocGuide, widgets.wocProfile], Array(2).fill('LT_CheckBox_2Row_1TextDyn'));
-    assert.deepStrictEqual([widgets.wocAaCard, widgets.wocHudKeep, widgets.wocCpSameView], Array(3).fill('LT_CheckBox_3Row_1TextDyn'),
+    assert.deepStrictEqual([widgets.wocAaCard, widgets.wocHudKeep, widgets.wocCpSameView, widgets.wocFullview], Array(4).fill('LT_CheckBox_3Row_1TextDyn'),
         'room for long translations and pending changes');
     // A native value list can hide the state's preview unless it names the pane itself.
     for (const id of ['62', '40', '74', '95']) {
@@ -288,13 +288,13 @@ async function main() {
     assert.deepStrictEqual([components['28'].name].concat(['MinValue', 'MaxValue', 'NumberOfSteps'].map((k) => components['28'].rows[0][k].value)),
         ['wocAaZoom', 0, 25, 25], 'the zoom: one step for each 10 dpi from 150 to 400, as patchd ships');
     /* every info row reads "Name: Value" */
-    assert(main.filter(([, type, name]) => type === 'label' && !/^wocHead|^(wocProfileStatus|wocRestartStatus|wocWifi|wocWifiHint|wocTurnCardHint|wocCpSameViewOff|wocLayoutsPending)$/.test(name))
+    assert(main.filter(([, type, name]) => type === 'label' && !/^wocHead|^(wocProfileStatus|wocRestartStatus|wocWifi|wocWifiHint|wocTurnCardHint|wocCpSameViewOff|wocFullviewNote|wocLayoutsPending)$/.test(name))
         .every(([, , , text]) => /^[A-Z][A-Za-z ]+: [A-Z\u2014]/.test(text)), 'info rows as Name: Value');
     const hidden = Object.values(components).filter((d) => d.properties && d.properties.Visible.value !== 1).map((d) => d.name);
-    assert.deepStrictEqual(hidden.sort(), ['wocCpSameViewOff', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
+    assert.deepStrictEqual(hidden.sort(), ['wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
         'wocTurnCardCp', 'wocTurnCardHint', 'wocWifi', 'wocWifiHint']);
     assert(/<component id="34" type="button" widget="LT_Button_2Row_1TextDyn">\s*<property id="2" value="0"\/>/.test(XML), 'application.xml: the restart, hidden');
-    ['29', '30', '64', '94', '97', '98'].forEach((id) => assert(new RegExp(`<component id="${id}" type="label" widget="LT_Label_[23]Row_1TextDyn">\\s*<property id="2" value="0"\\/>\\s*` +
+    ['29', '30', '64', '94', '97', '98', '76'].forEach((id) => assert(new RegExp(`<component id="${id}" type="label" widget="LT_Label_[23]Row_1TextDyn">\\s*<property id="2" value="0"\\/>\\s*` +
         '<property id="3" value="0"\\/>').test(XML), `application.xml: ${components[id].name}, hidden and unfocusable`));
     console.log('ok   native sections, Show on first, both Turn card lists in place and conditional rows hidden');
     const logsPage = UI.containers['2'];
@@ -392,7 +392,7 @@ async function main() {
         byName.wocLogsRow5.emit('focus', { row: 0 });
         assert.strictEqual(logsPreview['0:Description'], LOGS.capture, 'layout events are not focus');
         const bound = logs.filter((l) => l.startsWith('info: BIND OK: ')).map((l) => l.split(' ')[3]).sort();
-        assert.deepStrictEqual(bound, ['wocAaCard', 'wocAaDisable', 'wocAaEnable', 'wocCapture', 'wocCpSameView', 'wocDisable', 'wocEnable',
+        assert.deepStrictEqual(bound, ['wocAaCard', 'wocAaDisable', 'wocAaEnable', 'wocCapture', 'wocCpSameView', 'wocDisable', 'wocEnable', 'wocFullview',
             'wocGuide', 'wocHudCentre', 'wocHudDown', 'wocHudKeep', 'wocHudLeft', 'wocHudRight', 'wocHudUp', 'wocLogs', 'wocLogsSave', 'wocProfile',
             'wocRestart', 'wocTurnCardShow', 'wocWazeTurns'],
             'bound buttons and checkbox');
@@ -1050,9 +1050,44 @@ async function main() {
         await until('Waze turns off', () => patch.count('waze-turns') === 2 && wt.selected !== true && patch.wazeTurns === 0);
         console.log('ok   Waze turns: offered by a tool with it, sent to patchd, ticked once patchd says it is on, off again');
 
-        assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocCpSameViewOff', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
+        /* The full-screen map (this fork): greyed by a tool without it; ticked once patchd says so; the note only while
+         * CarPlay's patch runs at the other size; 1632x720 with its safe area is not an outdated patch */
+        const fv = byName.wocFullview, fvNote = byName.wocFullviewNote;
+        assert.strictEqual(fv.enabled, false, 'full-screen map: greyed by a tool before it');
+        patch.fullview = 0;
+        patch._broadcast(patch._status());
+        await until('full-screen map offered', () => fv.enabled === true && fv.selected !== true && fvNote.visible !== true);
+        await sleep(500);
+        fv.emit('action', {});
+        await until('full-screen map on', () => patch.count('fullview') === 1 && fv.selected === true);
+        assert.deepStrictEqual(patch.received.filter((m) => m.cmd === 'fullview').pop(), { cmd: 'fullview', on: 1 });
+        {
+            const wasState = patch.state, wasRes0 = patch.res, wasSafe0 = patch.safe;
+            patch.state = 'patched';
+            patch.res = '1088x480';
+            patch.safe = null;
+            patch._broadcast(patch._status());
+            await until('the note: from the next start', () => fvNote.visible === true && fvNote.text === 'Takes effect at the next start');
+            patch.res = '1632x720';
+            patch.safe = '560x500+536+110';
+            patch._broadcast(patch._status());
+            await until('running full screen: no note, not outdated', () => fvNote.visible !== true && !/update/i.test(byName.wocStatus.text));
+            patch.state = wasState;
+            patch.res = wasRes0;
+            patch.safe = wasSafe0;
+            patch._broadcast(patch._status());
+        }
+        await until('full-screen map usable again', () => fv.enabled === true);
+        await sleep(500);
+        fv.emit('action', {});
+        await until('full-screen map off', () => patch.count('fullview') === 2 && fv.selected !== true && patch.fullview === 0);
+        patch._broadcast(patch._status());
+        await until('off at the running size: no note', () => fvNote.visible !== true);
+        console.log('ok   full-screen map: offered by a tool with it, sent to patchd, ticked once patchd says so, its note while pending');
+
+        assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocCpSameViewOff', 'wocFullview', 'wocFullviewNote', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
             'wocTurnCard', 'wocTurnCardCp', 'wocTurnCardHint', 'wocTurnCardShow', 'wocWazeTurns', 'wocWifi', 'wocWifiHint'], 'only the conditional rows are shown and hidden');
-        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocLayoutsPending|wocWazeTurns)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
+        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocFullview|wocLayoutsPending|wocWazeTurns)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
             .forEach((d) => assert.strictEqual(byName[d.name].visible, true, `${d.name} stays on the page`));
         ['wocEnable', 'wocDisable', 'wocAaEnable', 'wocAaDisable', 'wocAaZoom', 'wocAaCard', 'wocGuide', 'wocTurnCard', 'wocShowOn', 'wocProfile', 'wocHudSize',
             'wocHudLeft', 'wocHudCentre', 'wocHudKeep', 'wocCpColours', 'wocCpSameView']

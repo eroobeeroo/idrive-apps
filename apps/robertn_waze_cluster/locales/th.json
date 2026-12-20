@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "ต้องใช้แพตช์ Android Auto ที่รองรับ ตรวจสอบสถานะด้านบน",
     "Shown by the cluster": "แสดงโดยแผงหน้าปัด",
     "Waze turns on the HUD": "การเลี้ยวของ Waze บน HUD",
+    "Full-screen map": "แผนที่เต็มหน้าจอ",
+    "Takes effect at the next start": "มีผลเมื่อสตาร์ทครั้งถัดไป",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay วาดแผนที่ใหญ่ขึ้นสำหรับหน้าปัดทั้งหมด ตั้งแต่สตาร์ทครั้งถัดไป",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "แสดงการเลี้ยวถัดไปของ Waze เป็นลูกศร HUD ของ BMW โดยอ่านจากการ์ด Waze บนหน้าจอนี้"
   }
 }

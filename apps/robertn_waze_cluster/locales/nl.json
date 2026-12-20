@@ -165,6 +165,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Deze instellingen vereisen een geschikte Android Auto-patch. Controleer hierboven de status.",
     "Shown by the cluster": "Weergegeven door het instrumentenpaneel",
     "Waze turns on the HUD": "Waze-afslagen op de HUD",
+    "Full-screen map": "Kaart op volledig scherm",
+    "Takes effect at the next start": "Van kracht bij de volgende start",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay tekent een grotere kaart voor het hele instrumentenpaneel, vanaf de volgende start.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Toont de volgende afslag van Waze als BMW-pijl op de HUD, gelezen van de Waze-kaart op dit scherm."
   }
 }

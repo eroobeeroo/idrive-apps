@@ -587,6 +587,9 @@ try {
     ok('plan --res 800x360: at 138x61mm with the safe area scaled', r.code === 0 && /res:\s+PATCHED \(IC_HIGH advertises 800x360 at 138x61mm, safe 6x276 at 393,54\)/.test(r.out), r.out);
     r = overlaid(pt, ['--panel', 'high', '--res', '1920x1080']);
     ok('plan --res 1920x1080: labelled by its size, not stock', r.code === 0 && /res:\s+PATCHED \(IC_HIGH advertises 1920x1080 at 138x61mm/.test(r.out), r.out);
+    r = overlaid(pt, ['--panel', 'high', '--res', '1632x720', '--safe', '560x500+536+110']);
+    ok('plan --res 1632x720 (the full-screen map, this fork): at 207x92mm, the centre safe area, ours',
+        r.code === 0 && /res:\s+PATCHED \(IC_HIGH advertises 1632x720 at 207x92mm, safe 560x500 at 536,110\)/.test(r.out), r.out);
     r = overlaid(pt, ['--panel', 'high', '--safe', 'full']);
     ok('plan --safe full: the full-frame safe area', r.code === 0 && /safe 1088x480 at 0,0/.test(r.out), r.out);
     r = overlaid(pt, ['--panel', 'high', '--safe', '600x400+244+40']);

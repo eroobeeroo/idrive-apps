@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Απαιτείται συμβατή διόρθωση Android Auto. Ελέγξτε την κατάσταση πιο πάνω.",
     "Shown by the cluster": "Εμφανίζεται από τον πίνακα οργάνων",
     "Waze turns on the HUD": "Στροφές Waze στο HUD",
+    "Full-screen map": "Χάρτης πλήρους οθόνης",
+    "Takes effect at the next start": "Ισχύει από την επόμενη εκκίνηση",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "Το CarPlay σχεδιάζει μεγαλύτερο χάρτη για όλο τον πίνακα, από την επόμενη εκκίνηση.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Εμφανίζει την επόμενη στροφή του Waze ως βέλος BMW στο HUD, από την κάρτα του Waze σε αυτή την οθόνη."
   }
 }

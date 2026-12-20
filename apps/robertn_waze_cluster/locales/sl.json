@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Te nastavitve zahtevajo združljiv popravek Android Auto. Zgoraj preverite stanje.",
     "Shown by the cluster": "Prikazuje armaturna plošča",
     "Waze turns on the HUD": "Zavoji Waze na HUD",
+    "Full-screen map": "Zemljevid čez cel zaslon",
+    "Takes effect at the next start": "Velja od naslednjega zagona",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay riše večji zemljevid za celo ploščo, od naslednjega zagona.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Prikaže naslednji zavoj Waze kot BMW-jevo puščico na HUD, prebrano s kartice Waze na tem zaslonu."
   }
 }

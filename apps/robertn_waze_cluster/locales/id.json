@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Pengaturan ini memerlukan patch Android Auto yang sesuai. Periksa status di atas.",
     "Shown by the cluster": "Ditampilkan oleh panel instrumen",
     "Waze turns on the HUD": "Belokan Waze di HUD",
+    "Full-screen map": "Peta layar penuh",
+    "Takes effect at the next start": "Berlaku pada penyalaan berikutnya",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay menggambar peta lebih besar untuk seluruh panel, mulai penyalaan berikutnya.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Tampilkan belokan Waze berikutnya sebagai panah HUD BMW, dibaca dari kartu Waze di layar ini."
   }
 }

@@ -1009,6 +1009,8 @@ std::string Client::host_json(const std::pair<std::string, std::string> &by, con
         kv.insert(kv.end(), {{"edge_top", num(h.edge_top)}, {"edge_bottom", num(h.edge_bottom)},
                              {"edge_fade", num(h.edge_fade)}, {"edge_dim", num(h.edge_dim)},
                              {"edge_blur", num(h.edge_blur)}});
+    if (h.mask_mode)
+        kv.insert(kv.end(), {{"mask_mode", num(h.mask_mode)}, {"mask_feather", num(h.mask_feather)}});
     return json_object(kv);
 }
 

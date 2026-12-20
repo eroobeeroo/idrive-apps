@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Asetukset vaativat yhteensopivan Android Auto -korjauksen. Tarkista tila yllä.",
     "Shown by the cluster": "Mittaristo näyttää",
     "Waze turns on the HUD": "Waze-käännökset HUD-näytössä",
+    "Full-screen map": "Koko näytön kartta",
+    "Takes effect at the next start": "Tulee voimaan seuraavalla käynnistyksellä",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay piirtää suuremman kartan koko mittaristoon seuraavasta käynnistyksestä.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Näyttää Wazen seuraavan käännöksen BMW:n omana HUD-nuolena tämän näytön Waze-kortista luettuna."
   }
 }

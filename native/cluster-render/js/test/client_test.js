@@ -260,6 +260,17 @@ async function main() {
         eo.refused.some((r) => r.indexOf('host: edge_blur must be a number from 0 to 32') === 0), 2000));
     ovl.host(over, { target: 'map', x: 700, y: 160, w: 560, h: 400, src_x: 264, src_w: 560, src_h: 400, src_y: 40 });
     ok('hosted again', await until(() => hosted[hosted.length - 1] === 'map:panel:1:560', 2000));
+    /* this fork's full-screen mask: sent with its feather, in the hello; out of range refused */
+    ovl.host(over, { target: 'map', x: 700, y: 160, w: 560, h: 400, src_x: 264, src_w: 560, src_h: 400, src_y: 40, mask_mode: 1 });
+    const masked = ovl.layers.get(over).hosts.get('map');
+    ok('a mask: mode and the default feather sent; the hello says the service takes one',
+        masked.mask_mode === 1 && masked.mask_feather === 52 && ovl.hostMask === true);
+    ovl.host(over, { target: 'map', x: 700, y: 160, w: 560, h: 400, src_x: 264, src_w: 560, src_h: 400, src_y: 40, mask_mode: 1, mask_feather: 200 });
+    ok('a mask out of range refused', await until(() =>
+        eo.refused.some((r) => r.indexOf('host: mask_feather must be a number from 0 to 160') === 0), 2000));
+    ovl.host(over, { target: 'map', x: 700, y: 160, w: 560, h: 400, src_x: 264, src_w: 560, src_h: 400, src_y: 40 });
+    ok('hosted again without a mask', await until(() => hosted[hosted.length - 1] === 'map:panel:1:560' &&
+        !('mask_mode' in ovl.layers.get(over).hosts.get('map')), 2000));
     ovl.host(over, { target: 'map', x: 1800, y: 160, w: 560, h: 400 });
     ok('a host refused: the client forgets it, the service ends it', await until(() =>
         !ovl.layers.get(over).hosts.has('map') && hosted[hosted.length - 1] === 'map:-' &&

@@ -352,6 +352,8 @@ class FakePatch extends LineServer {
         if (this.layoutsPending !== undefined) s.layouts_pending = this.layoutsPending;
         /* undefined: a tool before Waze turns (no field) */
         if (this.wazeTurns !== undefined) s.waze_turns = this.wazeTurns;
+        /* undefined: a tool before the full-screen map (no field) */
+        if (this.fullview !== undefined) s.fullview = this.fullview;
         return s;
     }
 
@@ -447,6 +449,12 @@ class FakePatch extends LineServer {
         if (msg.cmd === 'waze-turns' && this.wazeTurns !== undefined && (msg.on === 0 || msg.on === 1)) {
             this.wazeTurns = msg.on;
             this._send(socket, { ev: 'waze-turns-reply', ok: true, on: msg.on });
+            this._broadcast(this._status());
+            return;
+        }
+        if (msg.cmd === 'fullview' && this.fullview !== undefined && (msg.on === 0 || msg.on === 1)) {
+            this.fullview = msg.on;
+            this._send(socket, { ev: 'fullview-reply', ok: true, on: msg.on, replan: this.state === 'patched' });
             this._broadcast(this._status());
             return;
         }

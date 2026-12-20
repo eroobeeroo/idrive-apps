@@ -165,6 +165,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "这些设置需要兼容的 Android Auto 补丁。请查看上方的状态。",
     "Shown by the cluster": "由仪表盘显示",
     "Waze turns on the HUD": "在 HUD 上显示 Waze 转弯",
+    "Full-screen map": "全屏地图",
+    "Takes effect at the next start": "下次启动时生效",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "下次启动起，CarPlay 为整个仪表绘制更大的地图。",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "从此屏幕上的 Waze 卡片读取下一个转弯，并以宝马原厂 HUD 箭头显示。"
   }
 }

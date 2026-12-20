@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Các cài đặt này cần bản vá Android Auto tương thích. Kiểm tra trạng thái ở trên.",
     "Shown by the cluster": "Hiển thị bởi bảng đồng hồ",
     "Waze turns on the HUD": "Hướng rẽ Waze trên HUD",
+    "Full-screen map": "Bản đồ toàn màn hình",
+    "Takes effect at the next start": "Có hiệu lực từ lần khởi động sau",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay vẽ bản đồ lớn hơn cho toàn bộ cụm đồng hồ, từ lần khởi động sau.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Hiển thị hướng rẽ tiếp theo của Waze bằng mũi tên HUD của BMW, đọc từ thẻ Waze trên màn hình này."
   }
 }

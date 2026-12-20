@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.11.0
+
+The full-screen map's mask, from Hyperionism's Cockpit+: an app that hosts
+the map in the whole panel can have it cut out around the KOMBI's bezel and
+dial rings (or kept to the centre between the dials), feathered, drawn by
+masked copies of the map's own shaders, so the dials stay as they are. The
+map's picture can be up to 1632x720.
+
 ## 0.10.1
 
 robertnisipeanu's 0.10.0 with the iDrive 7 sleep fix of 0.8.20 kept: the

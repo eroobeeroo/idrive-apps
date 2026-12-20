@@ -28,6 +28,9 @@ const WIFI_HINT_NAME = 'wocWifiHint';
 const CP_COLOURS_NAME = 'wocCpColours';
 const CP_SAME_VIEW_NAME = 'wocCpSameView';
 const CP_SAME_VIEW_OFF_NAME = 'wocCpSameViewOff';
+/* this fork's full-screen map (from Hyperionism's Cockpit+) */
+const FULLVIEW_NAME = 'wocFullview';
+const FULLVIEW_NOTE_NAME = 'wocFullviewNote';
 const LAYOUTS_PENDING_NAME = 'wocLayoutsPending';
 const AA_STATUS_NAME = 'wocAaStatus';
 const AA_ENABLE_NAME = 'wocAaEnable';
@@ -185,7 +188,7 @@ class WazeClusterApp extends OnlineApp {
             return Promise.reject(new Error(`uiDescription has no ${STATE_NAME} or ${LOGS_STATE}`));
         }
         const names = [STATUS_NAME, MAP_NAME, RESTART_STATUS_NAME, ENABLE_NAME, DISABLE_NAME, WIFI_NAME, WIFI_HINT_NAME, LAYOUTS_PENDING_NAME, AA_STATUS_NAME,
-            AA_ENABLE_NAME, AA_DISABLE_NAME, AA_ZOOM_NAME, AA_CARD_NAME, CP_COLOURS_NAME, CP_SAME_VIEW_NAME, CP_SAME_VIEW_OFF_NAME, RESTART_NAME, GUIDE_NAME, TURN_CARD_NAME, TURN_CARD_SHOW_NAME, TURN_CARD_HINT_NAME,
+            AA_ENABLE_NAME, AA_DISABLE_NAME, AA_ZOOM_NAME, AA_CARD_NAME, CP_COLOURS_NAME, CP_SAME_VIEW_NAME, CP_SAME_VIEW_OFF_NAME, FULLVIEW_NAME, FULLVIEW_NOTE_NAME, RESTART_NAME, GUIDE_NAME, TURN_CARD_NAME, TURN_CARD_SHOW_NAME, TURN_CARD_HINT_NAME,
             HEAD_GENERAL_NAME, HEAD_HUD_NAME, SHOW_ON_NAME, PROFILE_NAME, PROFILE_STATUS_NAME, HUD_NAME, HUD_KEEP_NAME, WAZE_TURNS_NAME, HUD_SIZE_NAME, HUD_POS_NAME]
             .concat(Object.values(HUD_MOVE_NAMES), [HUD_CENTRE_NAME, CAPTURE_NAME, CAPTURE_STATUS,
                 LOGS_NAME, LOGS_SAVE, LOGS_STATUS, LOGS_PREVIEW, LOGS_URL], LOGS_ROW_NAMES);
@@ -208,6 +211,12 @@ class WazeClusterApp extends OnlineApp {
             /* as for the turn box: patchd's answer decides the tick */
             delete this._written[`selected:${CP_SAME_VIEW_NAME}`];
             this._control.toggleSameView();
+        });
+        this._bind(FULLVIEW_NAME, () => {
+            /* as for Waze turns: patchd's answer decides the tick */
+            delete this._written[`selected:${FULLVIEW_NAME}`];
+            this._control.toggleFullview();
+            this._render();
         });
         this._bind(RESTART_NAME, () => this._control.requestRestart());
         this._bind(GUIDE_NAME, () => {
@@ -620,6 +629,13 @@ class WazeClusterApp extends OnlineApp {
         const sameViewOff = c.sameViewDroppedText();
         this._write(CP_SAME_VIEW_OFF_NAME, sameViewOff);
         this._setVisibleComp(CP_SAME_VIEW_OFF_NAME, sameViewOff !== '');
+        this._write(FULLVIEW_NAME, t('Full-screen map'));
+        this._setSelected(FULLVIEW_NAME, c.fullview() === true);
+        this._setEnabled(FULLVIEW_NAME, c.canToggleFullview());
+        this._setVisibleComp(FULLVIEW_NAME, !this._id8());
+        const fullviewNote = this._id8() ? '' : c.fullviewNote();
+        this._write(FULLVIEW_NOTE_NAME, fullviewNote);
+        this._setVisibleComp(FULLVIEW_NOTE_NAME, fullviewNote !== '');
         this._write(CAPTURE_NAME, c.captureButtonText());
         this._write(CAPTURE_STATUS, c.captureText());
         [[ENABLE_NAME, c.canEnable()], [DISABLE_NAME, c.canDisable()],

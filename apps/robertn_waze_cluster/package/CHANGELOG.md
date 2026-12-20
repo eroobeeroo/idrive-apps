@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.0
+
+Full-screen map: a switch under CarPlay has CarPlay draw a larger map for
+the whole cluster from the next start (from Hyperionism's Cockpit+), shown
+across the panel by an app that hosts it. Off by default. Needs the Maps on
+cluster tool 0.19.0 and Cluster renderer 0.11.0.
+
 ## 0.10.2
 
 Waze turns on the HUD: a switch under Head-up display shows Waze's next

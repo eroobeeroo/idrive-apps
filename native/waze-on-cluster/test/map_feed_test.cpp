@@ -175,7 +175,8 @@ struct Rig {
     /* w: watched (above); hold: with the guide hold of the turn box's slot
      * following the map, as cluster-render.conf ships it; guide_hold: the
      * feed's setting; hud: the HUD target too. */
-    explicit Rig(bool w = false, unsigned stall_ms = 6000, bool hold = false, bool guide_hold = true, bool hud = false)
+    explicit Rig(bool w = false, unsigned stall_ms = 6000, bool hold = false, bool guide_hold = true, bool hud = false,
+                 uint32_t tex_w = 0, uint32_t tex_h = 0)
         : watched(w)
     {
         crs::TargetSpec m, p, g, u;
@@ -200,6 +201,10 @@ struct Rig {
         fc.video.level_bits = 0;
         fc.video.stall_ms = stall_ms;
         fc.guide_hold = guide_hold;
+        if (tex_w && tex_h) {   /* a texture of another size (the full-screen map's 1632x720, this fork) */
+            fc.video.w = tex_w;
+            fc.video.h = tex_h;
+        }
         feed.reset(new MapFeed(fc));
         watch.live(true, now);
         feed->set_stream(true, false, watched ? watch.picture(now) : Picture::Shown);
@@ -813,6 +818,24 @@ static void layout_frames()
     ok("the host gone: no layout wanted", r.feed->host_layout().empty());
     ok("the texture's size again: the map on its own target as before",
        r.st().state == "showing" && r.st().target == "map" && r.drawing("map", f, &with) && with);
+}
+
+/* This fork's full-screen map (from Hyperionism's Cockpit+): its 1632x720 picture, not hosted, in the map's
+ * 1088x480 slot: its centre zoomed as Cockpit+ writes it (140 % when not), scaled to the slot on the head unit;
+ * hosted in the whole panel, the host's part of all of it. */
+static void fullview_in_slot()
+{
+    std::vector<uint8_t> f((size_t)1632 * 1080);
+    for (size_t i = 0; i < f.size(); i++)
+        f[i] = (uint8_t)(i < (size_t)1632 * 720 ? (i / 9) & 0xff : 128);
+    Rig r(false, 6000, false, true, false, 1632, 720);
+    r.pump(3000, &f);
+    const crs::VideoParams *v = map_video(r);
+    const crs::Layer *l = r.map_layer();
+    ok("full-screen map in the slot: a 1088x480 layer filling the map's target, scaled on the head unit",
+       r.st().state == "showing" && r.st().target == "map" && v && v->w == 1088 && v->h == 480 && l &&
+           l->params.rect.x == 0 && l->params.rect.y == 0 && l->params.rect.w == 1088 && l->params.rect.h == 480 &&
+           r.feed->scaled_frames() > 0);
 }
 
 /* The cluster's map hosted (MapFeeds, as the service runs it): its worker
@@ -1987,6 +2010,7 @@ static void turn_card()
 
 int main()
 {
+    fullview_in_slot();
     layout_frames();
     signal(SIGPIPE, SIG_IGN);
     setvbuf(stdout, nullptr, _IONBF, 0);

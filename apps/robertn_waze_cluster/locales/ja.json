@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "この設定には対応するAndroid Autoパッチが必要です。上の状態を確認してください。",
     "Shown by the cluster": "メーターパネルが表示",
     "Waze turns on the HUD": "WazeのターンをHUDに表示",
+    "Full-screen map": "全画面マップ",
+    "Takes effect at the next start": "次回の起動時に反映されます",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "次回の起動から、CarPlay がメーター全体用の大きなマップを描画します。",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Wazeの次のターンを、この画面のWazeカードから読み取り、BMW純正のHUD矢印で表示します。"
   }
 }

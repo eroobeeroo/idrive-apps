@@ -915,6 +915,14 @@ videos only, and not for videos the target draws through one composite.
 Send them only to a service whose hello has `host_edge` 1 (an older one
 ignores them, and draws no edge).
 
+This fork adds the full-screen map's mask, from Hyperionism's Cockpit+:
+`mask_mode` 0 (none, the default), 1 (the picture kept inside the
+KOMBI's bezel and between its dial rings) or 2 (only the centre between
+the dials; 3 the same, as Cockpit+ allows it), feathered over `mask_feather` px (28 to 160, default 52). The
+service draws the hosted videos by masked twins of their own shaders,
+see-through where the mask leaves the picture out. Send them only to a
+service whose hello has `host_mask` 1.
+
 ### The host's layout
 
 A host may name the picture it wants of the hosted producer in its rect:

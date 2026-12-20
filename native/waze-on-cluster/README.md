@@ -41,6 +41,29 @@ and `tools/hud_*templates.py` are JustAnotherPU's, from
 itself a fork of this tool), each file marked where it was changed. Put into
 robertnisipeanu's waze-on-cluster by eroobeeroo.
 
+## Full-screen map (this fork)
+
+From [Cockpit+](https://github.com/Hyperionism/idrive7-cockpit-plus) by
+Hyperionism (GPL-3.0): CarPlay's map at 1632x720 for the whole KOMBI panel.
+
+- Off by default. The app's **Full-screen map** switch (under CarPlay) sends
+  patchd `{"cmd":"fullview","on":1}`, which leaves `state/fullview`
+  (`fullview_file`). From the next start waze-on-cluster makes its map
+  1632x720, and an enabled CarPlay patch is planned again with
+  `--res 1632x720 --safe 560x500+536+110` at 207x92 mm. Off takes both away.
+  Nothing is restarted by the switch.
+- Shown full screen by an app that hosts the map in the panel with
+  cluster-render's mask (`mask_mode`, `mask_feather`, PROTOCOL.md "host").
+  Not hosted, the map slot shows the picture's centre, zoomed 100-150 % as
+  `/dev/shm/cockpit-native-zoom` says (140 % when it is missing).
+- Cockpit+'s standby keep-alive (`idle_ms`/`stall_ms` raised) is not taken:
+  the shipped values stay, so the car still sleeps.
+
+Credits: the mask's shape and constants, the 1632x720 geometry and physical
+size, the slot's zoom crop and the plan's safe area are Hyperionism's, from
+`native/fullview-patch.js` in Cockpit+, rewritten by eroobeeroo for
+robertnisipeanu's current renderer (its packed and indexed blocks).
+
 ## For developers
 
 Shows the CarPlay instrument-cluster map (Waze, Apple Maps or Google Maps),

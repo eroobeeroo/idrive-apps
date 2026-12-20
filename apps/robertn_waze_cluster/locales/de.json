@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Diese Einstellungen erfordern einen kompatiblen Android Auto-Patch. Den Status oben prüfen.",
     "Shown by the cluster": "Vom Kombi angezeigt",
     "Waze turns on the HUD": "Waze-Abbiegehinweise im HUD",
+    "Full-screen map": "Vollbildkarte",
+    "Takes effect at the next start": "Wirksam ab dem nächsten Start",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay zeichnet eine größere Karte für das ganze Kombi, ab dem nächsten Start.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Zeigt Wazes nächste Abbiegung als BMW-Pfeil im HUD, gelesen aus der Waze-Karte auf diesem Bildschirm."
   }
 }

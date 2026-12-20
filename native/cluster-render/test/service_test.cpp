@@ -2513,6 +2513,44 @@ static void layers_and_hosting()
     r.pump(100);
     ok("hosted again without an edge: no edge quads", b.hosts.count("map") && g->visible().size() == 2);
 
+    /* This fork's full-screen mask (from Hyperionism's Cockpit+): the video's quads drawn by the masked twins of
+     * their shaders, told the rect they are drawn at; still two quads, none opaque; out of range refused; without
+     * it, its own shaders again. */
+    cr::Host mh = h;
+    mh.mask_mode = 1;
+    mh.mask_feather = 64;
+    a.host(sc, mh);
+    r.pump(100);
+    g = r.gpu.graph("panel");
+    int masked = 0, masked_right = 0;
+    for (const auto &kq : g->shown.quads) {   /* the atlas's quad and the packed one's, shown or not */
+        const FakeQuad &mq = kq.second;
+        if (!mq.uniforms.count("u_mask"))
+            continue;
+        masked++;
+        const std::string &fs = r.gpu.effects[mq.effect];
+        if (mq.uniforms.at("u_mask") == std::vector<float>({1, 64, (float)mq.r.x, (float)mq.r.y}) &&
+            mq.uniforms.at("u_mask_sz") == std::vector<float>({(float)mq.r.w, (float)mq.r.h}) &&
+            has(fs, "fullview_mask(mask_c)") && has(fs, "discard;") && has(fs, "uniform vec4 u_mask;"))
+            masked_right++;
+    }
+    ok("a mask: the video drawn by its masked shaders, told their rect",
+       g->visible().size() == 2 && masked >= 1 && masked_right == masked && eb.layer[video] == "shown" &&
+           has(r.svc->server().status_text(r.now), "full-screen mask 1 (feather 64)"));
+    cr::Host wide = mh;
+    wide.mask_mode = 4;
+    a.host(sc, wide);
+    r.pump(100);
+    ok("a mask out of range refused", has(ea.errors, "host: mask_mode must be a number from 0 to 3"));
+    a.host(sc, h);
+    r.pump(100);
+    g = r.gpu.graph("panel");
+    masked = 0;
+    for (const auto &kq : g->shown.quads)
+        if (has(r.gpu.effects[kq.second.effect], "fullview_mask"))
+            masked++;
+    ok("hosted again without a mask: its own shaders", g->visible().size() == 2 && masked == 0 && eb.layer[video] == "shown");
+
     /* The video's write refused: it holds the target (a half-written
      * buffer); the file's edits flush all the same. */
     g->write_budget = 0;

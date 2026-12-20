@@ -36,6 +36,25 @@ bool target_size(const std::string &targets, const std::string &name, uint32_t *
 const char *const kOddSize = "its size is not a multiple of 4";
 const char *const kNotTaken = "the cluster renderer does not take it";
 
+/* The full-screen map's picture (1632x720, this fork) shown in the stock map slot: how much of its centre, as a
+ * zoom in percent (100: all of it squeezed in, 150: the centre two thirds 1:1), as Hyperionism's Cockpit+
+ * (github.com/Hyperionism/idrive7-cockpit-plus, GPL-3.0) writes it; 140 when none. */
+uint32_t native_zoom_pct()
+{
+    static const char *const kPaths[] = {"/dev/shm/cockpit-native-zoom", "/tmp/cockpit-native-zoom"};
+    for (const char *path : kPaths) {
+        FILE *fp = std::fopen(path, "r");
+        if (!fp)
+            continue;
+        unsigned val = 0;
+        const int ok = std::fscanf(fp, "%u", &val);
+        std::fclose(fp);
+        if (ok == 1 && val >= 100 && val <= 150)
+            return (uint32_t)val;
+    }
+    return 140;
+}
+
 }  // namespace
 
 MapFeed::MapFeed(const FeedConfig &cfg)
@@ -223,6 +242,37 @@ void MapFeed::make_layer()
         shape_.level_bits = cfg_.scaled_level_bits;
         shape_.radius = cfg_.hud_round_corners ? (dh / 12 > 6 ? dh / 12 : 6) : 0;
         shape_.black = cfg_.hud_black_background;
+    } else if (cfg_.target == "map" && !cfg_.rect.set() && !layout() && cfg_.video.w == crk::kMaxMapTexWidth &&
+               cfg_.video.h == crk::kMaxMapTexHeight && cfg_.video.w > sw && cfg_.video.h > sh && sw >= 64 && sh >= 32) {
+        /* The full-screen map's bigger picture in the stock map slot, not hosted: its centre, zoomed as
+         * native_zoom_pct() says, scaled to the slot (from Hyperionism's Cockpit+). */
+        native_zoom_pct_ = native_zoom_pct();
+        const uint32_t raw_cw = (uint32_t)(((uint64_t)cfg_.video.w * 100u + native_zoom_pct_ / 2u) / native_zoom_pct_);
+        const uint32_t cw = std::min(cfg_.video.w, std::max(sw, raw_cw & ~3u));
+        const uint32_t ch = std::min(cfg_.video.h, std::max(sh, (uint32_t)(((uint64_t)cw * sh + sw / 2u) / sw) & ~1u));
+        const uint32_t cx = ((cfg_.video.w - cw) / 2u) & ~1u;
+        const uint32_t cy = ((cfg_.video.h - ch) / 2u) & ~1u;
+        q.x += (q.w - sw) / 2;
+        q.y += (q.h - sh) / 2;
+        q.w = sw;
+        q.h = sh;
+        vo.w = sw;
+        vo.h = sh;
+        scaling_ = true;
+        shape_ = ScaleShape();
+        shape_.w = cfg_.video.w;
+        shape_.h = cfg_.video.h;
+        shape_.dw = sw;
+        shape_.dh = sh;
+        shape_.crop_x = cx;
+        shape_.crop_y = cy;
+        shape_.crop_w = cw;
+        shape_.crop_h = ch;
+        shape_.level_bits = cfg_.video.level_bits;
+        if (cfg_.vpp_scale)
+            part_ = OutputPart{cx, cy, cw, ch, sw, sh};
+        log_info("render: the full-screen map's %ux%u in the map slot: its %ux%u at %u,%u (zoom %u%%), as %ux%u",
+                 cfg_.video.w, cfg_.video.h, cw, ch, cx, cy, native_zoom_pct_, sw, sh);
     }
     /* a VPP-made picture is of no use to a layer of another part, or none */
     if (held_part_.set() && held_part_ != part_) {
@@ -548,6 +598,17 @@ void MapFeed::poll(int64_t now_ms, short revents)
     follow_seen(now_ms);
     follow_await(now_ms);
     keep_layer(now_ms);
+    /* the full-screen map's zoom in the map slot, changed: the layer made again (twice a second, only then) */
+    if (scaling_ && cfg_.target == "map" && !hosted() && !cfg_.rect.set() && !layout() && cfg_.video.w == crk::kMaxMapTexWidth &&
+        cfg_.video.w > made_w_ && layer_ &&
+        client_.connected() && now_ms - last_zoom_check_ms_ >= 500) {
+        last_zoom_check_ms_ = now_ms;
+        const uint32_t zpct = native_zoom_pct();
+        if (zpct != native_zoom_pct_) {
+            log_info("render: the full-screen map's zoom %u%% -> %u%%", native_zoom_pct_, zpct);
+            remake_layer();
+        }
+    }
     send_pending(now_ms);
     if (connected_ && !client_.connected()) {
         connected_ = false;

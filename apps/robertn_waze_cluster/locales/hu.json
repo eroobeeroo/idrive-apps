@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "A beállításokhoz kompatibilis Android Auto-javítás kell. Ellenőrizze fent az állapotot.",
     "Shown by the cluster": "A műszerfal jeleníti meg",
     "Waze turns on the HUD": "Waze-kanyarodások a HUD-on",
+    "Full-screen map": "Teljes képernyős térkép",
+    "Takes effect at the next start": "A következő indításkor lép életbe",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "A CarPlay nagyobb térképet rajzol az egész műszerfalra a következő indítástól.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "A Waze következő kanyarját a BMW saját HUD-nyilaként mutatja, a képernyő Waze-kártyájáról olvasva."
   }
 }

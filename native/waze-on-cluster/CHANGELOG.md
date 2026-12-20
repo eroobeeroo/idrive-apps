@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.19.0
+
+The full-screen map, off by default (Maps on cluster 0.11.0 turns it on),
+from Hyperionism's Cockpit+: CarPlay draws a 1632x720 map for the whole
+cluster (at 207x92 mm, so iPhones keep their usual detail), from the next
+start. An app that hosts it, such as Cockpit+'s, shows it across the panel
+between the dials; otherwise the map slot shows its centre, zoomed as that
+app sets it (140 % when none). Nothing restarts when it is switched.
+
 ## 0.18.4
 
 Waze turns on the HUD, off by default (Maps on cluster 0.10.2 turns them on):

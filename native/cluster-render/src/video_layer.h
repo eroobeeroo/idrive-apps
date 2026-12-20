@@ -92,16 +92,27 @@ struct VideoParams {
  * inside the rect. top and bottom 0: none. */
 struct VideoEdge {
     uint32_t top = 0, bottom = 0, fade = 0, dim = 0, blur = 0;
+    /* The full-screen map's mask (from Hyperionism's Cockpit+, this fork): 0 none, 1 the KOMBI's bezel and dial
+     * rings cut out of the picture with a feather of mask_feather px (28-160), 2 the centre between the dials.
+     * Drawn by the masked twins of the picture's own shaders (mask_atlas_shader, mask_block_shader). */
+    uint32_t mask_mode = 0, mask_feather = 52;
     bool on() const { return top || bottom; }
+    bool has_mask() const { return mask_mode > 0; }
+    bool any() const { return on() || has_mask(); }
     bool operator==(const VideoEdge &o) const
     {
-        return top == o.top && bottom == o.bottom && fade == o.fade && dim == o.dim && blur == o.blur;
+        return top == o.top && bottom == o.bottom && fade == o.fade && dim == o.dim && blur == o.blur &&
+               mask_mode == o.mask_mode && mask_feather == o.mask_feather;
     }
     bool operator!=(const VideoEdge &o) const { return !(*this == o); }
 };
 /* The edge quads' effects: the atlas's colour and the packed blocks'. */
 extern const char *const kEdgeAtlasFragmentShader;
 std::string edge_block_shader(bool indexed);
+/* The picture's own atlas and packed-block shaders, each pixel's alpha times the full-screen mask (VideoEdge's
+ * mask_mode, uniforms u_mask and u_mask_sz); a pixel the mask leaves out is discarded. */
+std::string mask_atlas_shader();
+std::string mask_block_shader(bool indexed);
 
 class VideoLayer : public Layer {
 public:
@@ -169,7 +180,7 @@ public:
      * it), drawn by these effects of the edge shaders above: two quads a
      * kind, over the picture, shown with the atlas or the packed one. True
      * when it changed. A turned layer's edge is drawn unturned. */
-    bool set_edge(const VideoEdge &e, int atlas_effect, int block_effect);
+    bool set_edge(const VideoEdge &e, int atlas_effect, int block_effect, int mask_atlas = 0, int mask_block = 0);
     const VideoEdge &edge() const { return edge_; }
     static const uint32_t kEdgeInset = 2;
 
@@ -313,6 +324,12 @@ private:
     Rect edge_at_;                               /* the rect they were made for */
     void make_edge_quads();
     void drop_edge_quads();
+    /* The full-screen mask: its effects (mask_atlas_shader, mask_block_shader for this layer's kind), whether the
+     * picture's quads are drawn by them now, and the uniforms they take (the rect it is drawn at). */
+    int mask_fx_[2] = {0, 0};
+    bool masked_quads_ = false;
+    bool mask_uniforms(int quad);
+    void set_mask();
     /* parked_: a failed exact write left the atlas unlike any frame; the
      * target holds its flushes until the next whole write. first_: the
      * scene's first write is still to go. source_: drawn by the composite. */

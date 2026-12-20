@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Disse indstillinger kræver en kompatibel Android Auto-patch. Tjek status ovenfor.",
     "Shown by the cluster": "Vises af instrumentpanelet",
     "Waze turns on the HUD": "Waze-sving på HUD",
+    "Full-screen map": "Kort i fuld skærm",
+    "Takes effect at the next start": "Træder i kraft ved næste start",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "CarPlay tegner et større kort til hele instrumentpanelet fra næste start.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Vis Waze' næste sving som BMW's egen HUD-pil, læst fra Waze-kortet på denne skærm."
   }
 }

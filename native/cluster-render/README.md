@@ -9,6 +9,11 @@ that need it, and there is nothing to set up. If something an app draws doesn't
 show, follow that app's instructions; for Maps on cluster, see
 [If the map doesn't show](../../apps/robertn_waze_cluster/README.md#if-the-map-doesnt-show).
 
+This fork adds the full-screen map's mask (PROTOCOL.md "host": `mask_mode`,
+`mask_feather`) from Hyperionism's
+[Cockpit+](https://github.com/Hyperionism/idrive7-cockpit-plus) (GPL-3.0),
+ported to this renderer by eroobeeroo.
+
 ## For developers
 
 The one renderer every app on a BMW iDrive 7 or iDrive 8 head unit (MGU)

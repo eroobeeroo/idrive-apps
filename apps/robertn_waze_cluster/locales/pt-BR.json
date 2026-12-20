@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "Esses ajustes exigem um patch compatível do Android Auto. Confira o status acima.",
     "Shown by the cluster": "Exibido pelo painel de instrumentos",
     "Waze turns on the HUD": "Curvas do Waze no HUD",
+    "Full-screen map": "Mapa em tela cheia",
+    "Takes effect at the next start": "Vale a partir da próxima partida",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "O CarPlay desenha um mapa maior para todo o painel, a partir da próxima partida.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "Mostra a próxima curva do Waze como seta da BMW no HUD, lida do cartão do Waze nesta tela."
   }
 }

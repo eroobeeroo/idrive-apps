@@ -163,6 +163,9 @@
     "These settings need a compatible Android Auto patch. Check the status above.": "호환되는 Android Auto 패치가 필요합니다. 위에서 상태를 확인하세요.",
     "Shown by the cluster": "계기판에서 표시",
     "Waze turns on the HUD": "HUD에 Waze 회전 안내",
+    "Full-screen map": "전체 화면 지도",
+    "Takes effect at the next start": "다음 시동 시 적용됩니다",
+    "CarPlay draws a larger map for the whole cluster, from the next start.": "다음 시동부터 CarPlay가 계기판 전체용 큰 지도를 그립니다.",
     "Show Waze's next turn as BMW's own HUD arrow, read from the Waze card on this screen.": "이 화면의 Waze 카드에서 읽은 다음 회전을 BMW 기본 HUD 화살표로 표시합니다."
   }
 }
