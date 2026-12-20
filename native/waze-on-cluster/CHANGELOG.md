@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.20.0
+
+- **The turn card on the HUD:** the one-line card at the top of the HUD's
+  map, as large as it is or smaller to fit, whenever the cluster's card is
+  on (Turn card set to Top or Below the arrow).
+- **The turn card on the full-screen map:** a map hosted or scaled on the
+  panel showed no card; it now shows at the top centre of the map, at the
+  map's scale.
+
 ## 0.19.0
 
 The full-screen map, off by default (Maps on cluster 0.11.0 turns it on),

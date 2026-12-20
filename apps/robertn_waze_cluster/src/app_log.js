@@ -29,7 +29,7 @@ const PREV = 'app-log.prev.txt';
 const MAX_BYTES = 262144;      /* the file, cut to its last half past this */
 const MEM_MS = 30000;
 const CHARS = 250;             /* per QR code: version 12 at ECC medium, 5 px modules in 410 px: photographable off the screen */
-const TAILS = { current: 8192, previous: 8192, tool: 2048 };
+const TAILS = { head: 2048, current: 8192, previous: 6144, tool: 2048 };
 const PER_IMAGE = 3;           /* codes side by side in one picture, one picture a press */
 /* the SDK's chatter, left out of the codes so the app's and the engine's own
  * lines fit (the file keeps them) */
@@ -47,8 +47,22 @@ function stamp(d) {
 function quietTail(file, bytes) {
     const s = tail(file, bytes * 6);
     if (s == null) return null;
-    const keep = s.split('\n').filter((l) => !NOISE.test(l)).join('\n');
+    /* an info line of the SDK's chatter goes; a warning or error stays, with the stack lines under it */
+    let dropping = false;
+    const keep = s.split('\n').filter((l) => {
+        if (/^ /.test(l)) return !dropping;
+        dropping = / I /.test(l.slice(18, 21)) && NOISE.test(l);
+        return !dropping;
+    }).join('\n');
     return keep.length > bytes ? keep.slice(keep.indexOf('\n', keep.length - bytes) + 1) : keep;
+}
+
+/* the first bytes of file's lines that are not noise (the start: the engine's and the renderer's first lines) */
+function quietHead(file, bytes) {
+    let s;
+    try { s = fs.readFileSync(file, 'utf8').slice(0, bytes * 8); } catch (e) { return null; }
+    const keep = s.split('\n').filter((l) => !(/ I /.test(l.slice(18, 21)) && NOISE.test(l)) && !/BIND OK|OnlineApp::|Initializ|ProvisioningNotifier|EntryPoint/.test(l)).join('\n');
+    return keep.slice(0, bytes);
 }
 
 function tail(file, bytes) {
@@ -116,6 +130,7 @@ class AppLog {
     text(header) {
         const parts = [`== Maps on cluster logs ==\n${header || ''}\n`];
         const add = (title, body) => { if (body) parts.push(`\n== ${title} ==\n${body}`); };
+        add('this run (first lines)', quietHead(this._file, TAILS.head));
         add('this run (last lines)', quietTail(this._file, TAILS.current));
         add('the run before (last lines)', quietTail(this._prev, TAILS.previous));
         TOOL_LOGS.forEach((f) => add(path.basename(f), tail(f, TAILS.tool)));

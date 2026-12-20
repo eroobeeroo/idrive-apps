@@ -246,6 +246,18 @@ class CockpitHost extends EventEmitter {
         }
     }
 
+    /* what the engine's renderer is doing, one line for the logs: its link to cluster-render and the map's hosting */
+    diag() {
+        const r = this._state && this._state.renderer;
+        if (!r) return 'renderer: none';
+        const f = (k) => (r[k] === undefined || r[k] === '' ? '-' : String(r[k]));
+        let locked = '-';
+        try { const m = this._state.computeModel(Date.now()); locked = String(Boolean(m.telemetry && m.telemetry.carLocked)) + ' (PWF ' + (m.telemetry && m.telemetry.carCond) + ')'; } catch (e) { /* none */ }
+        return `renderer: connected ${f('connected')}, ready ${f('ready')}, hostMask ${f('crHostMask')}, canPanel ${typeof r.canUsePanel === 'function' ? r.canUsePanel() : '-'}, ` +
+            `slot ${r.slotStatus ? r.slotStatus.panelSlot : '-'}, mode ${f('userMapMode')} -> ${f('hostModeActive')}, hosting ${f('hostingState')} ${f('hostingReason')}, ` +
+            `into ${f('mapHostedInto')}, map target ${f('mapTargetState')} ${f('mapTargetReason')}, locked ${locked}`;
+    }
+
     /* the engine loaded while wanted, stopped when not */
     _sync() {
         if (!this._runnable()) {

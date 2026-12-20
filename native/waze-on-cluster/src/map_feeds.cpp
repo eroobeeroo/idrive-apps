@@ -39,6 +39,7 @@ void MapFeeds::follow()
         hud_->set_frame_size(frame_w_, frame_h_, hud_part_);
         hud_->set_stream(live_, frozen_, picture_);
         hud_->changed(id_);
+        send_card();
         log_info("hud: on, at most %u frames a second", hud_fps_);
     }
     if (cluster_on != !!cluster_) {
@@ -149,19 +150,29 @@ void MapFeeds::set_maneuver(const Maneuver &m)
 
 void MapFeeds::send_card()
 {
-    if (!cluster_)
-        return;
     /* none to draw, or no map to draw it over: nothing rendered */
-    if (!card_on_ || maneuver_.kind == Maneuver::None || !card_has_map()) {
-        cluster_->set_card(nullptr, 0, 0, 0, 0);
-        return;
+    const bool draw = card_on_ && maneuver_.kind != Maneuver::None && live_ && !frozen_ && picture_ == Picture::Shown;
+    if (cluster_) {
+        if (!draw) {
+            cluster_->set_card(nullptr, 0, 0, 0, 0);
+        } else {
+            /* below the arrow the compact card, clear of the phone's
+             * street name (turn_card.h) */
+            const bool compact = !card_top_;
+            render_turn_card(maneuver_, &card_, compact);
+            cluster_->set_card(&card_, kTurnCardW, compact ? kTurnCardCompactH : kTurnCardH, kTurnCardX,
+                               card_top_ ? kTurnCardTopY : kTurnCardBottomY);
+        }
     }
-    /* below the arrow the compact card, clear of the phone's street name
-     * (turn_card.h) */
-    const bool compact = !card_top_;
-    render_turn_card(maneuver_, &card_, compact);
-    cluster_->set_card(&card_, kTurnCardW, compact ? kTurnCardCompactH : kTurnCardH, kTurnCardX,
-                       card_top_ ? kTurnCardTopY : kTurnCardBottomY);
+    /* the HUD's map: the compact card, one line at its top (card_rect) */
+    if (hud_) {
+        if (!draw) {
+            hud_->set_card(nullptr, 0, 0, 0, 0);
+        } else {
+            render_turn_card(maneuver_, &hud_card_, true);
+            hud_->set_card(&hud_card_, kTurnCardW, kTurnCardCompactH, 0, 0);
+        }
+    }
 }
 
 void MapFeeds::set_guide_hold(bool hold)

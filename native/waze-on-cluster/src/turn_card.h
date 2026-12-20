@@ -38,6 +38,39 @@ const unsigned kTurnCardW = 360, kTurnCardH = 56, kTurnCardCompactH = 34;
  * showed above the card. */
 const int kTurnCardX = 364, kTurnCardBottomY = 418, kTurnCardTopY = 16;
 
+/* Where the card is drawn over a map's quad (mx, my, mw x mh on its
+ * target), the card cw x ch with its place cx, cy in the picture:
+ * - at_size (the picture shown at its size): at cx, cy of it, as it is;
+ * - hud (the HUD's map, whatever its size and place): centred at the top
+ *   of the map, as large as it is or smaller, to 90% of the map's width;
+ * - else (a map hosted or scaled, the full-screen map between the dials):
+ *   centred at the top of the map, kTurnCardTopY below its top edge, both
+ *   at the map's scale against the 1088 wide picture (0.5 to 1.5). */
+inline void card_rect(bool hud, bool at_size, int mx, int my, unsigned mw, unsigned mh, int cx, int cy, unsigned cw,
+                      unsigned ch, int *x, int *y, unsigned *w, unsigned *h)
+{
+    (void)mh;
+    if (at_size && !hud) {
+        *x = mx + cx;
+        *y = my + cy;
+        *w = cw;
+        *h = ch;
+        return;
+    }
+    double s;
+    if (hud) {
+        s = 0.9 * mw / cw;
+        s = s > 1.0 ? 1.0 : s;
+    } else {
+        s = mw / 1088.0;
+        s = s < 0.5 ? 0.5 : s > 1.5 ? 1.5 : s;
+    }
+    *w = (unsigned)(cw * s + 0.5);
+    *h = (unsigned)(ch * s + 0.5);
+    *x = mx + ((int)mw - (int)*w) / 2;
+    *y = my + (hud ? 0 : (int)(kTurnCardTopY * s + 0.5));
+}
+
 struct Maneuver {
     enum Kind {
         None,   /* no manoeuvre: no card */

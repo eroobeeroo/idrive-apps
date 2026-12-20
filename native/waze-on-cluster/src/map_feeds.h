@@ -82,8 +82,8 @@ public:
     void set_guide_hold(bool hold);
     /* The turn card over the cluster's map (turn_card.h): the manoeuvre it
      * shows (kind None: none) and where (top: at the top of the map; else
-     * below the phone's position arrow), or no card at all while !on. Kept
-     * for a cluster feed made later. */
+     * below the phone's position arrow), or no card at all while !on; over
+     * the HUD's map too, compact at its top. Kept for a feed made later. */
     void set_turn_card(bool on, bool top);
     void set_maneuver(const Maneuver &m);
     const Maneuver &maneuver() const { return maneuver_; }
@@ -159,6 +159,7 @@ private:
     bool card_on_ = false, card_top_ = false;
     Maneuver maneuver_;
     std::vector<uint8_t> card_;
+    std::vector<uint8_t> hud_card_;   /* the HUD's (compact) card */
 };
 
 }  // namespace woc

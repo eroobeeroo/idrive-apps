@@ -16,6 +16,7 @@ const { PAGES, POSITIONS, LITERAL, itemName } = require('./cockpit_pages.js');
 
 const ALERTS = { tpms_low: 'Tyre pressure low', tpms_crit: 'Tyre flat', tpms_hot: 'Tyre hot', gbx_warn: 'Gearbox hot',
     gbx_crit: 'Gearbox too hot', soc12: '12 V battery low', v12: '12 V voltage too low' };
+const PREVIEW_IMAGE = 'preview-cluster.png';
 const POSITION_NAMES = { turn_card: 'Turn card', turn_card_text: 'Turn card text', eta_pill: 'Arrival time',
     speed_overlay: 'Digital speed', gear_d: 'Gear', cluster_all: 'Readouts around the dials' };
 
@@ -32,7 +33,7 @@ class CockpitUi {
     names() {
         const out = [];
         PAGES.forEach((p) => {
-            out.push(`${p.name}Title`);
+            out.push(`${p.name}Title`, `${p.name}Preview`);
             p.items.forEach((it) => {
                 const n = itemName(p, it);
                 out.push(n);
@@ -129,6 +130,11 @@ class CockpitUi {
         const h = this._host;
         const t = this._t;
         const app = this._app;
+        /* each page's preview: the cluster and what the overlays are */
+        PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => {
+            app.writeCell(`${p.name}Preview`, 'Description', t('Speed, trip, media, turn card and arrival time on the cluster, from Cockpit+.'), 'Text', 0);
+            app.writeCell(`${p.name}Preview`, 'Illustration', PREVIEW_IMAGE, 'ResourceId', 0);
+        });
         PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => p.items.forEach((it) => {
             const name = itemName(p, it);
             const kind = it[0];

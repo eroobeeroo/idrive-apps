@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Robert Nisipeanu
 #include "map_feed.h"
+#include "turn_card.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -367,13 +368,14 @@ void MapFeed::set_card(const std::vector<uint8_t> *rgba, unsigned w, unsigned h,
 
 void MapFeed::sync_card()
 {
-    /* only over a map shown at its picture's size on a cluster target of
-     * the feed's own (the card's place is in the picture's pixels), and
-     * only while that map is shown and its video live: not before its
-     * first frame, stalled or refused. Otherwise no layer at all. */
+    /* Over a map shown at its picture's size on a cluster target of the
+     * feed's own, at the card's place in the picture's pixels. Over the
+     * HUD's map, or a map scaled or hosted on the panel (the full-screen
+     * map), the card goes by the map's quad instead (card_place). Only
+     * while that map is shown and its video live: not before its first
+     * frame, stalled or refused. Otherwise no layer at all. */
     const bool live = lo_.visible && layer_state_ != "stalled" && layer_state_ != "error" && layer_state_ != "hidden";
-    const bool want = !card_px_.empty() && !card_refused_ && layer_ && live && !hosted() && !scaling_ && !layout() &&
-                      cfg_.target != "hud" && lo_.w == cfg_.video.w && lo_.h == cfg_.video.h;
+    const bool want = !card_px_.empty() && !card_refused_ && layer_ && live && lo_.w && lo_.h;
     if (!want || (card_layer_ && card_lo_.target != lo_.target)) {
         if (card_layer_)
             client_.drop(card_layer_);
@@ -392,15 +394,13 @@ void MapFeed::sync_card()
     lo.contend = false;
     lo.guide_hold = true;
     lo.yield = true;
-    lo.x = lo_.x + card_x_;
-    lo.y = lo_.y + card_y_;
-    lo.w = card_w_;
-    lo.h = card_h_;
+    card_place(&lo);
     if (!card_layer_) {
         cr::ImageOptions io;
         io.w = card_w_;
         io.h = card_h_;
         io.fps = 5;
+        io.bilinear = true;   /* drawn at another size over a scaled map */
         card_layer_ = client_.image(lo, io);
         if (!card_layer_) {
             card_refused_ = true;
@@ -411,10 +411,16 @@ void MapFeed::sync_card()
         log_info("render: turn card on %s, %ux%u at %d,%d", lo.target.c_str(), lo.w, lo.h, lo.x, lo.y);
         return;
     }
-    if (lo.x != card_lo_.x || lo.y != card_lo_.y) {
+    if (lo.x != card_lo_.x || lo.y != card_lo_.y || lo.w != card_lo_.w || lo.h != card_lo_.h) {
         card_lo_ = lo;
         client_.set(card_layer_, lo);
     }
+}
+
+void MapFeed::card_place(cr::LayerOptions *lo) const
+{
+    card_rect(cfg_.target == "hud", !hosted() && !scaling_ && !layout() && lo_.w == cfg_.video.w && lo_.h == cfg_.video.h,
+              lo_.x, lo_.y, lo_.w, lo_.h, card_x_, card_y_, card_w_, card_h_, &lo->x, &lo->y, &lo->w, &lo->h);
 }
 
 void MapFeed::fall_back(const std::string &why)

@@ -1581,6 +1581,10 @@
         "ParentState": {
           "value": 1,
           "type": "UInt"
+        },
+        "Preview": {
+          "value": 521,
+          "type": "UInt"
         }
       },
       "components": {
@@ -1603,6 +1607,10 @@
           ]
         },
         "521": {
+          "type": "preview",
+          "name": "wocCkPreview"
+        },
+        "522": {
           "type": "checkBox",
           "name": "wocCkEnabled",
           "properties": {
@@ -1628,7 +1636,7 @@
             }
           ]
         },
-        "522": {
+        "523": {
           "type": "label",
           "name": "wocCkStatusState",
           "properties": {
@@ -1650,7 +1658,7 @@
             }
           ]
         },
-        "523": {
+        "524": {
           "type": "button",
           "name": "wocCkOpenNav",
           "properties": {
@@ -1672,7 +1680,7 @@
             }
           ]
         },
-        "524": {
+        "525": {
           "type": "button",
           "name": "wocCkOpenPositions",
           "properties": {
@@ -1694,7 +1702,7 @@
             }
           ]
         },
-        "525": {
+        "526": {
           "type": "separator",
           "name": "wocCkHead0Sep",
           "properties": {
@@ -1707,7 +1715,7 @@
             {}
           ]
         },
-        "526": {
+        "527": {
           "type": "label",
           "name": "wocCkHead0",
           "properties": {
@@ -1729,7 +1737,7 @@
             }
           ]
         },
-        "527": {
+        "528": {
           "type": "checkBox",
           "name": "wocCkWidgetMedia",
           "properties": {
@@ -1755,7 +1763,7 @@
             }
           ]
         },
-        "528": {
+        "529": {
           "type": "checkBox",
           "name": "wocCkMediaBackdrop",
           "properties": {
@@ -1781,7 +1789,7 @@
             }
           ]
         },
-        "529": {
+        "530": {
           "type": "checkBox",
           "name": "wocCkMediaShowAlbum",
           "properties": {
@@ -1807,7 +1815,7 @@
             }
           ]
         },
-        "530": {
+        "531": {
           "type": "checkBox",
           "name": "wocCkWidgetTrip",
           "properties": {
@@ -1833,7 +1841,7 @@
             }
           ]
         },
-        "531": {
+        "532": {
           "type": "checkBox",
           "name": "wocCkWidgetTpms",
           "properties": {
@@ -1859,7 +1867,7 @@
             }
           ]
         },
-        "532": {
+        "533": {
           "type": "separator",
           "name": "wocCkHead1Sep",
           "properties": {
@@ -1872,7 +1880,7 @@
             {}
           ]
         },
-        "533": {
+        "534": {
           "type": "label",
           "name": "wocCkHead1",
           "properties": {
@@ -1894,7 +1902,7 @@
             }
           ]
         },
-        "534": {
+        "535": {
           "type": "valueList",
           "name": "wocCkGearDisplay",
           "properties": {
@@ -1904,6 +1912,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -1950,7 +1962,7 @@
             }
           ]
         },
-        "535": {
+        "536": {
           "type": "valueList",
           "name": "wocCkBelowSpeedLine1",
           "properties": {
@@ -1960,6 +1972,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -1996,7 +2012,7 @@
             }
           ]
         },
-        "536": {
+        "537": {
           "type": "valueList",
           "name": "wocCkBelowSpeedLine2",
           "properties": {
@@ -2006,6 +2022,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2042,7 +2062,7 @@
             }
           ]
         },
-        "537": {
+        "538": {
           "type": "valueList",
           "name": "wocCkBelowSpeedPlate",
           "properties": {
@@ -2052,6 +2072,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2118,7 +2142,7 @@
             }
           ]
         },
-        "538": {
+        "539": {
           "type": "valueList",
           "name": "wocCkBrakeIndicator",
           "properties": {
@@ -2128,6 +2152,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2174,7 +2202,7 @@
             }
           ]
         },
-        "539": {
+        "540": {
           "type": "checkBox",
           "name": "wocCkCabinTempDisplay",
           "properties": {
@@ -2200,7 +2228,7 @@
             }
           ]
         },
-        "540": {
+        "541": {
           "type": "valueList",
           "name": "wocCkCornerLeftDisplay",
           "properties": {
@@ -2210,6 +2238,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2256,7 +2288,7 @@
             }
           ]
         },
-        "541": {
+        "542": {
           "type": "valueList",
           "name": "wocCkCornerRightDisplay",
           "properties": {
@@ -2266,6 +2298,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2362,7 +2398,7 @@
             }
           ]
         },
-        "542": {
+        "543": {
           "type": "checkBox",
           "name": "wocCkHvSocGauge",
           "properties": {
@@ -2388,7 +2424,7 @@
             }
           ]
         },
-        "543": {
+        "544": {
           "type": "checkBox",
           "name": "wocCkIceChargeBar",
           "properties": {
@@ -2414,7 +2450,7 @@
             }
           ]
         },
-        "544": {
+        "545": {
           "type": "separator",
           "name": "wocCkHead2Sep",
           "properties": {
@@ -2427,7 +2463,7 @@
             {}
           ]
         },
-        "545": {
+        "546": {
           "type": "label",
           "name": "wocCkHead2",
           "properties": {
@@ -2449,7 +2485,7 @@
             }
           ]
         },
-        "546": {
+        "547": {
           "type": "valueList",
           "name": "wocCkVehicle",
           "properties": {
@@ -2459,6 +2495,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 521,
               "type": "UInt"
             }
           },
@@ -2515,7 +2555,7 @@
             }
           ]
         },
-        "547": {
+        "548": {
           "type": "checkBox",
           "name": "wocCkSmartAlerts",
           "properties": {
@@ -2541,7 +2581,7 @@
             }
           ]
         },
-        "548": {
+        "549": {
           "type": "button",
           "name": "wocCkOpenAlerts",
           "properties": {
@@ -2563,7 +2603,7 @@
             }
           ]
         },
-        "549": {
+        "550": {
           "type": "button",
           "name": "wocCkOpenUnits",
           "properties": {
@@ -2594,10 +2634,14 @@
         "ParentState": {
           "value": 3,
           "type": "UInt"
+        },
+        "Preview": {
+          "value": 552,
+          "type": "UInt"
         }
       },
       "components": {
-        "550": {
+        "551": {
           "type": "title",
           "name": "wocCkNavTitle",
           "properties": {
@@ -2615,7 +2659,24 @@
             }
           ]
         },
-        "551": {
+        "552": {
+          "type": "preview",
+          "name": "wocCkNavPreview"
+        },
+        "553": {
+          "type": "separator",
+          "name": "wocCkNavHead0Sep",
+          "properties": {
+            "Visible": {
+              "value": 1,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "554": {
           "type": "label",
           "name": "wocCkNavHead0",
           "properties": {
@@ -2637,7 +2698,7 @@
             }
           ]
         },
-        "552": {
+        "555": {
           "type": "valueList",
           "name": "wocCkNavNativeMapZoom",
           "properties": {
@@ -2647,6 +2708,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -2723,7 +2788,7 @@
             }
           ]
         },
-        "553": {
+        "556": {
           "type": "valueList",
           "name": "wocCkNavMapBezelFeather",
           "properties": {
@@ -2733,6 +2798,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -2789,7 +2858,7 @@
             }
           ]
         },
-        "554": {
+        "557": {
           "type": "slider",
           "name": "wocCkNavMapBezelFeatherCustomPx",
           "properties": {
@@ -2831,7 +2900,7 @@
             }
           ]
         },
-        "555": {
+        "558": {
           "type": "separator",
           "name": "wocCkNavHead1Sep",
           "properties": {
@@ -2844,7 +2913,7 @@
             {}
           ]
         },
-        "556": {
+        "559": {
           "type": "label",
           "name": "wocCkNavHead1",
           "properties": {
@@ -2866,7 +2935,7 @@
             }
           ]
         },
-        "557": {
+        "560": {
           "type": "checkBox",
           "name": "wocCkNavClusterTurnCard",
           "properties": {
@@ -2892,7 +2961,7 @@
             }
           ]
         },
-        "558": {
+        "561": {
           "type": "valueList",
           "name": "wocCkNavTurnCardTriggerM",
           "properties": {
@@ -2902,6 +2971,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -2968,7 +3041,7 @@
             }
           ]
         },
-        "559": {
+        "562": {
           "type": "valueList",
           "name": "wocCkNavTurnCardAlign",
           "properties": {
@@ -2978,6 +3051,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3024,7 +3101,7 @@
             }
           ]
         },
-        "560": {
+        "563": {
           "type": "valueList",
           "name": "wocCkNavTurnCardScale",
           "properties": {
@@ -3034,6 +3111,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3090,7 +3171,7 @@
             }
           ]
         },
-        "561": {
+        "564": {
           "type": "slider",
           "name": "wocCkNavTurnCardTextOffsetX",
           "properties": {
@@ -3132,7 +3213,7 @@
             }
           ]
         },
-        "562": {
+        "565": {
           "type": "valueList",
           "name": "wocCkNavTurnCardPlate",
           "properties": {
@@ -3142,6 +3223,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3208,7 +3293,7 @@
             }
           ]
         },
-        "563": {
+        "566": {
           "type": "separator",
           "name": "wocCkNavHead2Sep",
           "properties": {
@@ -3221,7 +3306,7 @@
             {}
           ]
         },
-        "564": {
+        "567": {
           "type": "label",
           "name": "wocCkNavHead2",
           "properties": {
@@ -3243,7 +3328,7 @@
             }
           ]
         },
-        "565": {
+        "568": {
           "type": "checkBox",
           "name": "wocCkNavClusterEtaPill",
           "properties": {
@@ -3269,7 +3354,7 @@
             }
           ]
         },
-        "566": {
+        "569": {
           "type": "valueList",
           "name": "wocCkNavEtaPillScale",
           "properties": {
@@ -3279,6 +3364,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3335,7 +3424,7 @@
             }
           ]
         },
-        "567": {
+        "570": {
           "type": "valueList",
           "name": "wocCkNavEtaPillPlate",
           "properties": {
@@ -3345,6 +3434,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3411,7 +3504,7 @@
             }
           ]
         },
-        "568": {
+        "571": {
           "type": "separator",
           "name": "wocCkNavHead3Sep",
           "properties": {
@@ -3424,7 +3517,7 @@
             {}
           ]
         },
-        "569": {
+        "572": {
           "type": "label",
           "name": "wocCkNavHead3",
           "properties": {
@@ -3446,7 +3539,7 @@
             }
           ]
         },
-        "570": {
+        "573": {
           "type": "valueList",
           "name": "wocCkNavClusterSpeedOverlay",
           "properties": {
@@ -3456,6 +3549,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3502,7 +3599,7 @@
             }
           ]
         },
-        "571": {
+        "574": {
           "type": "valueList",
           "name": "wocCkNavSpeedDisplayOffset",
           "properties": {
@@ -3512,6 +3609,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3628,7 +3729,7 @@
             }
           ]
         },
-        "572": {
+        "575": {
           "type": "valueList",
           "name": "wocCkNavSpeedFontStyle",
           "properties": {
@@ -3638,6 +3739,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3674,7 +3779,7 @@
             }
           ]
         },
-        "573": {
+        "576": {
           "type": "valueList",
           "name": "wocCkNavSpeedScale",
           "properties": {
@@ -3684,6 +3789,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3740,7 +3849,7 @@
             }
           ]
         },
-        "574": {
+        "577": {
           "type": "valueList",
           "name": "wocCkNavSpeedPlate",
           "properties": {
@@ -3750,6 +3859,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 552,
               "type": "UInt"
             }
           },
@@ -3825,10 +3938,14 @@
         "ParentState": {
           "value": 3,
           "type": "UInt"
+        },
+        "Preview": {
+          "value": 579,
+          "type": "UInt"
         }
       },
       "components": {
-        "575": {
+        "578": {
           "type": "title",
           "name": "wocCkPosTitle",
           "properties": {
@@ -3846,7 +3963,11 @@
             }
           ]
         },
-        "576": {
+        "579": {
+          "type": "preview",
+          "name": "wocCkPosPreview"
+        },
+        "580": {
           "type": "valueList",
           "name": "wocCkPosPosTarget",
           "properties": {
@@ -3856,6 +3977,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 579,
               "type": "UInt"
             }
           },
@@ -3932,7 +4057,7 @@
             }
           ]
         },
-        "577": {
+        "581": {
           "type": "valueList",
           "name": "wocCkPosPosStep",
           "properties": {
@@ -3942,6 +4067,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 579,
               "type": "UInt"
             }
           },
@@ -3988,7 +4117,7 @@
             }
           ]
         },
-        "578": {
+        "582": {
           "type": "label",
           "name": "wocCkPosStatusPosition",
           "properties": {
@@ -4010,7 +4139,7 @@
             }
           ]
         },
-        "579": {
+        "583": {
           "type": "button",
           "name": "wocCkPosDoLeft",
           "properties": {
@@ -4032,7 +4161,7 @@
             }
           ]
         },
-        "580": {
+        "584": {
           "type": "button",
           "name": "wocCkPosDoRight",
           "properties": {
@@ -4054,7 +4183,7 @@
             }
           ]
         },
-        "581": {
+        "585": {
           "type": "button",
           "name": "wocCkPosDoUp",
           "properties": {
@@ -4076,7 +4205,7 @@
             }
           ]
         },
-        "582": {
+        "586": {
           "type": "button",
           "name": "wocCkPosDoDown",
           "properties": {
@@ -4098,7 +4227,7 @@
             }
           ]
         },
-        "583": {
+        "587": {
           "type": "button",
           "name": "wocCkPosDoResetOne",
           "properties": {
@@ -4120,7 +4249,7 @@
             }
           ]
         },
-        "584": {
+        "588": {
           "type": "button",
           "name": "wocCkPosDoResetAll",
           "properties": {
@@ -4151,10 +4280,14 @@
         "ParentState": {
           "value": 3,
           "type": "UInt"
+        },
+        "Preview": {
+          "value": 590,
+          "type": "UInt"
         }
       },
       "components": {
-        "585": {
+        "589": {
           "type": "title",
           "name": "wocCkUnitsTitle",
           "properties": {
@@ -4172,7 +4305,11 @@
             }
           ]
         },
-        "586": {
+        "590": {
+          "type": "preview",
+          "name": "wocCkUnitsPreview"
+        },
+        "591": {
           "type": "valueList",
           "name": "wocCkUnitsUnitSystem",
           "properties": {
@@ -4182,6 +4319,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 590,
               "type": "UInt"
             }
           },
@@ -4238,7 +4379,7 @@
             }
           ]
         },
-        "587": {
+        "592": {
           "type": "valueList",
           "name": "wocCkUnitsTempUnit",
           "properties": {
@@ -4248,6 +4389,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 590,
               "type": "UInt"
             }
           },
@@ -4294,7 +4439,7 @@
             }
           ]
         },
-        "588": {
+        "593": {
           "type": "valueList",
           "name": "wocCkUnitsFuelEffUnit",
           "properties": {
@@ -4304,6 +4449,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 590,
               "type": "UInt"
             }
           },
@@ -4370,7 +4519,7 @@
             }
           ]
         },
-        "589": {
+        "594": {
           "type": "valueList",
           "name": "wocCkUnitsEvEffUnit",
           "properties": {
@@ -4380,6 +4529,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 590,
               "type": "UInt"
             }
           },
@@ -4436,7 +4589,7 @@
             }
           ]
         },
-        "590": {
+        "595": {
           "type": "valueList",
           "name": "wocCkUnitsPressUnit",
           "properties": {
@@ -4446,6 +4599,10 @@
             },
             "Focusable": {
               "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 590,
               "type": "UInt"
             }
           },
@@ -4492,7 +4649,7 @@
             }
           ]
         },
-        "591": {
+        "596": {
           "type": "separator",
           "name": "wocCkUnitsHead0Sep",
           "properties": {
@@ -4505,7 +4662,7 @@
             {}
           ]
         },
-        "592": {
+        "597": {
           "type": "label",
           "name": "wocCkUnitsHead0",
           "properties": {
@@ -4527,7 +4684,7 @@
             }
           ]
         },
-        "593": {
+        "598": {
           "type": "slider",
           "name": "wocCkUnitsColdOilC",
           "properties": {
@@ -4569,7 +4726,7 @@
             }
           ]
         },
-        "594": {
+        "599": {
           "type": "slider",
           "name": "wocCkUnitsOilWarnC",
           "properties": {
@@ -4611,7 +4768,7 @@
             }
           ]
         },
-        "595": {
+        "600": {
           "type": "slider",
           "name": "wocCkUnitsCoolantWarnC",
           "properties": {
@@ -4653,7 +4810,7 @@
             }
           ]
         },
-        "596": {
+        "601": {
           "type": "slider",
           "name": "wocCkUnitsGearboxWarnC",
           "properties": {
@@ -4704,10 +4861,14 @@
         "ParentState": {
           "value": 3,
           "type": "UInt"
+        },
+        "Preview": {
+          "value": 603,
+          "type": "UInt"
         }
       },
       "components": {
-        "597": {
+        "602": {
           "type": "title",
           "name": "wocCkAlertsTitle",
           "properties": {
@@ -4725,7 +4886,11 @@
             }
           ]
         },
-        "598": {
+        "603": {
+          "type": "preview",
+          "name": "wocCkAlertsPreview"
+        },
+        "604": {
           "type": "label",
           "name": "wocCkAlertsStatusAlert",
           "properties": {
@@ -4747,7 +4912,7 @@
             }
           ]
         },
-        "599": {
+        "605": {
           "type": "button",
           "name": "wocCkAlertsDoTpms_low",
           "properties": {
@@ -4769,7 +4934,7 @@
             }
           ]
         },
-        "600": {
+        "606": {
           "type": "button",
           "name": "wocCkAlertsDoTpms_crit",
           "properties": {
@@ -4791,7 +4956,7 @@
             }
           ]
         },
-        "601": {
+        "607": {
           "type": "button",
           "name": "wocCkAlertsDoTpms_hot",
           "properties": {
@@ -4813,7 +4978,7 @@
             }
           ]
         },
-        "602": {
+        "608": {
           "type": "button",
           "name": "wocCkAlertsDoGbx_warn",
           "properties": {
@@ -4835,7 +5000,7 @@
             }
           ]
         },
-        "603": {
+        "609": {
           "type": "button",
           "name": "wocCkAlertsDoGbx_crit",
           "properties": {
@@ -4857,7 +5022,7 @@
             }
           ]
         },
-        "604": {
+        "610": {
           "type": "button",
           "name": "wocCkAlertsDoSoc12",
           "properties": {
@@ -4879,7 +5044,7 @@
             }
           ]
         },
-        "605": {
+        "611": {
           "type": "button",
           "name": "wocCkAlertsDoV12",
           "properties": {
@@ -4901,7 +5066,7 @@
             }
           ]
         },
-        "606": {
+        "612": {
           "type": "button",
           "name": "wocCkAlertsDoClear",
           "properties": {

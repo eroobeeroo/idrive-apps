@@ -900,6 +900,7 @@ class WazeClusterApp extends OnlineApp {
             const header = [`app ${(this._packageJson || this.packageJson || {}).version}, ${new Date().toISOString()}, pid ${process.pid}, up ${Math.round(process.uptime())} s`,
                 `memory rss ${Math.round(m.rss / 1048576)} MB, heap ${Math.round(m.heapUsed / 1048576)} MB`,
                 c ? `cluster mode ${c.mode()}, overlays ${c.get('enabled') ? 'on' : 'off'}, engine ${c.running() ? 'running' : 'stopped'}${c.held ? ', held after crashes' : ''}` : 'no cluster modes (iDrive 8)',
+                c ? c.diag() : '',
                 `patch: ${JSON.stringify(this._control.patchStatus || null).slice(0, 600)}`].join('\n');
             this._logsQr = { pages: appLog.qrPages(header), index: 0 };
             logger.info(`logs as QR codes: ${this._logsQr.pages.length}`);

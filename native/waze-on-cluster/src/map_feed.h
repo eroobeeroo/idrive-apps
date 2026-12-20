@@ -216,12 +216,14 @@ public:
     /* The turn card (turn_card.h) drawn over the map from now on: w x h of
      * RGBA at x, y of the map's picture; rgba null: none. It has a layer
      * only while the map is shown and its video live (not stalled, before
-     * its first frame or refused), on a cluster target of the feed's own
-     * where the picture is shown at its size (not hosted, not scaled, not
-     * the HUD); that layer never asks for or holds the slot or BMW's turn
-     * box. Pixels that differ from the last card's go as one rectangle. */
+     * its first frame or refused): at x, y where the picture is shown at
+     * its size on a cluster target, else where card_rect puts it over the
+     * map's quad (the HUD's map, a hosted or scaled map); that layer never
+     * asks for or holds the slot or BMW's turn box. Pixels that differ
+     * from the last card's go as one rectangle. */
     void set_card(const std::vector<uint8_t> *rgba, unsigned w, unsigned h, int x, int y);
     /* The card has a layer (for the tests and the status). */
+    const cr::LayerOptions &card_options() const { return card_lo_; }
     bool card_drawn() const { return card_layer_ != 0; }
     const std::string &target() const { return cfg_.target; }
     /* The HUD map's size (FeedConfig::hud_width_pct), applied at once to a
@@ -356,6 +358,8 @@ private:
     /* The card's layer made, moved, shown, hidden or dropped to match the
      * card set and the map's layer. */
     void sync_card();
+    /* the card's quad (card_rect) over the map's */
+    void card_place(cr::LayerOptions *lo) const;
 
     FeedConfig cfg_;
     uint32_t tex_w_, tex_h_;   /* the texture's size: frames of another are a layout's */

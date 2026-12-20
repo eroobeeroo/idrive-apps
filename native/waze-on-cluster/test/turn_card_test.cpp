@@ -346,6 +346,23 @@ static void scripts_test()
 
 int main()
 {
+    {
+        /* where the card goes over a map's quad (card_rect) */
+        int x, y;
+        unsigned w, h;
+        card_rect(false, true, 0, 0, 1088, 480, kTurnCardX, kTurnCardTopY, kTurnCardW, kTurnCardH, &x, &y, &w, &h);
+        ok("card_rect: a map at its size: the card at its place, as it is",
+           x == kTurnCardX && y == kTurnCardTopY && w == kTurnCardW && h == kTurnCardH);
+        card_rect(true, false, 100, 40, 600, 200, 0, 0, kTurnCardW, kTurnCardCompactH, &x, &y, &w, &h);
+        ok("card_rect: the HUD's map: as it is, centred at its top", w == kTurnCardW && h == kTurnCardCompactH &&
+           x == 100 + (600 - (int)kTurnCardW) / 2 && y == 40);
+        card_rect(true, false, 10, 0, 200, 100, 0, 0, kTurnCardW, kTurnCardCompactH, &x, &y, &w, &h);
+        ok("card_rect: a narrow HUD map: smaller, to 90% of its width", w == 180 && x == 10 + 10 && h < kTurnCardCompactH);
+        card_rect(false, false, 144, 76, 1632, 540, kTurnCardX, kTurnCardTopY, kTurnCardW, kTurnCardH, &x, &y, &w, &h);
+        ok("card_rect: the full-screen map: at its scale, centred at its top", w == 540 && h == 84 &&
+           x == 144 + (1632 - 540) / 2 && y == 76 + 24);
+    }
+
     Maneuver::Kind k = Maneuver::None;
     ok("kinds by name", maneuver_kind("left", &k) && k == Maneuver::Left && maneuver_kind("uturn", &k) &&
                             k == Maneuver::UTurn && maneuver_kind("none", &k) && k == Maneuver::None &&

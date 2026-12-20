@@ -8,7 +8,8 @@
  *
  *   node tools/gen_cockpit_pages.js [--check]   (--check: fail if the files differ)
  *
- * Native components only, as the stock pages use them: a checkBox per on/off
+ * Each page has the app's own pages' preview beside its list (picture and
+ * the focused row's description). Native components only, as the stock pages use them: a checkBox per on/off
  * setting, a valueList per choice, a stepped slider per number (its value
  * beside its label), headers between sections, buttons to open the next
  * page or move an overlay.
@@ -34,6 +35,11 @@ function layout(specDefs) {
         const comps = [];
         comps.push([id++, `${page.name}Title`, 'title', null,
             { type: 'title', name: `${page.name}Title`, properties: { Visible: prop(1) }, rows: [{ Text: { value: page.sid, type: 'StringId' } }] }, { 2: 1 }]);
+        /* the preview beside the list, as on the app's own pages: a state of
+         * this widget with no preview opened blank on the car (0.11.0-0.11.2) */
+        const preview = id++;
+        comps.push([preview, `${page.name}Preview`, 'preview', 'LT_PreviewTable_1Graphic_1TextBottom',
+            { type: 'preview', name: `${page.name}Preview` }, {}]);
         let heads = 0;
         page.items.forEach((it) => {
             const name = itemName(page, it);
@@ -51,9 +57,9 @@ function layout(specDefs) {
                         rows: [{ Text: text(it[2]), eParam_RowSelected: { value: false, type: 'Bool' } }] }, { 2: 1, 3: 3 }]);
             } else if (kind === 'list') {
                 comps.push([id++, name, 'valueList', 'LT_ValueList_Regular',
-                    { type: 'valueList', name, properties: { Visible: prop(1), Focusable: prop(3) },
+                    { type: 'valueList', name, properties: { Visible: prop(1), Focusable: prop(3), Preview: prop(preview) },
                         cells: { HeaderText: text(it[2]), SelectedItem: prop(0) },
-                        rows: it[3].map((c) => ({ ItemText: text(c[1]), ItemSelectionText: text(c[1]) })) }, { 2: 1, 3: 3 }]);
+                        rows: it[3].map((c) => ({ ItemText: text(c[1]), ItemSelectionText: text(c[1]) })) }, { 2: 1, 3: 3, 4: preview }]);
             } else if (kind === 'slider') {
                 const d = specDefs[it[1]];
                 const n = Math.max(1, ((d && d.steps) || [0, 1]).length - 1);
@@ -72,7 +78,7 @@ function layout(specDefs) {
                 throw new Error(`${page.key}: unknown item ${kind}`);
             }
         });
-        return { page, container: FIRST_CONTAINER + pi, comps };
+        return { page, container: FIRST_CONTAINER + pi, comps, preview };
     });
 }
 
@@ -93,7 +99,8 @@ function uiDescription(file, pages) {
     const parts = pages.map((pg) => {
         const comps = {};
         pg.comps.forEach(([id, , , , json]) => { comps[String(id)] = json; });
-        const c = { type: 'state', name: pg.page.state, properties: { ParentState: prop(parentOf(pages, pg.page.key)) }, components: comps };
+        const c = { type: 'state', name: pg.page.state, properties: { ParentState: prop(parentOf(pages, pg.page.key)), Preview: prop(pg.preview) },
+            components: comps };
         return `    "${pg.container}": ${JSON.stringify(c, null, 2).replace(/\n/g, '\n    ')}`;
     });
     const out = `${head},\n${parts.join(',\n')}\n  }\n}\n`;
@@ -109,9 +116,13 @@ function applicationXml(file, pages) {
     pages.forEach((pg) => {
         xml.push(`    <container id="${pg.container}" type="state" widget="LT_State_Regular_ContentHidden">`);
         xml.push(`        <property id="9" value="${parentOf(pages, pg.page.key)}"/>`);
-        const [title, ...rest] = pg.comps;
+        xml.push(`        <property id="4" value="${pg.preview}"/>`);
+        const [title, preview, ...rest] = pg.comps;
         xml.push(`        <layoutGroup id="${group++}" name="Titlebar">`);
         xml.push(`            <component id="${title[0]}" type="title">`, '                <property id="2" value="1"/>', '            </component>');
+        xml.push('        </layoutGroup>');
+        xml.push(`        <layoutGroup id="${group++}" name="ContentPreview">`);
+        xml.push(`            <component id="${preview[0]}" type="preview" widget="${preview[3]}"/>`);
         xml.push('        </layoutGroup>');
         xml.push(`        <layoutGroup id="${group++}" name="List">`, '            <property id="3" value="1"/>');
         rest.forEach(([id, , type, widget, , props]) => {

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.11.3
+
+- The Cluster overlays pages opened blank. Each now has the preview panel
+  beside its list, as the app's other pages do (the page layout BMW uses
+  for them expects one), with the cluster picture and a description.
+- The log QR codes keep the head unit's warnings and errors (0.11.2 left
+  some out with its routine messages), the start of the app's run, and
+  what the overlays engine is doing with the full-screen map.
+
 ## 0.11.2
 
 - **Three log QR codes per press**, side by side, so there are fewer
