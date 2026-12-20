@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mappe sul quadro",
     "description": "Mostra la mappa di CarPlay o Android Auto sul quadro strumenti e, se vuoi, sull'HUD. Sulle auto supportate si attiva da sola dopo l'installazione e il riavvio del sistema."
+  },
+  "camera-inspect": {
+    "title": "Ispettore telecamere",
+    "description": "Mostra, in sola lettura, gli ingressi telecamera dell'unità principale (driver, ingresso, formato, dimensioni e quale processo li usa); non scatta mai immagini né cambia impostazioni"
   }
 }

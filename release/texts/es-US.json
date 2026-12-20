@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mapas en el tablero",
     "description": "Muestra el mapa de CarPlay o Android Auto en el tablero de instrumentos y, si lo eliges, en el HUD. En los autos compatibles se activa solo después de instalarlo y reiniciar la unidad principal."
+  },
+  "camera-inspect": {
+    "title": "Inspector de cámaras",
+    "description": "Muestra, solo lectura, las entradas de cámara de la unidad principal (controlador, entrada, formato, tamaño y qué proceso las usa); nunca toma imágenes ni cambia ajustes"
   }
 }

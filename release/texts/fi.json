@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Kartat mittaristossa",
     "description": "Näyttää CarPlayn tai Android Auton kartan mittaristossa ja halutessasi HUD-näytössä. Tuetuissa autoissa se kytkeytyy päälle itsestään asennuksen ja pääyksikön uudelleenkäynnistyksen jälkeen."
+  },
+  "camera-inspect": {
+    "title": "Kameratarkastin",
+    "description": "Näyttää vain luku -tilassa pääyksikön kameratulot (ajuri, tulo, muoto, koko ja mikä prosessi niitä käyttää); ei koskaan ota kuvia eikä muuta asetuksia"
   }
 }

@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mapas no painel",
     "description": "Mostra o mapa do CarPlay ou do Android Auto no painel de instrumentos e, se você quiser, no HUD. Em carros compatíveis, liga sozinho depois de instalar e reiniciar a unidade principal."
+  },
+  "camera-inspect": {
+    "title": "Inspetor de câmeras",
+    "description": "Mostra, somente leitura, as entradas de câmera da central multimídia (driver, entrada, formato, tamanho e qual processo as usa); nunca captura imagens nem altera configurações"
   }
 }

@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Kartor i kombiinstrumentet",
     "description": "Visar CarPlay- eller Android Auto-kartan i kombiinstrumentet och, om du vill, på HUD. På bilar som stöds slås den på av sig själv efter installationen och en omstart av huvudenheten."
+  },
+  "camera-inspect": {
+    "title": "Kamerainspektör",
+    "description": "Visar, skrivskyddat, huvudenhetens kameraingångar (drivrutin, ingång, format, storlek och vilken process som använder dem); tar aldrig bilder och ändrar inga inställningar"
   }
 }

@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mapas no quadrante",
     "description": "Mostra o mapa do CarPlay ou do Android Auto no quadrante e, se quiser, no HUD. Em carros compatíveis, liga-se sozinho depois de o instalar e reiniciar a unidade principal."
+  },
+  "camera-inspect": {
+    "title": "Inspetor de câmaras",
+    "description": "Mostra, só de leitura, as entradas de câmara da unidade principal (driver, entrada, formato, tamanho e que processo as usa); nunca captura imagens nem altera definições"
   }
 }

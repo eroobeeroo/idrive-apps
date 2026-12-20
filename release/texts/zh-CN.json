@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "地图仪表盘显示",
     "description": "在仪表盘上显示 CarPlay 或 Android Auto 地图，也可选择显示在 HUD 上。在支持的车辆上，安装并重启主机后自动开启。"
+  },
+  "camera-inspect": {
+    "title": "摄像头检查器",
+    "description": "以只读方式显示主机的摄像头输入（驱动、输入、格式、尺寸及占用它的进程）；从不拍摄画面，也不更改任何设置"
   }
 }

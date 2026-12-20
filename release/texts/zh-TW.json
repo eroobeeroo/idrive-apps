@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "地圖儀表板顯示",
     "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
+  },
+  "camera-inspect": {
+    "title": "攝影機檢查器",
+    "description": "以唯讀方式顯示主機的攝影機輸入（驅動程式、輸入、格式、尺寸及占用它的程序）；從不拍攝畫面，也不變更任何設定"
   }
 }

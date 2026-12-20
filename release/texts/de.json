@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Karten im Kombiinstrument",
     "description": "Zeigt die CarPlay- oder Android-Auto-Karte im Kombiinstrument und auf Wunsch im HUD. Bei unterstützten Fahrzeugen schaltet sie sich nach der Installation und einem Neustart der Headunit von selbst ein."
+  },
+  "camera-inspect": {
+    "title": "Kamera-Inspektor",
+    "description": "Zeigt schreibgeschützt die Kameraeingänge der Head Unit (Treiber, Eingang, Format, Größe und welcher Prozess sie nutzt); nimmt nie Bilder auf und ändert keine Einstellungen"
   }
 }

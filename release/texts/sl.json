@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Zemljevidi na armaturi",
     "description": "Prikaže zemljevid CarPlay ali Android Auto na armaturi in po želji na HUD. Na podprtih avtomobilih se vklopi sam po namestitvi in ponovnem zagonu enote."
+  },
+  "camera-inspect": {
+    "title": "Pregledovalnik kamer",
+    "description": "Samo za branje prikaže kamerne vhode glavne enote (gonilnik, vhod, obliko, velikost in kateri proces jih uporablja); nikoli ne posname slike in ne spremeni nastavitev"
   }
 }

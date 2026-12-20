@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mapy na přístrojovém štítu",
     "description": "Zobrazí mapu CarPlay nebo Android Auto na přístrojovém štítu a podle volby i na HUD. U podporovaných vozů se zapne sám po instalaci a restartu hlavní jednotky."
+  },
+  "camera-inspect": {
+    "title": "Kontrola kamer",
+    "description": "Jen pro čtení ukáže kamerové vstupy hlavní jednotky (ovladač, vstup, formát, velikost a proces, který je drží); nikdy nepořizuje snímky ani nemění nastavení"
   }
 }

@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Hărți pe bord",
     "description": "Afișează harta CarPlay sau Android Auto pe bord și, dacă alegeți, pe HUD. Pe mașinile compatibile pornește singură după instalare și repornirea unității."
+  },
+  "camera-inspect": {
+    "title": "Inspector camere",
+    "description": "Arată, doar în citire, intrările de cameră ale unității principale (driver, intrare, format, dimensiune și ce proces le folosește); nu face niciodată fotografii și nu schimbă setări"
   }
 }

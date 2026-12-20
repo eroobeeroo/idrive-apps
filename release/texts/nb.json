@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Kart i instrumentpanelet",
     "description": "Viser CarPlay- eller Android Auto-kartet i instrumentpanelet og, om du vil, på HUD. På støttede biler slår det seg på av seg selv etter installering og omstart av hovedenheten."
+  },
+  "camera-inspect": {
+    "title": "Kamerainspektør",
+    "description": "Viser, kun for lesing, hovedenhetens kamerainnganger (driver, inngang, format, størrelse og hvilken prosess som bruker dem); tar aldri bilder og endrer ingen innstillinger"
   }
 }
