@@ -1,0 +1,19 @@
+# Release sign-off from a phone: the owner runs it by hand (Actions > Approve a release > Run workflow).
+name: Approve a release
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to approve
+        default: 1a5bc4664785682b28f9cf3f479cb794f754dd15
+permissions:
+  statuses: write
+jobs:
+  approve:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.sha }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success -f context=release-check/waze-on-cluster -f description="Approved by $GITHUB_ACTOR"
