@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.11.10
+
+- The Cluster overlays rows showed under the main page's CarPlay and
+  Android Auto headings; those headings now hide with the main page's
+  other rows and come back with them.
+
 ## 0.11.9
 
 - **Cluster overlays settings work:** the car never loaded the five new

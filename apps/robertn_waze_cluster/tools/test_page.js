@@ -1147,6 +1147,7 @@ async function main() {
         byName.wocOverlays.emit('action');
         await until('the overlays page rows', () => shownNow('wocCkBack') && shownNow('wocCkEnabled') && !shownNow('wocHeadGeneral') && !shownNow('wocLogs'));
         assert.ok(!shownNow('wocCkNavBack'), 'only the shown page\'s rows');
+        ['wocSepHud', 'wocSepCarPlay', 'wocSepAa'].forEach((n) => assert.strictEqual(byName[n].visible, false, `${n}: the main page's headings hidden too`));
         await sleep(450);
         byName.wocCkOpenNav.emit('action');
         await until('the nav page rows', () => shownNow('wocCkNavBack') && !shownNow('wocCkBack') && !shownNow('wocCkEnabled'));
@@ -1156,6 +1157,7 @@ async function main() {
         await sleep(450);
         byName.wocCkBack.emit('action');
         await until('back on the main page', () => shownNow('wocHeadGeneral') && shownNow('wocLogs') && !shownNow('wocCkBack') && !shownNow('wocCkEnabled'));
+        ['wocSepHud', 'wocSepCarPlay', 'wocSepAa'].forEach((n) => assert.strictEqual(byName[n].visible, true, `${n} back`));
         assert.ok(logs.some((l) => /overlay page: nav/.test(l)));
         await sleep(450);
         cm.emit('action', { row: 0 });

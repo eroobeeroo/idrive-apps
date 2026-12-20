@@ -673,6 +673,8 @@ class WazeClusterApp extends OnlineApp {
         logger.info(`overlay page: ${this._ckPage || 'main'}`);
         /* every row's visibility asked again: the main page's own and the overlay rows */
         MAIN_ROWS.concat(this._cockpitUi.names()).forEach((n) => {
+            /* the main page's section headings (separators) are not bound elsewhere: hidden here too */
+            if (!this._components[n] && this.rhmiApplication) this._components[n] = this.rhmiApplication.getByName(n);
             delete this._written[`visible:${n}`];
             if (this._components[n]) this._setVisibleComp(n, true);
         });
