@@ -45,7 +45,7 @@ class CockpitUi {
     /* page key's component names: title, preview, rows */
     pageNames(key) {
         const p = PAGES.find((x) => x.key === key);
-        return p ? [`${p.name}Title`, `${p.name}Preview`].concat(p.items.map((it) => itemName(p, it))) : [];
+        return p ? [`${p.name}Title`].concat(p.items.map((it) => itemName(p, it))) : [];
     }
 
     states() {
@@ -138,6 +138,7 @@ class CockpitUi {
         const app = this._app;
         /* each page's preview: the cluster and what the overlays are */
         PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => {
+            app.writeCell(`${p.name}Title`, 'Text', t(p.title), 'Text', 0);
             app.writeCell(`${p.name}Preview`, 'Description', t('Speed, trip, media, turn card and arrival time on the cluster, from Cockpit+.'), 'Text', 0);
             app.writeCell(`${p.name}Preview`, 'Illustration', PREVIEW_IMAGE, 'ResourceId', 0);
         });

@@ -1600,8 +1600,8 @@
           "rows": [
             {
               "Text": {
-                "value": "SID_WOC_OVERLAYS",
-                "type": "StringId"
+                "value": "Cluster overlays",
+                "type": "Text"
               }
             }
           ]
@@ -2653,8 +2653,8 @@
           "rows": [
             {
               "Text": {
-                "value": "SID_WOC_CK_NAV",
-                "type": "StringId"
+                "value": "Turn card, arrival time and speed",
+                "type": "Text"
               }
             }
           ]
@@ -3957,8 +3957,8 @@
           "rows": [
             {
               "Text": {
-                "value": "SID_WOC_CK_POS",
-                "type": "StringId"
+                "value": "Move overlays",
+                "type": "Text"
               }
             }
           ]
@@ -4299,8 +4299,8 @@
           "rows": [
             {
               "Text": {
-                "value": "SID_WOC_CK_UNITS",
-                "type": "StringId"
+                "value": "Units and warning temperatures",
+                "type": "Text"
               }
             }
           ]
@@ -4880,8 +4880,8 @@
           "rows": [
             {
               "Text": {
-                "value": "SID_WOC_CK_ALERTS",
-                "type": "StringId"
+                "value": "Try the alerts",
+                "type": "Text"
               }
             }
           ]

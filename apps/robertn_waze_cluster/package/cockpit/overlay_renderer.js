@@ -1845,7 +1845,9 @@ class OverlayRenderer {
             // it; the hosted map waited at "panel is not on screen" when nothing else was drawn there.
             // Added 2026-12 by eroobeeroo (Maps on cluster).
             if (this.hostModeActive !== 'native') {
-                const lAn = this._ensureOrLocal('panel_anchor', { target: 'panel', visible: true, z: 1, x: 0, y: 0, w: 2, h: 2 });
+                // inside the map's rect: cluster-render hosts only over a rect one of the client's layers overlaps
+                const hr = this._fullviewHostRect();
+                const lAn = this._ensureOrLocal('panel_anchor', { target: 'panel', visible: true, z: 1, x: hr.x, y: hr.y, w: 2, h: 2 });
                 if (lAn) {
                     lAn.cv.clear(COL.clear);
                     this._setVisible('panel_anchor', true);

@@ -34,7 +34,7 @@ function layout(specDefs) {
     return PAGES.map((page, pi) => {
         const comps = [];
         comps.push([id++, `${page.name}Title`, 'title', null,
-            { type: 'title', name: `${page.name}Title`, properties: { Visible: prop(1) }, rows: [{ Text: { value: page.sid, type: 'StringId' } }] }, { 2: 1 }]);
+            { type: 'title', name: `${page.name}Title`, properties: { Visible: prop(1) }, rows: [{ Text: { value: page.title, type: 'Text' } }] }, { 2: 1 }]);   /* plain text: the head unit refused the title with SID_WOC_* (INVALID_MODELID, 0.11.6) */
         /* the preview beside the list, as on the app's own pages: a state of
          * this widget with no preview opened blank on the car (0.11.0-0.11.2) */
         const preview = id++;

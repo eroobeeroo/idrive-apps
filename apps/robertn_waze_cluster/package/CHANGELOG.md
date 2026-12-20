@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.11.7
+
+- **Full screen:** the cluster renderer moves the map onto the panel only
+  where the app has something drawn over the map's area (on the car: "no
+  layer of the client is drawn over its rect"). 0.11.6's clear layer sat
+  in the panel's corner, outside it; it now sits inside it.
+- **Cluster overlays pages:** checked one by one on the car, every row was
+  taken but the page titles were refused, and with them each whole batch
+  of updates. The titles named text the head unit doesn't have
+  (SID_WOC_*); they are plain text now, like the rows.
+
 ## 0.11.6
 
 - **Full screen with the overlays off:** the car's logs showed CarPlay
