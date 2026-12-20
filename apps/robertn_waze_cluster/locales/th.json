@@ -299,6 +299,7 @@
     "Codes {0} of {1}: photograph them, then select again for the next.": "Codes {0} of {1}: photograph them, then select again for the next.",
     "Logs as QR codes: {0} of {1}": "ล็อกเป็นคิวอาร์โค้ด: {0} จาก {1}",
     "Logs as QR codes": "ล็อกเป็นคิวอาร์โค้ด",
-    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection."
+    "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.": "Show the app's logs as QR codes on this screen, three per press, to photograph without a phone connection.",
+    "Back": "Back"
   }
 }

@@ -90,4 +90,14 @@ const HINTS = {
     aaStatus: 'These settings need a compatible Android Auto patch. Check the status above.'
 };
 
+/* The overlay pages' rows live on the main page too (tools/gen_cockpit_pages.js): each one the controller can focus
+ * keeps the Cluster overlays preview. */
+(function () {
+    const { PAGES, itemName } = require('./cockpit_pages.js');
+    PAGES.forEach((p) => {
+        MAIN[`${p.name}Back`] = MAIN.wocOverlays;
+        p.items.filter((it) => it[0] !== 'head' && it[0] !== 'status').forEach((it) => { MAIN[itemName(p, it)] = MAIN.wocOverlays; });
+    });
+}());
+
 module.exports = { MAIN, LOGS, HINTS };

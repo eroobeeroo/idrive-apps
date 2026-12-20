@@ -16,7 +16,6 @@ const { PAGES, POSITIONS, LITERAL, itemName } = require('./cockpit_pages.js');
 
 const ALERTS = { tpms_low: 'Tyre pressure low', tpms_crit: 'Tyre flat', tpms_hot: 'Tyre hot', gbx_warn: 'Gearbox hot',
     gbx_crit: 'Gearbox too hot', soc12: '12 V battery low', v12: '12 V voltage too low' };
-const PREVIEW_IMAGE = 'preview-cluster.png';
 const POSITION_NAMES = { turn_card: 'Turn card', turn_card_text: 'Turn card text', eta_pill: 'Arrival time',
     speed_overlay: 'Digital speed', gear_d: 'Gear', cluster_all: 'Readouts around the dials' };
 
@@ -33,19 +32,15 @@ class CockpitUi {
     names() {
         const out = [];
         PAGES.forEach((p) => {
-            out.push(`${p.name}Title`, `${p.name}Preview`);
-            p.items.forEach((it) => {
-                const n = itemName(p, it);
-                out.push(n);
-            });
+            out.push(...this.pageNames(p.key));
         });
         return out;
     }
 
-    /* page key's component names: title, preview, rows */
+    /* page key's rows, its Back row first */
     pageNames(key) {
         const p = PAGES.find((x) => x.key === key);
-        return p ? [`${p.name}Title`].concat(p.items.map((it) => itemName(p, it))) : [];
+        return p ? [`${p.name}Back`].concat(...p.items.map((it, i) => (it[0] === 'head' && i > 0 ? [`${itemName(p, it)}Sep`, itemName(p, it)] : [itemName(p, it)]))) : [];
     }
 
     states() {
@@ -62,6 +57,7 @@ class CockpitUi {
     }
 
     bind() {
+        PAGES.forEach((p) => this._app.press(`${p.name}Back`, () => this._app.showPage(p.key === 'overlays' ? null : 'overlays')));
         const h = this._host;
         PAGES.forEach((p) => p.items.forEach((it) => {
             const name = itemName(p, it);
@@ -90,7 +86,7 @@ class CockpitUi {
                 });
             } else if (kind === 'open') {
                 const target = PAGES.find((x) => x.key === it[1]);
-                this._app.press(name, () => this._app.openState(target.state));
+                this._app.press(name, () => this._app.showPage(target.key));
             } else if (kind === 'action') {
                 this._app.press(name, () => this._action(it[1]));
             }
@@ -137,10 +133,9 @@ class CockpitUi {
         const t = this._t;
         const app = this._app;
         /* each page's preview: the cluster and what the overlays are */
+        /* each page's Back row: where it goes */
         PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => {
-            app.writeCell(`${p.name}Title`, 'Text', t(p.title), 'Text', 0);
-            app.writeCell(`${p.name}Preview`, 'Description', t('Speed, trip, media, turn card and arrival time on the cluster, from Cockpit+.'), 'Text', 0);
-            app.writeCell(`${p.name}Preview`, 'Illustration', PREVIEW_IMAGE, 'ResourceId', 0);
+            app.write(`${p.name}Back`, `‹ ${p.key === 'overlays' ? t('Back') : t(PAGES[0].title)}`);
         });
         PAGES.filter((p) => !shown || shown(p.key)).forEach((p) => p.items.forEach((it) => {
             const name = itemName(p, it);

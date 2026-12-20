@@ -1291,6 +1291,3429 @@
               }
             }
           ]
+        },
+        "101": {
+          "type": "button",
+          "name": "wocCkBack",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "‹ Back",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "102": {
+          "type": "checkBox",
+          "name": "wocCkEnabled",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Show overlays",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "103": {
+          "type": "label",
+          "name": "wocCkStatusState",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "—",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "104": {
+          "type": "button",
+          "name": "wocCkOpenNav",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Turn card, arrival time and speed",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "105": {
+          "type": "button",
+          "name": "wocCkOpenPositions",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Move overlays",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "106": {
+          "type": "separator",
+          "name": "wocCkHead0Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "107": {
+          "type": "label",
+          "name": "wocCkHead0",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Right panel",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "108": {
+          "type": "checkBox",
+          "name": "wocCkWidgetMedia",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Media",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "109": {
+          "type": "checkBox",
+          "name": "wocCkMediaBackdrop",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Album art backdrop",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "110": {
+          "type": "checkBox",
+          "name": "wocCkMediaShowAlbum",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Album name",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "111": {
+          "type": "checkBox",
+          "name": "wocCkWidgetTrip",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Efficiency and trip",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "112": {
+          "type": "checkBox",
+          "name": "wocCkWidgetTpms",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Vehicle health and tyres",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "113": {
+          "type": "separator",
+          "name": "wocCkHead1Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "114": {
+          "type": "label",
+          "name": "wocCkHead1",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Readouts",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "115": {
+          "type": "valueList",
+          "name": "wocCkGearDisplay",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Gear",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Below the speed",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Below the speed",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Next to D",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Next to D",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "116": {
+          "type": "valueList",
+          "name": "wocCkBelowSpeedLine1",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Below the speed, top",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Efficiency or charging power",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Efficiency or charging power",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "117": {
+          "type": "valueList",
+          "name": "wocCkBelowSpeedLine2",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Below the speed, bottom",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Power, revs and boost",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Power, revs and boost",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "118": {
+          "type": "valueList",
+          "name": "wocCkBelowSpeedPlate",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Below the speed, background",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "No background",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "No background",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Light glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Light glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Dark glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Dark glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Outline only",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Outline only",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "119": {
+          "type": "valueList",
+          "name": "wocCkBrakeIndicator",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Friction brake",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Segments and g",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Segments and g",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Segments",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Segments",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "120": {
+          "type": "checkBox",
+          "name": "wocCkCabinTempDisplay",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Cabin temperature",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "121": {
+          "type": "valueList",
+          "name": "wocCkCornerLeftDisplay",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Bottom left",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Oil and coolant",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Oil and coolant",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Oil and gearbox oil",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Oil and gearbox oil",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "122": {
+          "type": "valueList",
+          "name": "wocCkCornerRightDisplay",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Bottom right",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "12 V battery %",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "12 V battery %",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "High-voltage battery temperature",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "High-voltage battery temperature",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Gearbox oil temperature",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Gearbox oil temperature",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "12 V battery voltage",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "12 V battery voltage",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Intake air temperature",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Intake air temperature",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "High-voltage battery %",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "High-voltage battery %",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "123": {
+          "type": "checkBox",
+          "name": "wocCkHvSocGauge",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "High-voltage battery % on the gauge",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "124": {
+          "type": "checkBox",
+          "name": "wocCkIceChargeBar",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Engine charging the battery",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "125": {
+          "type": "separator",
+          "name": "wocCkHead2Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "126": {
+          "type": "label",
+          "name": "wocCkHead2",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Car",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "127": {
+          "type": "valueList",
+          "name": "wocCkVehicle",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Drive",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Electric",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Electric",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Plug-in hybrid",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Plug-in hybrid",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Petrol or diesel",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Petrol or diesel",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "128": {
+          "type": "checkBox",
+          "name": "wocCkSmartAlerts",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Alerts (tyres, 12 V, gearbox)",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "129": {
+          "type": "button",
+          "name": "wocCkOpenAlerts",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Try the alerts",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "130": {
+          "type": "button",
+          "name": "wocCkOpenUnits",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Units and warning temperatures",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "131": {
+          "type": "button",
+          "name": "wocCkNavBack",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "‹ Back",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "132": {
+          "type": "label",
+          "name": "wocCkNavHead0",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Map",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "133": {
+          "type": "valueList",
+          "name": "wocCkNavNativeMapZoom",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Zoom in the map slot",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "1.0×, all of it",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.0×, all of it",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "1.1×",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.1×",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "1.2×",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.2×",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "1.3×",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.3×",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "1.4×",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.4×",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "1.5×, closest",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "1.5×, closest",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "134": {
+          "type": "valueList",
+          "name": "wocCkNavMapBezelFeather",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Edge fade",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Standard",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Standard",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Narrow, more map",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Narrow, more map",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Wide",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Wide",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Custom",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Custom",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "135": {
+          "type": "slider",
+          "name": "wocCkNavMapBezelFeatherCustomPx",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Custom edge fade: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 13,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 13,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "136": {
+          "type": "separator",
+          "name": "wocCkNavHead1Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "137": {
+          "type": "label",
+          "name": "wocCkNavHead1",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Turn card",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "138": {
+          "type": "checkBox",
+          "name": "wocCkNavClusterTurnCard",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Turn card",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "139": {
+          "type": "valueList",
+          "name": "wocCkNavTurnCardTriggerM",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Shown from",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "200 m before the turn",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "200 m before the turn",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "350 m before the turn",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "350 m before the turn",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "500 m before the turn",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "500 m before the turn",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "800 m before the turn",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "800 m before the turn",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Whole route",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Whole route",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "140": {
+          "type": "valueList",
+          "name": "wocCkNavTurnCardAlign",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Text",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Fitted and centred",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Fitted and centred",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Centred",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Centred",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Left",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Left",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "141": {
+          "type": "valueList",
+          "name": "wocCkNavTurnCardScale",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Size",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Compact",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Compact",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Standard",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Standard",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Large",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Extra large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Extra large",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "142": {
+          "type": "slider",
+          "name": "wocCkNavTurnCardTextOffsetX",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Text position: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 6,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 6,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "143": {
+          "type": "valueList",
+          "name": "wocCkNavTurnCardPlate",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Background",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "No background",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "No background",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Light glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Light glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Dark glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Dark glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Outline only",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Outline only",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "144": {
+          "type": "separator",
+          "name": "wocCkNavHead2Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "145": {
+          "type": "label",
+          "name": "wocCkNavHead2",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Arrival time",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "146": {
+          "type": "checkBox",
+          "name": "wocCkNavClusterEtaPill",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Arrival time",
+                "type": "Text"
+              },
+              "eParam_RowSelected": {
+                "value": false,
+                "type": "Bool"
+              }
+            }
+          ]
+        },
+        "147": {
+          "type": "valueList",
+          "name": "wocCkNavEtaPillScale",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Size",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Compact",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Compact",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Standard",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Standard",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Large",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Extra large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Extra large",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "148": {
+          "type": "valueList",
+          "name": "wocCkNavEtaPillPlate",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Background",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "No background",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "No background",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Light glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Light glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Dark glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Dark glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Outline only",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Outline only",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "149": {
+          "type": "separator",
+          "name": "wocCkNavHead3Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "150": {
+          "type": "label",
+          "name": "wocCkNavHead3",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Speed",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "151": {
+          "type": "valueList",
+          "name": "wocCkNavClusterSpeedOverlay",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Digital speed",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "With the full-screen map",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "With the full-screen map",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Always",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Always",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Off",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Off",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "152": {
+          "type": "valueList",
+          "name": "wocCkNavSpeedDisplayOffset",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Speed shown",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "True speed",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "True speed",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "As BMW shows it",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "As BMW shows it",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+1",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+1",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+2",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+2",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+3",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+3",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+4",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+4",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+5",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+5",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "+6",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "+6",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "−1",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "−1",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "−2",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "−2",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "153": {
+          "type": "valueList",
+          "name": "wocCkNavSpeedFontStyle",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Font",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Sport",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Sport",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "BMW",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "BMW",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "154": {
+          "type": "valueList",
+          "name": "wocCkNavSpeedScale",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Size",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Compact",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Compact",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Standard",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Standard",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Large",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Extra large",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Extra large",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "155": {
+          "type": "valueList",
+          "name": "wocCkNavSpeedPlate",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Background",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "No background",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "No background",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Light glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Light glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Frosted glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Dark glass",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Dark glass",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Outline only",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Outline only",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "156": {
+          "type": "button",
+          "name": "wocCkPosBack",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "‹ Back",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "157": {
+          "type": "valueList",
+          "name": "wocCkPosPosTarget",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Overlay",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Turn card",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Turn card",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Turn card text",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Turn card text",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Arrival time",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Arrival time",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Digital speed",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Digital speed",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Gear",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Gear",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Readouts around the dials",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Readouts around the dials",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "158": {
+          "type": "valueList",
+          "name": "wocCkPosPosStep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Step",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Fine",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Fine",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Standard",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Standard",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Fast",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Fast",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "159": {
+          "type": "label",
+          "name": "wocCkPosStatusPosition",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "—",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "160": {
+          "type": "button",
+          "name": "wocCkPosDoLeft",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Left",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "161": {
+          "type": "button",
+          "name": "wocCkPosDoRight",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Right",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "162": {
+          "type": "button",
+          "name": "wocCkPosDoUp",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Up",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "163": {
+          "type": "button",
+          "name": "wocCkPosDoDown",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Down",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "164": {
+          "type": "button",
+          "name": "wocCkPosDoResetOne",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Back to where it was",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "165": {
+          "type": "button",
+          "name": "wocCkPosDoResetAll",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "All back to where they were",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "166": {
+          "type": "button",
+          "name": "wocCkUnitsBack",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "‹ Back",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "167": {
+          "type": "valueList",
+          "name": "wocCkUnitsUnitSystem",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Units",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "As the car",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "As the car",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "US",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "US",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Metric",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Metric",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "UK",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "UK",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "168": {
+          "type": "valueList",
+          "name": "wocCkUnitsTempUnit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Temperature",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "°F",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "°F",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "°C",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "°C",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "169": {
+          "type": "valueList",
+          "name": "wocCkUnitsFuelEffUnit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Fuel consumption",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "mpg (US)",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "mpg (US)",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "mpg (UK)",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "mpg (UK)",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "l/100 km",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "l/100 km",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "km/l",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "km/l",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "170": {
+          "type": "valueList",
+          "name": "wocCkUnitsEvEffUnit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Electric consumption",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "mi/kWh",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "mi/kWh",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "kWh/100 km",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "kWh/100 km",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "Wh/mi",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Wh/mi",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "171": {
+          "type": "valueList",
+          "name": "wocCkUnitsPressUnit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            },
+            "Preview": {
+              "value": 70,
+              "type": "UInt"
+            }
+          },
+          "cells": {
+            "HeaderText": {
+              "value": "Pressure",
+              "type": "Text"
+            },
+            "SelectedItem": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "ItemText": {
+                "value": "Automatic",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "Automatic",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "psi",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "psi",
+                "type": "Text"
+              }
+            },
+            {
+              "ItemText": {
+                "value": "bar",
+                "type": "Text"
+              },
+              "ItemSelectionText": {
+                "value": "bar",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "172": {
+          "type": "separator",
+          "name": "wocCkUnitsHead0Sep",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {}
+          ]
+        },
+        "173": {
+          "type": "label",
+          "name": "wocCkUnitsHead0",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Warning temperatures",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "174": {
+          "type": "slider",
+          "name": "wocCkUnitsColdOilC",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Oil warm from: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 4,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 4,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "175": {
+          "type": "slider",
+          "name": "wocCkUnitsOilWarnC",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Oil too hot from: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 7,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 7,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "176": {
+          "type": "slider",
+          "name": "wocCkUnitsCoolantWarnC",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Coolant too hot from: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 6,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 6,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "177": {
+          "type": "slider",
+          "name": "wocCkUnitsGearboxWarnC",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "TextDescription": {
+                "value": "Gearbox oil too hot from: —",
+                "type": "Text"
+              },
+              "TextDescriptionVisible": {
+                "value": true,
+                "type": "Bool"
+              },
+              "MiddleIndicatorVisible": {
+                "value": false,
+                "type": "Bool"
+              },
+              "MinValue": {
+                "value": 0,
+                "type": "SInt"
+              },
+              "MaxValue": {
+                "value": 5,
+                "type": "SInt"
+              },
+              "NumberOfSteps": {
+                "value": 5,
+                "type": "SInt"
+              }
+            }
+          ]
+        },
+        "178": {
+          "type": "button",
+          "name": "wocCkAlertsBack",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "‹ Back",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "179": {
+          "type": "label",
+          "name": "wocCkAlertsStatusAlert",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 0,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "—",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "180": {
+          "type": "button",
+          "name": "wocCkAlertsDoTpms_low",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Tyre pressure low",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "181": {
+          "type": "button",
+          "name": "wocCkAlertsDoTpms_crit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Tyre flat",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "182": {
+          "type": "button",
+          "name": "wocCkAlertsDoTpms_hot",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Tyre hot",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "183": {
+          "type": "button",
+          "name": "wocCkAlertsDoGbx_warn",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Gearbox hot",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "184": {
+          "type": "button",
+          "name": "wocCkAlertsDoGbx_crit",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Gearbox too hot",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "185": {
+          "type": "button",
+          "name": "wocCkAlertsDoSoc12",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "12 V battery low",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "186": {
+          "type": "button",
+          "name": "wocCkAlertsDoV12",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "12 V voltage too low",
+                "type": "Text"
+              }
+            }
+          ]
+        },
+        "187": {
+          "type": "button",
+          "name": "wocCkAlertsDoClear",
+          "properties": {
+            "Visible": {
+              "value": 0,
+              "type": "UInt"
+            },
+            "Focusable": {
+              "value": 3,
+              "type": "UInt"
+            }
+          },
+          "rows": [
+            {
+              "Text": {
+                "value": "Stop the alert",
+                "type": "Text"
+              }
+            }
+          ]
         }
       }
     },
@@ -1567,3522 +4990,6 @@
             {
               "Text": {
                 "value": "",
-                "type": "Text"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "3": {
-      "type": "state",
-      "name": "ST_OnlineApps_WazeClusterOverlays",
-      "properties": {
-        "ParentState": {
-          "value": 1,
-          "type": "UInt"
-        },
-        "Preview": {
-          "value": 102,
-          "type": "UInt"
-        }
-      },
-      "components": {
-        "101": {
-          "type": "title",
-          "name": "wocCkTitle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Cluster overlays",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "102": {
-          "type": "preview",
-          "name": "wocCkPreview"
-        },
-        "103": {
-          "type": "checkBox",
-          "name": "wocCkEnabled",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Show overlays",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "104": {
-          "type": "label",
-          "name": "wocCkStatusState",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "—",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "105": {
-          "type": "button",
-          "name": "wocCkOpenNav",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Turn card, arrival time and speed",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "106": {
-          "type": "button",
-          "name": "wocCkOpenPositions",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Move overlays",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "107": {
-          "type": "separator",
-          "name": "wocCkHead0Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "108": {
-          "type": "label",
-          "name": "wocCkHead0",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Right panel",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "109": {
-          "type": "checkBox",
-          "name": "wocCkWidgetMedia",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Media",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "110": {
-          "type": "checkBox",
-          "name": "wocCkMediaBackdrop",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Album art backdrop",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "111": {
-          "type": "checkBox",
-          "name": "wocCkMediaShowAlbum",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Album name",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "112": {
-          "type": "checkBox",
-          "name": "wocCkWidgetTrip",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Efficiency and trip",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "113": {
-          "type": "checkBox",
-          "name": "wocCkWidgetTpms",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Vehicle health and tyres",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "114": {
-          "type": "separator",
-          "name": "wocCkHead1Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "115": {
-          "type": "label",
-          "name": "wocCkHead1",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Readouts",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "116": {
-          "type": "valueList",
-          "name": "wocCkGearDisplay",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Gear",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Below the speed",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Below the speed",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Next to D",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Next to D",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "117": {
-          "type": "valueList",
-          "name": "wocCkBelowSpeedLine1",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Below the speed, top",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Efficiency or charging power",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Efficiency or charging power",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "118": {
-          "type": "valueList",
-          "name": "wocCkBelowSpeedLine2",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Below the speed, bottom",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Power, revs and boost",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Power, revs and boost",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "119": {
-          "type": "valueList",
-          "name": "wocCkBelowSpeedPlate",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Below the speed, background",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "No background",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "No background",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Light glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Light glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Dark glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Dark glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Outline only",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Outline only",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "120": {
-          "type": "valueList",
-          "name": "wocCkBrakeIndicator",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Friction brake",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Segments and g",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Segments and g",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Segments",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Segments",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "121": {
-          "type": "checkBox",
-          "name": "wocCkCabinTempDisplay",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Cabin temperature",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "122": {
-          "type": "valueList",
-          "name": "wocCkCornerLeftDisplay",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Bottom left",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Oil and coolant",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Oil and coolant",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Oil and gearbox oil",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Oil and gearbox oil",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "123": {
-          "type": "valueList",
-          "name": "wocCkCornerRightDisplay",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Bottom right",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "12 V battery %",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "12 V battery %",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "High-voltage battery temperature",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "High-voltage battery temperature",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Gearbox oil temperature",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Gearbox oil temperature",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "12 V battery voltage",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "12 V battery voltage",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Intake air temperature",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Intake air temperature",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "High-voltage battery %",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "High-voltage battery %",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "124": {
-          "type": "checkBox",
-          "name": "wocCkHvSocGauge",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "High-voltage battery % on the gauge",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "125": {
-          "type": "checkBox",
-          "name": "wocCkIceChargeBar",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Engine charging the battery",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "126": {
-          "type": "separator",
-          "name": "wocCkHead2Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "127": {
-          "type": "label",
-          "name": "wocCkHead2",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Car",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "128": {
-          "type": "valueList",
-          "name": "wocCkVehicle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 102,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Drive",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Electric",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Electric",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Plug-in hybrid",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Plug-in hybrid",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Petrol or diesel",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Petrol or diesel",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "129": {
-          "type": "checkBox",
-          "name": "wocCkSmartAlerts",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Alerts (tyres, 12 V, gearbox)",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "130": {
-          "type": "button",
-          "name": "wocCkOpenAlerts",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Try the alerts",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "131": {
-          "type": "button",
-          "name": "wocCkOpenUnits",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Units and warning temperatures",
-                "type": "Text"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "4": {
-      "type": "state",
-      "name": "ST_OnlineApps_WazeClusterCkNav",
-      "properties": {
-        "ParentState": {
-          "value": 3,
-          "type": "UInt"
-        },
-        "Preview": {
-          "value": 133,
-          "type": "UInt"
-        }
-      },
-      "components": {
-        "132": {
-          "type": "title",
-          "name": "wocCkNavTitle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Turn card, arrival time and speed",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "133": {
-          "type": "preview",
-          "name": "wocCkNavPreview"
-        },
-        "134": {
-          "type": "separator",
-          "name": "wocCkNavHead0Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "135": {
-          "type": "label",
-          "name": "wocCkNavHead0",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Map",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "136": {
-          "type": "valueList",
-          "name": "wocCkNavNativeMapZoom",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Zoom in the map slot",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "1.0×, all of it",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.0×, all of it",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "1.1×",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.1×",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "1.2×",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.2×",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "1.3×",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.3×",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "1.4×",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.4×",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "1.5×, closest",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "1.5×, closest",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "137": {
-          "type": "valueList",
-          "name": "wocCkNavMapBezelFeather",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Edge fade",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Standard",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Standard",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Narrow, more map",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Narrow, more map",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Wide",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Wide",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Custom",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Custom",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "138": {
-          "type": "slider",
-          "name": "wocCkNavMapBezelFeatherCustomPx",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Custom edge fade: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 13,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 13,
-                "type": "SInt"
-              }
-            }
-          ]
-        },
-        "139": {
-          "type": "separator",
-          "name": "wocCkNavHead1Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "140": {
-          "type": "label",
-          "name": "wocCkNavHead1",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Turn card",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "141": {
-          "type": "checkBox",
-          "name": "wocCkNavClusterTurnCard",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Turn card",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "142": {
-          "type": "valueList",
-          "name": "wocCkNavTurnCardTriggerM",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Shown from",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "200 m before the turn",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "200 m before the turn",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "350 m before the turn",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "350 m before the turn",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "500 m before the turn",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "500 m before the turn",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "800 m before the turn",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "800 m before the turn",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Whole route",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Whole route",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "143": {
-          "type": "valueList",
-          "name": "wocCkNavTurnCardAlign",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Text",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Fitted and centred",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Fitted and centred",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Centred",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Centred",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Left",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Left",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "144": {
-          "type": "valueList",
-          "name": "wocCkNavTurnCardScale",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Size",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Compact",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Compact",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Standard",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Standard",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Large",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Extra large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Extra large",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "145": {
-          "type": "slider",
-          "name": "wocCkNavTurnCardTextOffsetX",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Text position: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 6,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 6,
-                "type": "SInt"
-              }
-            }
-          ]
-        },
-        "146": {
-          "type": "valueList",
-          "name": "wocCkNavTurnCardPlate",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Background",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "No background",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "No background",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Light glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Light glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Dark glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Dark glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Outline only",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Outline only",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "147": {
-          "type": "separator",
-          "name": "wocCkNavHead2Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "148": {
-          "type": "label",
-          "name": "wocCkNavHead2",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Arrival time",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "149": {
-          "type": "checkBox",
-          "name": "wocCkNavClusterEtaPill",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Arrival time",
-                "type": "Text"
-              },
-              "eParam_RowSelected": {
-                "value": false,
-                "type": "Bool"
-              }
-            }
-          ]
-        },
-        "150": {
-          "type": "valueList",
-          "name": "wocCkNavEtaPillScale",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Size",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Compact",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Compact",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Standard",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Standard",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Large",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Extra large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Extra large",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "151": {
-          "type": "valueList",
-          "name": "wocCkNavEtaPillPlate",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Background",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "No background",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "No background",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Light glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Light glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Dark glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Dark glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Outline only",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Outline only",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "152": {
-          "type": "separator",
-          "name": "wocCkNavHead3Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "153": {
-          "type": "label",
-          "name": "wocCkNavHead3",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Speed",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "154": {
-          "type": "valueList",
-          "name": "wocCkNavClusterSpeedOverlay",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Digital speed",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "With the full-screen map",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "With the full-screen map",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Always",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Always",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Off",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Off",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "155": {
-          "type": "valueList",
-          "name": "wocCkNavSpeedDisplayOffset",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Speed shown",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "True speed",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "True speed",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "As BMW shows it",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "As BMW shows it",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+1",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+1",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+2",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+2",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+3",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+3",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+4",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+4",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+5",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+5",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "+6",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "+6",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "−1",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "−1",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "−2",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "−2",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "156": {
-          "type": "valueList",
-          "name": "wocCkNavSpeedFontStyle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Font",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Sport",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Sport",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "BMW",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "BMW",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "157": {
-          "type": "valueList",
-          "name": "wocCkNavSpeedScale",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Size",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Compact",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Compact",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Standard",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Standard",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Large",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Extra large",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Extra large",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "158": {
-          "type": "valueList",
-          "name": "wocCkNavSpeedPlate",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 133,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Background",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "No background",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "No background",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Light glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Light glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Frosted glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Dark glass",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Dark glass",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Outline only",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Outline only",
-                "type": "Text"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "5": {
-      "type": "state",
-      "name": "ST_OnlineApps_WazeClusterCkPos",
-      "properties": {
-        "ParentState": {
-          "value": 3,
-          "type": "UInt"
-        },
-        "Preview": {
-          "value": 160,
-          "type": "UInt"
-        }
-      },
-      "components": {
-        "159": {
-          "type": "title",
-          "name": "wocCkPosTitle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Move overlays",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "160": {
-          "type": "preview",
-          "name": "wocCkPosPreview"
-        },
-        "161": {
-          "type": "valueList",
-          "name": "wocCkPosPosTarget",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 160,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Overlay",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Turn card",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Turn card",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Turn card text",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Turn card text",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Arrival time",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Arrival time",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Digital speed",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Digital speed",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Gear",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Gear",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Readouts around the dials",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Readouts around the dials",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "162": {
-          "type": "valueList",
-          "name": "wocCkPosPosStep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 160,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Step",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Fine",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Fine",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Standard",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Standard",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Fast",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Fast",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "163": {
-          "type": "label",
-          "name": "wocCkPosStatusPosition",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "—",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "164": {
-          "type": "button",
-          "name": "wocCkPosDoLeft",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Left",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "165": {
-          "type": "button",
-          "name": "wocCkPosDoRight",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Right",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "166": {
-          "type": "button",
-          "name": "wocCkPosDoUp",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Up",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "167": {
-          "type": "button",
-          "name": "wocCkPosDoDown",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Down",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "168": {
-          "type": "button",
-          "name": "wocCkPosDoResetOne",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Back to where it was",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "169": {
-          "type": "button",
-          "name": "wocCkPosDoResetAll",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "All back to where they were",
-                "type": "Text"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "6": {
-      "type": "state",
-      "name": "ST_OnlineApps_WazeClusterCkUnits",
-      "properties": {
-        "ParentState": {
-          "value": 3,
-          "type": "UInt"
-        },
-        "Preview": {
-          "value": 171,
-          "type": "UInt"
-        }
-      },
-      "components": {
-        "170": {
-          "type": "title",
-          "name": "wocCkUnitsTitle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Units and warning temperatures",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "171": {
-          "type": "preview",
-          "name": "wocCkUnitsPreview"
-        },
-        "172": {
-          "type": "valueList",
-          "name": "wocCkUnitsUnitSystem",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 171,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Units",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "As the car",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "As the car",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "US",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "US",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Metric",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Metric",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "UK",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "UK",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "173": {
-          "type": "valueList",
-          "name": "wocCkUnitsTempUnit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 171,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Temperature",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "°F",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "°F",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "°C",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "°C",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "174": {
-          "type": "valueList",
-          "name": "wocCkUnitsFuelEffUnit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 171,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Fuel consumption",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "mpg (US)",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "mpg (US)",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "mpg (UK)",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "mpg (UK)",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "l/100 km",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "l/100 km",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "km/l",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "km/l",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "175": {
-          "type": "valueList",
-          "name": "wocCkUnitsEvEffUnit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 171,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Electric consumption",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "mi/kWh",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "mi/kWh",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "kWh/100 km",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "kWh/100 km",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "Wh/mi",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Wh/mi",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "176": {
-          "type": "valueList",
-          "name": "wocCkUnitsPressUnit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            },
-            "Preview": {
-              "value": 171,
-              "type": "UInt"
-            }
-          },
-          "cells": {
-            "HeaderText": {
-              "value": "Pressure",
-              "type": "Text"
-            },
-            "SelectedItem": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "ItemText": {
-                "value": "Automatic",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "Automatic",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "psi",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "psi",
-                "type": "Text"
-              }
-            },
-            {
-              "ItemText": {
-                "value": "bar",
-                "type": "Text"
-              },
-              "ItemSelectionText": {
-                "value": "bar",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "177": {
-          "type": "separator",
-          "name": "wocCkUnitsHead0Sep",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {}
-          ]
-        },
-        "178": {
-          "type": "label",
-          "name": "wocCkUnitsHead0",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Warning temperatures",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "179": {
-          "type": "slider",
-          "name": "wocCkUnitsColdOilC",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Oil warm from: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 4,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 4,
-                "type": "SInt"
-              }
-            }
-          ]
-        },
-        "180": {
-          "type": "slider",
-          "name": "wocCkUnitsOilWarnC",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Oil too hot from: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 7,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 7,
-                "type": "SInt"
-              }
-            }
-          ]
-        },
-        "181": {
-          "type": "slider",
-          "name": "wocCkUnitsCoolantWarnC",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Coolant too hot from: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 6,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 6,
-                "type": "SInt"
-              }
-            }
-          ]
-        },
-        "182": {
-          "type": "slider",
-          "name": "wocCkUnitsGearboxWarnC",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "TextDescription": {
-                "value": "Gearbox oil too hot from: —",
-                "type": "Text"
-              },
-              "TextDescriptionVisible": {
-                "value": true,
-                "type": "Bool"
-              },
-              "MiddleIndicatorVisible": {
-                "value": false,
-                "type": "Bool"
-              },
-              "MinValue": {
-                "value": 0,
-                "type": "SInt"
-              },
-              "MaxValue": {
-                "value": 5,
-                "type": "SInt"
-              },
-              "NumberOfSteps": {
-                "value": 5,
-                "type": "SInt"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "7": {
-      "type": "state",
-      "name": "ST_OnlineApps_WazeClusterCkAlerts",
-      "properties": {
-        "ParentState": {
-          "value": 3,
-          "type": "UInt"
-        },
-        "Preview": {
-          "value": 184,
-          "type": "UInt"
-        }
-      },
-      "components": {
-        "183": {
-          "type": "title",
-          "name": "wocCkAlertsTitle",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Try the alerts",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "184": {
-          "type": "preview",
-          "name": "wocCkAlertsPreview"
-        },
-        "185": {
-          "type": "label",
-          "name": "wocCkAlertsStatusAlert",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 0,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "—",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "186": {
-          "type": "button",
-          "name": "wocCkAlertsDoTpms_low",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Tyre pressure low",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "187": {
-          "type": "button",
-          "name": "wocCkAlertsDoTpms_crit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Tyre flat",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "188": {
-          "type": "button",
-          "name": "wocCkAlertsDoTpms_hot",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Tyre hot",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "189": {
-          "type": "button",
-          "name": "wocCkAlertsDoGbx_warn",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Gearbox hot",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "190": {
-          "type": "button",
-          "name": "wocCkAlertsDoGbx_crit",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Gearbox too hot",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "191": {
-          "type": "button",
-          "name": "wocCkAlertsDoSoc12",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "12 V battery low",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "192": {
-          "type": "button",
-          "name": "wocCkAlertsDoV12",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "12 V voltage too low",
-                "type": "Text"
-              }
-            }
-          ]
-        },
-        "193": {
-          "type": "button",
-          "name": "wocCkAlertsDoClear",
-          "properties": {
-            "Visible": {
-              "value": 1,
-              "type": "UInt"
-            },
-            "Focusable": {
-              "value": 3,
-              "type": "UInt"
-            }
-          },
-          "rows": [
-            {
-              "Text": {
-                "value": "Stop the alert",
                 "type": "Text"
               }
             }

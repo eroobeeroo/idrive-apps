@@ -17,6 +17,7 @@ const { CockpitHost } = require('./cockpit_host.js');
 const { CockpitUi } = require('./cockpit_ui.js');
 const { MODE_CHOICES } = require('./cockpit_pages.js');
 const { AppLog, PER_IMAGE, QR_SIDE } = require('./app_log.js');
+const MAIN_ROWS = require('./main_rows.js');
 /* the logs' codes of one picture, as one key for _showQr, read again by _writeQr */
 const QR_ROW = 'WOC-ROW:';
 
@@ -53,7 +54,6 @@ const CP_SAME_VIEW_OFF_NAME = 'wocCpSameViewOff';
 const CLUSTER_MODE_NAME = 'wocClusterMode';
 const FULLVIEW_NOTE_NAME = 'wocFullviewNote';
 const OVERLAYS_NAME = 'wocOverlays';
-const OVERLAYS_STATE = 'ST_OnlineApps_WazeClusterOverlays';
 const LAYOUTS_PENDING_NAME = 'wocLayoutsPending';
 const AA_STATUS_NAME = 'wocAaStatus';
 const AA_ENABLE_NAME = 'wocAaEnable';
@@ -257,7 +257,7 @@ class WazeClusterApp extends OnlineApp {
                 forget: (k) => { delete app._written[k]; },
                 press: (n, fn) => app._bind(n, () => { fn(); app._render(); }),
                 pressNow: (n, fn) => app._press(n, fn),
-                openState: (st) => Promise.resolve(rhmi.openState(st)).catch((err) => logger.warn(`openState ${st} failed: ${err && err.message}`)),
+                showPage: (key) => app._showCkPage(key),
             } });
             names.push(...this._cockpitUi.names());
         }
@@ -282,22 +282,13 @@ class WazeClusterApp extends OnlineApp {
         });
         if (this._cockpitUi) {
             this._cockpitUi.bind();
-            this._bind(OVERLAYS_NAME, () => Promise.resolve(rhmi.openState(OVERLAYS_STATE))
-                .catch((err) => logger.warn(`openState ${OVERLAYS_STATE} failed: ${err && err.message}`)));
+            this._bind(OVERLAYS_NAME, () => this._showCkPage('overlays'));
             this._components[CLUSTER_MODE_NAME].on('action', (ev) => this._press(CLUSTER_MODE_NAME, () => {
                 delete this._written[`cell:${CLUSTER_MODE_NAME}:SelectedItem`];
                 const choice = MODE_CHOICES[ev && ev.row];
                 if (choice) this._cockpit.setMode(choice[0]);
                 this._render();
             }));
-            this._cockpitUi.states().forEach((st, i) => {
-                const state = rhmi.getByName(st);
-                if (state) state.on('visible', (event) => {
-                    const shown = isTrue(event && event.visible);
-                    if (shown) this._probePage(this._cockpitUi.keys()[i]);
-                    this._pageVisible(`cockpit${i}`, shown);
-                });
-            });
         }
         this._bind(RESTART_NAME, () => this._control.requestRestart());
         this._bind(GUIDE_NAME, () => {
@@ -580,6 +571,8 @@ class WazeClusterApp extends OnlineApp {
     }
 
     _reportVisibilityStatus(visible) {
+        /* left: the main page's own rows when it is opened again */
+        if (!visible && this._ckPage) this._showCkPage(null);
         if (!this._initialized || !this._appStatusService) {
             return;
         }
@@ -672,30 +665,33 @@ class WazeClusterApp extends OnlineApp {
     }
 
     /* Shows or hides a component unless it already holds that state. */
-    /* Once a run, when an overlay page first shows: each of its components on its own (its visibility, then a flush),
-     * logging those the head unit refuses. The HMI answers a whole batch with one INVALID_MODELID, naming none. */
-    async _probePage(key) {
-        this._probed = this._probed || {};
-        if (this._probed[key]) return;
-        this._probed[key] = true;
-        const rhmi = this.rhmiApplication;
-        const bad = [];
-        let good = 0;
-        for (const name of this._cockpitUi.pageNames(key)) {
-            const comp = this._components[name];
-            if (!comp) { bad.push(`${name} (not found)`); continue; }
-            try {
-                await (comp.setVisible ? comp.setVisible(true) : comp.setProperty('Visible', 1, 'UInt'));
-                await rhmi.flush();
-                good += 1;
-            } catch (err) {
-                bad.push(`${name}#${comp.id !== undefined ? comp.id : '?'} (${err && err.message ? String(err.message).slice(-60) : err})`);
-            }
-        }
-        logger.warn(`overlay page ${key}: ${good} components taken, ${bad.length} refused${bad.length ? `: ${bad.join(', ')}` : ''}`);
+    /* The overlay pages live on the main page (tools/gen_cockpit_pages.js): key's rows shown in place of the main
+     * page's own, or (null) the main page's own again. */
+    _showCkPage(key) {
+        if (!this._cockpitUi) return;
+        this._ckPage = key || null;
+        logger.info(`overlay page: ${this._ckPage || 'main'}`);
+        /* every row's visibility asked again: the main page's own and the overlay rows */
+        MAIN_ROWS.concat(this._cockpitUi.names()).forEach((n) => {
+            delete this._written[`visible:${n}`];
+            if (this._components[n]) this._setVisibleComp(n, true);
+        });
+        this._cockpitUi.forgetPages && this._cockpitUi.forgetPages();
+        this._render();
     }
 
     _setVisibleComp(name, visible) {
+        if (this._cockpitUi) {
+            if (!this._ckNames) {
+                this._ckNames = new Set(this._cockpitUi.names());
+                this._mainRows = new Set(MAIN_ROWS);
+            }
+            if (this._ckNames.has(name)) {
+                visible = Boolean(visible && this._ckPage && this._cockpitUi.pageNames(this._ckPage).indexOf(name) >= 0);
+            } else if (this._ckPage && this._mainRows.has(name)) {
+                visible = false;
+            }
+        }
         const key = `visible:${name}`;
         if (this._written[key] !== visible) {
             this._written[key] = visible;
@@ -755,8 +751,7 @@ class WazeClusterApp extends OnlineApp {
             });
             this._writeCell(CLUSTER_MODE_NAME, 'SelectedItem', Math.max(0, MODE_CHOICES.findIndex((m) => m[0] === mode)), 'UInt');
             this._write(OVERLAYS_NAME, t('Cluster overlays'));
-            const keys = this._cockpitUi.keys();
-            this._cockpitUi.render((key) => this._pages[`cockpit${keys.indexOf(key)}`] === true);
+            this._cockpitUi.render((key) => key === this._ckPage);
         }
         if (this._components[CLUSTER_MODE_NAME]) {
             this._setVisibleComp(CLUSTER_MODE_NAME, Boolean(this._cockpitUi));

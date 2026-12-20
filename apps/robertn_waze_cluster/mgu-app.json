@@ -1,10 +1,11 @@
 {
   "schema": 1,
   "id": "robertn_waze_cluster",
-  "version": "0.11.8",
+  "version": "0.11.9",
   "tree": "package",
   "modules": [
     "src/robertn_waze_cluster.js",
+    "src/main_rows.js",
     "src/i18n.js",
     "src/locales.js",
     "src/waze_cluster_control.js",

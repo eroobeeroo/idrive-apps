@@ -249,7 +249,8 @@ async function main() {
     /* application.xml orders the rows; uiDescription holds them by id */
     const shipped = (d) => (d.type === 'valueList' ? `${d.cells.HeaderText.value}: ${d.rows[d.cells.SelectedItem.value].ItemSelectionText.value}`
         : d.type === 'slider' ? d.rows[0].TextDescription.value : d.rows[0].Text.value);
-    const main = xmlIds('1').filter(([, type]) => type !== 'preview' && type !== 'separator').map(([id]) => [id, components[id].type, components[id].name, shipped(components[id])]);
+    /* the overlay pages' rows (from 101, hidden until their page shows) are checked on their own below */
+    const main = xmlIds('1').filter(([id, type]) => type !== 'preview' && type !== 'separator' && Number(id) < 101).map(([id]) => [id, components[id].type, components[id].name, shipped(components[id])]);
     assert.deepStrictEqual(main.map(([id, type, name, text]) => (type === 'title' ? name : `${name} ${text}`)), [
         'wocTitle',
         'wocHeadGeneral General', 'wocShowOn Show on: Cluster', 'wocProfile Own settings for this driver', 'wocProfileStatus ', 'wocClusterMode Cluster mode: Standard map', 'wocFullviewNote ', 'wocOverlays Cluster overlays', 'wocMap Cluster map: Off', 'wocLayoutsPending ', "wocGuide Hide BMW's turn box", 'wocTurnCard Turn card: Off', 'wocTurnCardCp Turn card: Off', 'wocTurnCardShow Show an example', 'wocTurnCardHint ', 'wocLogs Logs',
@@ -299,7 +300,9 @@ async function main() {
     /* every info row reads "Name: Value" */
     assert(main.filter(([, type, name]) => type === 'label' && !/^wocHead|^(wocProfileStatus|wocRestartStatus|wocWifi|wocWifiHint|wocTurnCardHint|wocCpSameViewOff|wocFullviewNote|wocLayoutsPending)$/.test(name))
         .every(([, , , text]) => /^[A-Z][A-Za-z ]+: [A-Z\u2014]/.test(text)), 'info rows as Name: Value');
-    const hidden = Object.values(components).filter((d) => d.properties && d.properties.Visible.value !== 1).map((d) => d.name);
+    const hidden = Object.entries(components).filter(([id, d]) => Number(id) < 101 && d.properties && d.properties.Visible.value !== 1).map(([, d]) => d.name);
+    assert(Object.entries(components).filter(([id]) => Number(id) >= 101).every(([, d]) => d.properties.Visible.value === 0),
+        'the overlay pages\' rows, all hidden until their page shows');
     assert.deepStrictEqual(hidden.sort(), ['wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
         'wocTurnCardCp', 'wocTurnCardHint', 'wocWifi', 'wocWifiHint']);
     assert(/<component id="34" type="button" widget="LT_Button_2Row_1TextDyn">\s*<property id="2" value="0"\/>/.test(XML), 'application.xml: the restart, hidden');
@@ -322,7 +325,7 @@ async function main() {
         assert(xml.includes(`<component id="${slot}" type="preview" widget="LT_PreviewTable_1Graphic_1TextBottom"/>`));
         assert.deepStrictEqual(state.properties.Preview, { value: slot, type: 'UInt' });
     }
-    assert.deepStrictEqual(xmlIds('1').filter(([, type]) => type === 'separator')
+    assert.deepStrictEqual(xmlIds('1').filter(([id, type]) => type === 'separator' && Number(id) < 101)
         .map(([id]) => components[id].name), ['wocSepHud', 'wocSepCarPlay', 'wocSepAa']);
     assert.deepStrictEqual(Object.keys(focus).filter((n) => focus[n] === '3').sort(), Object.keys(MAIN).sort(),
         'every setting the controller can focus has a preview');
@@ -1127,7 +1130,7 @@ async function main() {
 
         assert.deepStrictEqual([...shownOrHidden].filter((n) => !n.startsWith('wocLogsRow')).sort(), ['wocClusterMode', 'wocCpSameViewOff', 'wocFullviewNote', 'wocLayoutsPending', 'wocOverlays', 'wocProfileStatus', 'wocRestart', 'wocRestartStatus',
             'wocTurnCard', 'wocTurnCardCp', 'wocTurnCardHint', 'wocTurnCardShow', 'wocWazeTurns', 'wocWifi', 'wocWifiHint'], 'only the conditional rows are shown and hidden');
-        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocFullview|wocClusterMode|wocOverlays|wocLayoutsPending|wocWazeTurns)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
+        Object.values(components).filter((d) => !/^(wocRestart|wocWifi|wocProfileStatus|wocTurnCard|wocCpSameViewOff|wocFullview|wocClusterMode|wocOverlays|wocLayoutsPending|wocWazeTurns|wocCk)/.test(d.name) && d.type !== 'title' && d.type !== 'preview')
             .forEach((d) => assert.strictEqual(byName[d.name].visible, true, `${d.name} stays on the page`));
         ['wocEnable', 'wocDisable', 'wocAaEnable', 'wocAaDisable', 'wocAaZoom', 'wocAaCard', 'wocGuide', 'wocTurnCard', 'wocShowOn', 'wocProfile', 'wocHudSize',
             'wocHudLeft', 'wocHudCentre', 'wocHudKeep', 'wocCpColours', 'wocCpSameView']
@@ -1136,6 +1139,28 @@ async function main() {
         ['wocStatus', 'wocAaStatus', 'wocAaZoom', 'wocMap', 'wocHud', 'wocHudSize', 'wocHudPos', 'wocRestartStatus']
             .forEach((n) => assert(valueRow.test(byName[n].text), `${n}: "${byName[n].text}" as Name: Value`));
         console.log('ok   only conditional rows change visibility, disabled controls stay in place and status labels include their values');
+
+        /* The overlay pages, on the main page: Cluster overlays shows their rows in place of the main page's own, Back returns */
+        const shownNow = (n) => byName[n].visible === true;
+        cm.emit('action', { row: 1 });   /* full screen: the overlays button shows */
+        await until('the overlays button', () => shownNow('wocOverlays'));
+        byName.wocOverlays.emit('action');
+        await until('the overlays page rows', () => shownNow('wocCkBack') && shownNow('wocCkEnabled') && !shownNow('wocHeadGeneral') && !shownNow('wocLogs'));
+        assert.ok(!shownNow('wocCkNavBack'), 'only the shown page\'s rows');
+        await sleep(450);
+        byName.wocCkOpenNav.emit('action');
+        await until('the nav page rows', () => shownNow('wocCkNavBack') && !shownNow('wocCkBack') && !shownNow('wocCkEnabled'));
+        await sleep(450);
+        byName.wocCkNavBack.emit('action');
+        await until('back on the overlays page', () => shownNow('wocCkBack') && !shownNow('wocCkNavBack'));
+        await sleep(450);
+        byName.wocCkBack.emit('action');
+        await until('back on the main page', () => shownNow('wocHeadGeneral') && shownNow('wocLogs') && !shownNow('wocCkBack') && !shownNow('wocCkEnabled'));
+        assert.ok(logs.some((l) => /overlay page: nav/.test(l)));
+        await sleep(450);
+        cm.emit('action', { row: 0 });
+        await until('standard once more', () => patch.fullview === 0);
+        console.log('ok   the overlay pages on the main page: Cluster overlays and its buttons swap the rows, Back returns');
 
         /* ---- the Logs page ---- */
         const lserver = new FakeLogs(LSOCK);

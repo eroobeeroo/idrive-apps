@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.11.9
+
+- **Cluster overlays settings work:** the car never loaded the five new
+  pages they were on (every update to them was refused), while new rows on
+  the app's first pages work. The overlay settings now live on the main
+  page: Cluster overlays swaps the main page's rows for the overlay rows,
+  each overlay section has a Back row at the top, and leaving the app
+  returns to the main rows.
+
 ## 0.11.8
 
 - **Speed on the full-screen map:** the map covers the cluster's own
