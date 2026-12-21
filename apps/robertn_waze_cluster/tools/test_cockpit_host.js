@@ -64,9 +64,12 @@ function condition(v) {
     assert.strictEqual(host._settings.values.widgetTrip, true, 'overlays on: Cockpit+\'s own defaults');
     host.setMode('centre');
     assert.strictEqual(host.get('mapHostMode'), 'center_panel');
+    assert.strictEqual(host._settings.values.widgetTrip, false, 'the overlays go with the full-screen map only: none in centre mode');
     host.setMode('standard');
-    assert.ok(host.running() && host.wantsFullview() === false, 'the standard map with overlays: still running, no full-screen picture');
-    console.log('ok   overlays on: Cockpit+\'s defaults; centre and standard modes');
+    assert.ok(!host.running() && host.wantsFullview() === false, 'the standard map: nothing runs, overlays on or not');
+    host.setMode('full');
+    assert.ok(host.running() && host._settings.values.widgetTrip === true, 'full screen again: the overlays back');
+    console.log('ok   overlays only with the full-screen map; standard runs nothing');
 
     await sleep(300);
     condition('FAHREN');
@@ -77,6 +80,7 @@ function condition(v) {
     console.log('ok   the engine goes dormant in standby (PWF 3, by name)');
 
     host.set('enabled', false);
+    host.setMode('standard');
     assert.strictEqual(host.running(), false, 'standard and overlays off: stopped');
     const kept = JSON.parse(fs.readFileSync(path.join(dataDir, 'cockpit-settings.json'), 'utf8'));
     assert.ok(kept.turnCardScale === 'large' && kept.enabled === false && kept.mapHostMode === 'native');
@@ -86,7 +90,7 @@ function condition(v) {
 
     /* the crash guard: a run that left the engine's marker counts as a crash; two within 15 min hold the engine off
      * until a setting changes */
-    host.set('enabled', true);
+    host.setMode('full');
     assert.strictEqual(host.running(), true);
     assert.ok(fs.existsSync(path.join(dataDir, 'cockpit-running.json')), 'the marker while the engine runs');
     const crashed1 = new CockpitHost({ log, packageDir: PKG, dataDir, language: () => 'en', load });   /* as if the app died */

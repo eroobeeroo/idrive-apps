@@ -762,7 +762,10 @@ class WazeClusterApp extends OnlineApp {
         }
         if (this._components[CLUSTER_MODE_NAME]) {
             this._setVisibleComp(CLUSTER_MODE_NAME, Boolean(this._cockpitUi));
-            this._setVisibleComp(OVERLAYS_NAME, Boolean(this._cockpitUi));
+            /* the overlays go with the full-screen map only */
+            const full = this._cockpit.mode() === 'full';
+            this._setVisibleComp(OVERLAYS_NAME, Boolean(this._cockpitUi) && full);
+            if (!full && this._ckPage) setImmediate(() => this._showCkPage(null));
         }
         const fullviewNote = this._id8() ? '' : c.fullviewNote();
         this._write(FULLVIEW_NOTE_NAME, fullviewNote);

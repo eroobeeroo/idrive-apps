@@ -153,6 +153,11 @@ class CockpitHost extends EventEmitter {
     }
 
     /* the full-screen picture (patchd's fullview) is wanted for both modes that host the map */
+    /* the overlays drawn: turned on, with the full-screen map */
+    overlaysOn() {
+        return this.get('enabled') === true && this.mode() === 'full';
+    }
+
     wantsFullview() {
         return this.mode() !== 'standard' && !this._off;
     }
@@ -208,7 +213,7 @@ class CockpitHost extends EventEmitter {
     }
 
     wanted() {
-        return Boolean(this._spec) && !this._off && (this.get('enabled') === true || this.mode() !== 'standard');
+        return Boolean(this._spec) && !this._off && this.mode() !== 'standard';
     }
 
     /* the engine wanted and allowed to run (not held after crashes) */
@@ -234,7 +239,8 @@ class CockpitHost extends EventEmitter {
         Object.assign(v, FIXED);
         const lang = String(this._language() || 'en');
         v.uiLanguage = /^zh-(TW|HK|MO)/i.test(lang) ? 'zh-TW' : (/^zh/i.test(lang) ? 'zh-CN' : 'en');
-        if (this.get('enabled') !== true) Object.assign(v, OVERLAYS_OFF);
+        /* the overlays go with the full-screen map only */
+        if (!this.overlaysOn()) Object.assign(v, OVERLAYS_OFF);
         v.enabled = this.wanted();
         return v;
     }

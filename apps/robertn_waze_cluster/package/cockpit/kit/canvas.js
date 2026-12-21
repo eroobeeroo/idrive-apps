@@ -443,21 +443,69 @@ class Canvas {
         return f ? fonts.measureMixed(f, size, s, (opts && opts.spacing) || 0) : 0;
     }
 
-    /** Blit an alpha glyph from the atlas, scaled (bilinear) and tinted. */
+    /** Blit an alpha glyph from the atlas, scaled (bilinear) and tinted. The same pixels as the per-pixel sampler it
+     * replaces, without a closure and its bounds checks per pixel (the cluster overlays' hottest path). */
     _blit(f, gx, gy, gw, gh, dx, dy, scale, c) {
-        const A = f.alpha, AW = f.atlasW;
+        const A = f.alpha, AW = f.atlasW, W = this.w, d = this.d;
         const tw = gw * scale, th = gh * scale;
         const x0 = Math.floor(dx), y0 = Math.floor(dy);
-        for (let py = Math.max(0, y0); py < Math.min(this.h, Math.ceil(dy + th)); py++) {
+        const pyA = Math.max(0, y0), pyB = Math.min(this.h, Math.ceil(dy + th));
+        const pxA = Math.max(0, x0), pxB = Math.min(this.w, Math.ceil(dx + tw));
+        for (let py = pyA; py < pyB; py++) {
             const sy = (py + 0.5 - dy) / scale - 0.5;
-            for (let px = Math.max(0, x0); px < Math.min(this.w, Math.ceil(dx + tw)); px++) {
+            if (scale === 1) {
+                const yy = Math.round(sy);
+                if (yy < 0 || yy >= gh) continue;
+                const row = (gy + yy) * AW + gx;
+                for (let px = pxA; px < pxB; px++) {
+                    const xx = Math.round((px + 0.5 - dx) / scale - 0.5);
+                    if (xx < 0 || xx >= gw) continue;
+                    const v = A[row + xx];
+                    if (v > 0) {
+                    /* _blend, inlined (px, py are on the canvas): the same arithmetic */
+                    const sa = (c[3] / 255) * (v / 255);
+                    if (sa > 0) {
+                        const i = (py * W + px) * 4;
+                        const da = d[i + 3] / 255;
+                        const oa = sa + da * (1 - sa);
+                        if (oa > 0) {
+                            const k = da * (1 - sa);
+                            d[i] = (c[0] * sa + d[i] * k) / oa;
+                            d[i + 1] = (c[1] * sa + d[i + 1] * k) / oa;
+                            d[i + 2] = (c[2] * sa + d[i + 2] * k) / oa;
+                            d[i + 3] = oa * 255;
+                        }
+                    }
+                }
+                }
+                continue;
+            }
+            const iy = Math.floor(sy), fy = sy - iy;
+            const r0 = iy >= 0 && iy < gh, r1 = iy + 1 >= 0 && iy + 1 < gh;
+            const b0 = (gy + iy) * AW + gx, b1 = b0 + AW;
+            if (!r0 && !r1) continue;
+            for (let px = pxA; px < pxB; px++) {
                 const sx = (px + 0.5 - dx) / scale - 0.5;
-                const ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy;
-                const at = (xx, yy) => (xx < 0 || yy < 0 || xx >= gw || yy >= gh) ? 0 : A[(gy + yy) * AW + gx + xx];
-                const v = scale === 1
-                    ? at(Math.round(sx), Math.round(sy))
-                    : at(ix, iy) * (1 - fx) * (1 - fy) + at(ix + 1, iy) * fx * (1 - fy) + at(ix, iy + 1) * (1 - fx) * fy + at(ix + 1, iy + 1) * fx * fy;
-                if (v > 0) this._blend(px, py, c, v / 255);
+                const ix = Math.floor(sx), fx = sx - ix;
+                const c0 = ix >= 0 && ix < gw, c1 = ix + 1 >= 0 && ix + 1 < gw;
+                const v = (r0 && c0 ? A[b0 + ix] : 0) * (1 - fx) * (1 - fy) + (r0 && c1 ? A[b0 + ix + 1] : 0) * fx * (1 - fy) +
+                    (r1 && c0 ? A[b1 + ix] : 0) * (1 - fx) * fy + (r1 && c1 ? A[b1 + ix + 1] : 0) * fx * fy;
+                if (v > 0) {
+                    /* _blend, inlined (px, py are on the canvas): the same arithmetic */
+                    const sa = (c[3] / 255) * (v / 255);
+                    if (sa > 0) {
+                        const i = (py * W + px) * 4;
+                        const da = d[i + 3] / 255;
+                        const oa = sa + da * (1 - sa);
+                        if (oa > 0) {
+                            const k = da * (1 - sa);
+                            d[i] = (c[0] * sa + d[i] * k) / oa;
+                            d[i + 1] = (c[1] * sa + d[i + 1] * k) / oa;
+                            d[i + 2] = (c[2] * sa + d[i + 2] * k) / oa;
+                            d[i + 3] = oa * 255;
+                        }
+                    }
+                }
             }
         }
     }

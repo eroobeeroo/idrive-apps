@@ -719,7 +719,37 @@ function paintEllipticalGlow(cv, cx, cy, rx, ry, rgb, peakAlpha) {
     }
 }
 
+/* The wing backdrop depends only on its arguments and the canvas size: computed once per set of them, then replayed
+ * (it was the overlays' second-hottest path, recomputed on every repaint). It overwrites the pixels it covers. */
+const WING_BACKDROP_CACHE = new Map();
 function paintWingContrastBackdrop(cv, cx, cy, glowRgb, glowAlpha, opts) {
+    const key = [cv.w, cv.h, cx, cy, glowRgb && glowRgb.join(','), glowAlpha, opts ? JSON.stringify(opts) : ''].join('|');
+    let hit = WING_BACKDROP_CACHE.get(key);
+    if (!hit) {
+        const probe = { w: cv.w, h: cv.h, d: new Uint8ClampedArray(cv.w * cv.h * 4) };
+        const written = new Uint8Array(cv.w * cv.h);
+        paintWingContrastBackdropRaw(probe, cx, cy, glowRgb, glowAlpha, opts, written);
+        let n = 0;
+        for (let i = 0; i < written.length; i++) n += written[i];
+        const idx = new Uint32Array(n), px = new Uint8ClampedArray(n * 4);
+        for (let i = 0, k = 0; i < written.length; i++) {
+            if (!written[i]) continue;
+            idx[k] = i * 4;
+            px[k * 4] = probe.d[i * 4]; px[k * 4 + 1] = probe.d[i * 4 + 1]; px[k * 4 + 2] = probe.d[i * 4 + 2]; px[k * 4 + 3] = probe.d[i * 4 + 3];
+            k++;
+        }
+        hit = { idx, px };
+        if (WING_BACKDROP_CACHE.size > 32) WING_BACKDROP_CACHE.clear();
+        WING_BACKDROP_CACHE.set(key, hit);
+    }
+    const d = cv.d, idx = hit.idx, px = hit.px;
+    for (let k = 0; k < idx.length; k++) {
+        const o = idx[k], q = k * 4;
+        d[o] = px[q]; d[o + 1] = px[q + 1]; d[o + 2] = px[q + 2]; d[o + 3] = px[q + 3];
+    }
+}
+
+function paintWingContrastBackdropRaw(cv, cx, cy, glowRgb, glowAlpha, opts, written) {
     const o = opts || {};
     const rx = typeof o.rx === 'number' ? o.rx : 204;
     const ry = typeof o.ry === 'number' ? o.ry : 196;
@@ -758,6 +788,7 @@ function paintWingContrastBackdrop(cv, cx, cy, glowRgb, glowAlpha, opts) {
             const oa = sa + da * (1 - sa);
             if (oa <= 0.004) continue;
             const idx = (rowOff + x) * 4;
+            if (written) written[rowOff + x] = 1;
             d[idx] = Math.round((r0 * sa + 6 * da * (1 - sa)) / oa);
             d[idx + 1] = Math.round((g0 * sa + 11 * da * (1 - sa)) / oa);
             d[idx + 2] = Math.round((b0 * sa + 19 * da * (1 - sa)) / oa);

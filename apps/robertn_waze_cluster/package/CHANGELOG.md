@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.11.13
+
+- **Overlays only with the full-screen map:** Cluster overlays shows only
+  in Full screen between dials, and the overlays draw only there. In the
+  standard map nothing of Cockpit+ runs.
+- **Overlays redraw in about half the time,** pixel for pixel the same:
+  their text drawing and the side panels' backdrop were nearly all of the
+  work, and are done without the waste now. Less load on the head unit,
+  a snappier app.
+
 ## 0.11.12
 
 - **Show on: Off** turns everything off on the cluster: the overlays and
