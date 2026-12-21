@@ -3201,7 +3201,7 @@ class OverlayRenderer {
         const tripVal = (typeof tel.tripDistKm === 'number' && isFinite(tel.tripDistKm) && tel.tripDistKm >= 0)
             ? fmtDist(tel.tripDistKm) : fmtTime(tel.tripMinutes);
         // which of the car's trip computer counters this is (SINCE START, SINCE CHARGE, INDIVIDUAL...), not always "TRIP"
-        const tripLbl = (tel.bcResetLabel && String(tel.bcResetLabel).trim()) ? String(tel.bcResetLabel).trim() : tr('TRIP');
+        const tripLbl = (tel.bcTripLabel && String(tel.bcTripLabel).trim()) ? String(tel.bcTripLabel).trim() : tr('TRIP');
 
         let cols;
         if (isPhev) {

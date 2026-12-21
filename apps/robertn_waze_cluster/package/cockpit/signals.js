@@ -1204,7 +1204,10 @@ function decodeResetLogicData(v, fallbackUnits, opts) {
             }
         }
 
-        const entry = picked ? picked.entry : entries[0].entry;
+        // Distances, average speed and time from the since-start counter (this drive) whatever counter the car shows:
+        // the picked one could be since charge or individual (149 mi on the car, 2026-12). Averages stay the picked one's.
+        const startPick = findByCode(4);
+        const entry = startPick ? startPick.entry : (picked ? picked.entry : entries[0].entry);
         const pAvgFuel = picked ? picked.avgFuelL100 : null;
         const pAvgEv = picked ? picked.avgEvKmPerKwh : null;
         const rawFuel = picked ? picked.rawFuel : undefined;
@@ -1248,6 +1251,7 @@ function decodeResetLogicData(v, fallbackUnits, opts) {
             selectionSource: selSrc,
             avgFuelL100: labelMeta ? pAvgFuel : null,
             avgEvKmPerKwh: labelMeta ? pAvgEv : null,
+            tripLabel: startPick ? 'THIS DRIVE' : (labelMeta ? labelMeta.label : ''),
             edriveDistKm,
             tripDistKm,
             coastingDistKm,
@@ -2720,6 +2724,7 @@ class SignalHub {
             }
             this.live.bcResetOption = dec.resetOption || null;
             this.live.bcResetLabel = dec.resetLabel || '';
+            this.live.bcTripLabel = dec.tripLabel || '';
             this.live.rlAvgFuelL100 = dec.avgFuelL100 !== null ? dec.avgFuelL100 : undefined;
             this.live.rlAvgEvKmPerKwh = dec.avgEvKmPerKwh !== null ? dec.avgEvKmPerKwh : undefined;
             if (dec.edriveDistKm !== null) this.live.bcEdriveKm = dec.edriveDistKm;
@@ -3753,6 +3758,7 @@ class SignalHub {
             avgEvKmPerKwh: l.rlAvgEvKmPerKwh !== undefined ? l.rlAvgEvKmPerKwh : (l.bcEvKmPerKwh !== undefined ? l.bcEvKmPerKwh : null),
             bcResetOption: l.bcResetOption || null,
             bcResetLabel: l.bcResetLabel || '',
+            bcTripLabel: l.bcTripLabel || '',
             bcEdriveKm: l.bcEdriveKm !== undefined ? l.bcEdriveKm : null,
             bcTripDistKm: l.bcTripDistKm !== undefined ? l.bcTripDistKm : null,
             bcCoastingKm: l.bcCoastingKm !== undefined ? l.bcCoastingKm : null,

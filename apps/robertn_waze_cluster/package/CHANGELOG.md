@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.11.12
+
+- **Show on: Off** turns everything off on the cluster: the overlays and
+  the full-screen map too, not only the map. On again brings them back as
+  they were.
+- **Trip column:** distance, electric distance, average speed and time are
+  this drive's (the trip computer's since-start counter), labelled THIS
+  DRIVE, whatever counter the car itself shows.
+
 ## 0.11.11
 
 - **Quicker efficiency meter:** its bar and number follow the car within

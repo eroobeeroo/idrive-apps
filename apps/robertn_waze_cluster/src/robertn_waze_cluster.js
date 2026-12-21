@@ -130,7 +130,11 @@ class WazeClusterApp extends OnlineApp {
         this._sawForeground = false;
         this._shutdownPromise = null;
         this._control = new WazeClusterControl({ log: logger });
-        this._control.on('change', () => this._render());
+        this._control.on('change', () => {
+            /* Show on: Off stops the overlays and the full-screen map too */
+            if (this._cockpit) this._cockpit.setOff(this._control.shownOn() === 'off');
+            this._render();
+        });
         this._logs = new LogsControl({ log: logger });
         this._logs.on('change', () => this._renderLogs());
         /* the map settings per driver profile, page shown or not */
@@ -179,6 +183,7 @@ class WazeClusterApp extends OnlineApp {
         try { packageDir = path.join(up, JSON.parse(fs.readFileSync(path.join(up, 'mgu-app.json'), 'utf8')).tree); } catch (e) { /* installed */ }
         this._cockpit = new CockpitHost({ log: logger, packageDir, dataDir,
             language: () => (i18n.language() || 'en') });
+        this._cockpit.setOff(this._control.shownOn() === 'off');
         this._cockpit.on('change', () => {
             this._control.wantFullview(this._cockpit.wantsFullview());
             /* the engine running with the page hidden: ACTIVE again (_reportVisibilityStatus) */

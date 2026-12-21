@@ -154,7 +154,18 @@ class CockpitHost extends EventEmitter {
 
     /* the full-screen picture (patchd's fullview) is wanted for both modes that host the map */
     wantsFullview() {
-        return this.mode() !== 'standard';
+        return this.mode() !== 'standard' && !this._off;
+    }
+
+    /* Show on: Off: nothing on the cluster at all, the overlays and the full-screen map included (the engine
+     * stopped); back as set when it is on again */
+    setOff(off) {
+        off = Boolean(off);
+        if (off === Boolean(this._off)) return;
+        this._off = off;
+        this._log.info(`cockpit: ${off ? 'off with the map (Show on: Off)' : 'on again with the map'}`);
+        this._sync();
+        this.emit('change');
     }
 
     /* Cockpit+'s position studio: the chosen overlay moved by its step (2, 10 or 30 px) within its range */
@@ -197,7 +208,7 @@ class CockpitHost extends EventEmitter {
     }
 
     wanted() {
-        return Boolean(this._spec) && (this.get('enabled') === true || this.mode() !== 'standard');
+        return Boolean(this._spec) && !this._off && (this.get('enabled') === true || this.mode() !== 'standard');
     }
 
     /* the engine wanted and allowed to run (not held after crashes) */

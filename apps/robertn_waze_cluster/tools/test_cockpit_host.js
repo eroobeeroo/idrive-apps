@@ -54,6 +54,12 @@ function condition(v) {
         v.widgetTrip === false && v.clusterSpeedOverlay === 'auto' && v.turnCardScale === 'large', 'fixed: cluster only, no demo; overlays off but the speed over the full-screen map');
     console.log('ok   full screen: the engine runs, on the cluster only, no demo data, every overlay off until they are turned on');
 
+    host.setOff(true);
+    assert.ok(!host.running() && host.wantsFullview() === false, 'Show on: Off: the engine stopped, no full-screen picture');
+    host.setOff(false);
+    assert.ok(host.running() && host.wantsFullview() === true, 'on again: back as set');
+    console.log('ok   Show on: Off stops the overlays and the full-screen map; on again brings them back');
+
     host.set('enabled', true);
     assert.strictEqual(host._settings.values.widgetTrip, true, 'overlays on: Cockpit+\'s own defaults');
     host.setMode('centre');
