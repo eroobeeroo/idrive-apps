@@ -656,6 +656,14 @@ static void hosting()
     (void)removed;
 }
 
+static const crs::Layer *card_layer(Rig *r)
+{
+    for (const crs::Layer *l : r->svc->compositor().layers())
+        if (std::string(l->kind()) == "image")
+            return l;
+    return nullptr;
+}
+
 /* A theme drawing the panel with layers only hosting the map, no scene
  * (cluster-render PROTOCOL.md "Hosting from layers"): the map moves into the
  * panel at the host's rect, with the host's part, its own slot released,
@@ -710,6 +718,27 @@ static void layers_hosting()
     theme->set(frame_ref, frame);
     r.pump(2500, &f);
     ok("layer host: shown again: hosted again", r.st().target == "panel" && r.st().hosted);
+
+    /* The turn card over the hosted map: on the panel, in the overlay class (the host stacks the map, so a card in the
+     * map's own class went under it on the car), at the host's rect's scale, below the panel's top edge */
+    {
+        Maneuver m;
+        m.kind = Maneuver::Left;
+        m.distance = "200 m";
+        std::vector<uint8_t> card;
+        render_turn_card(m, &card);
+        r.feed->set_card(&card, kTurnCardW, kTurnCardH, kTurnCardX, kTurnCardTopY);
+        r.pump(800, &f);
+        const crs::Layer *c = card_layer(&r);
+        crs::FakeGraph *pg = r.gpu.graph("panel");
+        const std::vector<int> top = pg ? pg->visible() : std::vector<int>();
+        ok("layer host: the turn card on the panel over the hosted map, in the overlay class, below the top edge",
+           c && c->params.visible && c->params.klass == crs::Klass::Overlay && c->params.rect.y >= kHostedCardMinY &&
+               c->params.rect.x == 700 + (560 - (int)c->params.rect.w) / 2 && !top.empty() &&
+               pg->shown.quads.at(top.back()).r.w == c->params.rect.w);
+        r.feed->set_card(nullptr, 0, 0, 0, 0);
+        r.pump(300, &f);
+    }
 
     /* The theme on a page without the map: shown 0. Without hide, the map
      * on its own target, under the panel; with hide, hidden: no layer at
@@ -1919,13 +1948,6 @@ static void unseen_map()
 }
 
 /* The image layer of the turn card, if the renderer has one. */
-static const crs::Layer *card_layer(Rig *r)
-{
-    for (const crs::Layer *l : r->svc->compositor().layers())
-        if (std::string(l->kind()) == "image")
-            return l;
-    return nullptr;
-}
 
 /* The turn card (MapFeed::set_card): an image layer over the map at its
  * place in the picture, which never asks for the slot, holds it or holds

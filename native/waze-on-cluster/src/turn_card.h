@@ -38,6 +38,11 @@ const unsigned kTurnCardW = 360, kTurnCardH = 56, kTurnCardCompactH = 34;
  * showed above the card. */
 const int kTurnCardX = 364, kTurnCardBottomY = 418, kTurnCardTopY = 16;
 
+/* Over a map hosted on the panel (the full-screen map): the card's z in the overlay class, and its top no higher than
+ * this on the panel, clear of the cluster's top housing (the clock pod covers the panel's top centre, iDrive 7) */
+constexpr int kHostedCardZ = 40;
+constexpr int kHostedCardMinY = 120;
+
 /* Where the card is drawn over a map's quad (mx, my, mw x mh on its
  * target), the card cw x ch with its place cx, cy in the picture:
  * - at_size (the picture shown at its size): at cx, cy of it, as it is;

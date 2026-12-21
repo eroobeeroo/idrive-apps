@@ -376,7 +376,8 @@ void MapFeed::sync_card()
      * frame, stalled or refused. Otherwise no layer at all. */
     const bool live = lo_.visible && layer_state_ != "stalled" && layer_state_ != "error" && layer_state_ != "hidden";
     const bool want = !card_px_.empty() && !card_refused_ && layer_ && live && lo_.w && lo_.h;
-    if (!want || (card_layer_ && card_lo_.target != lo_.target)) {
+    const std::string klass = hosted() ? "overlay" : lo_.klass;
+    if (!want || (card_layer_ && (card_lo_.target != lo_.target || card_lo_.klass != klass))) {
         if (card_layer_)
             client_.drop(card_layer_);
         card_layer_ = 0;
@@ -389,8 +390,10 @@ void MapFeed::sync_card()
      * a target's layers). */
     cr::LayerOptions lo;
     lo.target = lo_.target;
-    lo.klass = lo_.klass;
-    lo.z = lo_.z + 1;
+    /* Over a hosted map (the full-screen map on the panel) the host's layers stack the picture (cluster-render
+     * PROTOCOL.md, "Stacking"), so the card goes in the overlay class to stay over it (on the car it was under). */
+    lo.klass = klass;
+    lo.z = hosted() ? kHostedCardZ : lo_.z + 1;
     lo.contend = false;
     lo.guide_hold = true;
     lo.yield = true;
@@ -419,6 +422,13 @@ void MapFeed::sync_card()
 
 void MapFeed::card_place(cr::LayerOptions *lo) const
 {
+    if (hosted() && host_.w && host_.h) {
+        /* the map as it is seen: the host's rect on its target, the card below the panel's top edge */
+        card_rect(false, false, host_.x, host_.y, host_.w, host_.h, card_x_, card_y_, card_w_, card_h_, &lo->x, &lo->y, &lo->w, &lo->h);
+        if (lo->y < kHostedCardMinY)
+            lo->y = kHostedCardMinY;
+        return;
+    }
     card_rect(cfg_.target == "hud", !hosted() && !scaling_ && !layout() && lo_.w == cfg_.video.w && lo_.h == cfg_.video.h,
               lo_.x, lo_.y, lo_.w, lo_.h, card_x_, card_y_, card_w_, card_h_, &lo->x, &lo->y, &lo->w, &lo->h);
 }
