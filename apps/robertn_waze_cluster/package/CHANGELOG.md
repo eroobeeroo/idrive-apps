@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.11
+
+- **Quicker efficiency meter:** its bar and number follow the car within
+  about half a second (the number changed only every 0.6 s before).
+- **Trip column:** it names which of the car's trip computer counters it
+  shows (SINCE START, SINCE CHARGE, INDIVIDUAL...) instead of always TRIP.
+
 ## 0.11.10
 
 - The Cluster overlays rows showed under the main page's CarPlay and

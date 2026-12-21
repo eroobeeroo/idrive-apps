@@ -2923,11 +2923,12 @@ class OverlayRenderer {
             st.numEvKmKwh = rawEv;
             st.numAtMs = now;
         } else {
-            // Responsive 250ms curved bar with light EMA (alpha=0.38)
-            st.barFuelL100 = rawFuel !== null ? (st.barFuelL100 !== null ? (st.barFuelL100 * 0.62 + rawFuel * 0.38) : rawFuel) : null;
-            st.barEvKmKwh = rawEv !== null ? (st.barEvKmKwh !== null ? (st.barEvKmKwh * 0.62 + rawEv * 0.38) : rawEv) : null;
-            // Calm 600ms numeric readout sampled from smoothed bar value
-            if ((now - st.numAtMs) >= 600) {
+            // Responsive curved bar with a light EMA (alpha 0.65, each 250 ms tick); quicker than the stock 0.38
+            // (Maps on cluster, 2026-12: the meter lagged the car's own)
+            st.barFuelL100 = rawFuel !== null ? (st.barFuelL100 !== null ? (st.barFuelL100 * 0.35 + rawFuel * 0.65) : rawFuel) : null;
+            st.barEvKmKwh = rawEv !== null ? (st.barEvKmKwh !== null ? (st.barEvKmKwh * 0.35 + rawEv * 0.65) : rawEv) : null;
+            // Numeric readout from the smoothed bar value, every tick (was every 600 ms)
+            if ((now - st.numAtMs) >= 240) {
                 st.numFuelL100 = st.barFuelL100;
                 st.numEvKmKwh = st.barEvKmKwh;
                 st.numAtMs = now;
@@ -3199,6 +3200,8 @@ class OverlayRenderer {
         const hasCoast = Boolean(typeof tel.bcCoastingKm === 'number' && isFinite(tel.bcCoastingKm) && tel.bcCoastingKm >= 0);
         const tripVal = (typeof tel.tripDistKm === 'number' && isFinite(tel.tripDistKm) && tel.tripDistKm >= 0)
             ? fmtDist(tel.tripDistKm) : fmtTime(tel.tripMinutes);
+        // which of the car's trip computer counters this is (SINCE START, SINCE CHARGE, INDIVIDUAL...), not always "TRIP"
+        const tripLbl = (tel.bcResetLabel && String(tel.bcResetLabel).trim()) ? String(tel.bcResetLabel).trim() : tr('TRIP');
 
         let cols;
         if (isPhev) {
@@ -3207,7 +3210,7 @@ class OverlayRenderer {
                 hasCoast
                     ? { lbl: tr('COAST'), val: fmtDist(tel.bcCoastingKm), col: COL.white }
                     : { lbl: tr('AVG SPD'), val: avgSpdStr, col: COL.white },
-                { lbl: tr('TRIP'), val: tripVal, col: COL.white },
+                { lbl: tripLbl, val: tripVal, col: COL.white },
             ];
         } else if (isBev) {
             const evRStr = (typeof tel.erangeKm === 'number' && isFinite(tel.erangeKm))
@@ -3217,7 +3220,7 @@ class OverlayRenderer {
                     ? { lbl: tr('COAST'), val: fmtDist(tel.bcCoastingKm), col: COL.cyan }
                     : { lbl: tr('EV RANGE'), val: evRStr, col: COL.cyan },
                 { lbl: tr('AVG SPD'), val: avgSpdStr, col: COL.white },
-                { lbl: tr('TRIP'), val: tripVal, col: COL.white },
+                { lbl: tripLbl, val: tripVal, col: COL.white },
             ];
         } else {
             cols = [
@@ -3225,7 +3228,7 @@ class OverlayRenderer {
                     ? { lbl: tr('COAST'), val: fmtDist(tel.bcCoastingKm), col: COL.white }
                     : { lbl: tr('TIME'), val: fmtTime(tel.tripMinutes), col: COL.white },
                 { lbl: tr('AVG SPD'), val: avgSpdStr, col: COL.white },
-                { lbl: tr('TRIP'), val: tripVal, col: COL.white },
+                { lbl: tripLbl, val: tripVal, col: COL.white },
             ];
         }
         const xs = [botLeft, botCx, botRight];
