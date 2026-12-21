@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.19.2
+
 - **The turn card over the full-screen map:** it was drawn under the map
   (the host stacks the hosted map over the tool's own layers). Over a
   hosted map it now goes in the overlay class at the map's on-screen place,
